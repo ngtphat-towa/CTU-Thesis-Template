@@ -22,10 +22,12 @@ Available Commands:
   guide       Show student guidance topics
   help        Help about any command
   init        Initialize a thesis project in an existing directory
+  locale      Show or change the project language (localization)
   new         Create a new thesis project
   preview     Live-preview the thesis (recompiles on every save)
   setup       Prepare the writing environment (Typst + fonts check)
   template    Inspect template version and updates
+  update      Check for and install a newer (or chosen older) release
   version     Show CLI, template, schema and ruleset versions
 
 Flags:
@@ -59,9 +61,11 @@ Flags:
       --citation-style string   citation style: ieee or apa
       --class string            student class
       --dry-run                 show what would be created, write nothing
+      --font-size float         body font size in pt (9-16, default 13)
       --force                   overwrite an existing non-empty directory
   -h, --help                    help for new
       --language string         primary language: en or vi
+      --leading-cm float        extra line spacing in cm (0-0.6, default 0.25)
       --no-input                do not prompt; use flags/defaults
       --ruleset string          formatting ruleset preset: ctu-primary or ctu-legacy
       --student-id string       student ID, e.g. B2026001
@@ -89,8 +93,10 @@ Flags:
       --citation-style string   citation style: ieee or apa
       --class string            student class
       --dir string              target directory (default ".")
+      --font-size float         body font size in pt (9-16, default 13)
   -h, --help                    help for init
       --language string         primary language: en or vi
+      --leading-cm float        extra line spacing in cm (0-0.6, default 0.25)
       --no-input                do not prompt; use flags/defaults
       --ruleset string          formatting ruleset preset: ctu-primary or ctu-legacy
       --student-id string       student ID, e.g. B2026001
@@ -120,8 +126,10 @@ Flags:
       --citation-style string   citation style: ieee or apa
       --class string            student class
       --dir string              project directory containing thesis.toml (default ".")
+      --font-size float         body font size in pt (9-16, default 13)
   -h, --help                    help for configure
       --language string         primary language: en or vi
+      --leading-cm float        extra line spacing in cm (0-0.6, default 0.25)
       --no-input                do not prompt; require flags
       --ruleset string          formatting ruleset preset: ctu-primary or ctu-legacy
       --student-id string       student ID, e.g. B2026001
@@ -278,6 +286,62 @@ Flags:
 Use "ctu-thesis template [command] --help" for more information about a command.
 ```
 
+## `ctu-thesis update`
+
+```text
+Check GitHub Releases for a newer ctu-thesis version and, after
+confirmation, download, checksum-verify, and install it over the
+current executable.
+
+  ctu-thesis update                 update to the latest release
+  ctu-thesis update --check         only report availability
+  ctu-thesis update --version 0.1.0 install a specific version (downgrade allowed)
+  ctu-thesis update --force         reinstall the current version
+
+With --no-input, no confirmation is asked. A failed download or checksum
+leaves the current binary untouched.
+
+Usage:
+  ctu-thesis update [flags]
+
+Examples:
+  ctu-thesis update --check
+  ctu-thesis update --no-input
+
+Flags:
+      --check            only check whether an update is available
+      --force            reinstall even if already at the target version
+  -h, --help             help for update
+      --no-input         do not ask for confirmation
+      --version string   install this specific version instead of latest (downgrade allowed)
+```
+
+## `ctu-thesis locale`
+
+```text
+Show the thesis language configured in thesis.toml, or change it
+with "locale set en|vi". Changing the language switches captions,
+headings and front matter on the next build; localized fields that are
+empty fall back to the other locale instead of breaking the compile.
+
+Usage:
+  ctu-thesis locale [flags]
+  ctu-thesis locale [command]
+
+Examples:
+  ctu-thesis locale
+  ctu-thesis locale set vi
+
+Available Commands:
+  set         Set the project language
+
+Flags:
+      --dir string   project directory (default ".")
+  -h, --help         help for locale
+
+Use "ctu-thesis locale [command] --help" for more information about a command.
+```
+
 ## `ctu-thesis version`
 
 ```text
@@ -304,3 +368,68 @@ Flags:
 Global Flags:
       --dir string   project directory (default ".")
 ```
+
+## `ctu-thesis template upgrade`
+
+```text
+Upgrade project template (not yet available)
+
+Usage:
+  ctu-thesis template upgrade [flags]
+
+Flags:
+  -h, --help   help for upgrade
+
+Global Flags:
+      --dir string   project directory (default ".")
+```
+
+Not yet available: `template upgrade` explains that nothing was changed and
+exits 1. Template upgrades (backup-first, conflict reporting) are future work;
+`template status` is the supported inspection path today.
+
+## `ctu-thesis locale set`
+
+```text
+Set the project language
+
+Usage:
+  ctu-thesis locale set <en|vi> [flags]
+
+Flags:
+  -h, --help   help for set
+
+Global Flags:
+      --dir string   project directory (default ".")
+```
+
+## `ctu-thesis completion` and `ctu-thesis help`
+
+Auto-generated by Cobra (shell completions and the help listing), with no
+project-specific flags. `ctu-thesis help <command>` prints the same text as
+`ctu-thesis <command> --help`.
+
+## `ctu-thesis version` output
+
+```text
+ctu-thesis (CLI)     0.2.0
+template version      1.1.0
+config schema         1
+academic ruleset      ctu-primary/1
+```
+
+(Values shown are the release-stamped example; local builds may report a
+`-dev` CLI version. See `ctu-thesis version --help` above.)
+
+## `ctu-thesis update --version`
+
+`--version` accepts both `0.1.0` and `v0.1.0` forms.
+
+## Flag defaults for numeric preferences
+
+`--font-size` and `--leading-cm` use `0` as the unset sentinel: passing
+`--font-size` sets `format.font_size_pt`, passing `--leading-cm` sets
+`format.leading_cm`; omitting both keeps the template defaults (13pt,
+0.25cm). Because `0` means unset, these two preferences cannot be set to
+exactly `0` via the CLI flags (edit `thesis.toml` directly for that, after
+checking validation accepts it).

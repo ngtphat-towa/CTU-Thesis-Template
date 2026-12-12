@@ -46,7 +46,7 @@ degree = "KỸ SƯ"
 date = "Tháng 12/2026"
 location = "Cần Thơ"
 short_title = "HỆ THỐNG NGÂN HÀNG TRỰC TUYẾN"
-keywords = ["từ khóa 1", "từ khóa 2"]
+keywords = ["từ khóa 1", "từ khóa 2", "từ khóa 3"]
 abbreviations = [["API", "Giao diện lập trình ứng dụng"]]
 ```
 
@@ -57,12 +57,20 @@ abbreviations = [["API", "Giao diện lập trình ứng dụng"]]
 | `schema_version` | int | có (=1) | Phiên bản không được hỗ trợ bị `check` từ chối |
 | `thesis.title` | string | có | |
 | `thesis.language` | `en`/`vi` | có | Ngôn ngữ chính |
+| `thesis.academic_year` | string | không | Ví dụ `2026-2027` |
 | `student.name`, `student.student_id` | string | có | |
+| `student.class` | string | không | Trường vô hướng duy nhất; mọi locale đều dùng (không có trường lớp theo locale) |
+| `advisor.name` | string | không | Cảnh báo khi trống |
+| `university.name`, `university.faculty` | string | không | Được chấp nhận trong TOML nhưng chưa được kiểm tra và chưa được mẫu sử dụng (bìa dùng từ điển i18n) |
 | `format.ruleset` | `ctu-primary`/`ctu-legacy` | không | Preset của người bảo trì mẫu |
 | `format.citation_style` | `ieee`/`apa` | không | Đơn vị đào tạo lựa chọn; không phải quy định bắt buộc |
 | `format.running_title` | bool | không | Đầu trang chạy tiêu đề ngắn (mặc định `false`) |
 | `format.font_size_pt` | number | không | Cỡ chữ thân bài (pt), 9-16 (mặc định 13) |
 | `format.leading_cm` | number | không | Giãn cách dòng cộng thêm (cm), 0-0,6 (mặc định 0,25, khoảng 1,2 ở 13pt) |
-| `locales.<lang>.*` | table | khuyến nghị đủ ở ngôn ngữ chính | Thiếu trường ngôn ngữ chính → cảnh báo; ngôn ngữ phụ được dự phòng khi hiển thị |
+| `locales.<lang>.degree`, `.major` | string | chính: cảnh báo khi trống | Chỉ hai thiếu sót này ở locale chính mới cảnh báo, cộng các kiểm tra short_title/keywords bên dưới |
+| `locales.<lang>.program`, `.date`, `.location` | string | không | Giá trị trống được dự phòng âm thầm khi hiển thị |
+| `locales.<lang>.short_title` | string | không | Cảnh báo khi quá 50 ký tự (locale chính) |
+| `locales.<lang>.keywords` | string[] | không | Cảnh báo khi đã đặt nhưng ngoài 3-5 (locale chính); trống thì không cảnh báo |
+| `locales.<lang>.abbreviations` | [string, string][] | không | Các cặp hiển thị theo đúng thứ tự liệt kê |
 
-Quản lý bằng `ctu-thesis configure`, không sửa cấu hình Typst bằng tay.
+Quản lý tập con định danh và preset bằng `ctu-thesis configure` (wizard hoặc flags); sửa trực tiếp `thesis.toml` cho `running_title`, `university.*` và mọi trường `locales.*` vì chúng không có cờ CLI. Không bao giờ sửa tay lớp cấu hình Typst đã sinh (`template/config.typ`).

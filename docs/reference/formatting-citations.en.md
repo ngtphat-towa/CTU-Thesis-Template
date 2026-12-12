@@ -1,12 +1,13 @@
-# Formatting, citations and submission
+# Formatting: citations and submission
 
-[Back to formatting rules overview](formatting-rules.md)
+[Back to formatting rules overview](formatting-rules.en.md)
 
 ## 7. Citations and References
 
 ### 7.1 In-Text Citations
 
-**IEEE Style** (numbered):
+**Citation style**: IEEE by default (numbered); APA is selectable via
+`format.citation_style` in `thesis.toml`. The training unit chooses.
 
 - Single reference: `According to Smith [1], the system...`
 - Multiple references: `Several studies [1], [3], [5] have shown...`
@@ -44,7 +45,7 @@
 
 ### 8.1 Figure Requirements
 
-**Numbering**: Sequential within chapters (Figure 1.1, 1.2, 2.1, 2.2...)
+**Numbering**: Per-chapter (Figure 1.1, 1.2, 2.1...). The figure counter resets at every level-1 heading and captions prefix the current heading-counter chapter component, so verify rendered numbers after structural changes
 
 **Caption Format**:
 ```
@@ -55,7 +56,7 @@ Figure 1.1. System Architecture Diagram
 - Centered on page
 - Caption below figure
 - 0.3cm space between figure and caption
-- 0.6cm space before and after figure block
+- 0.6cm space after the caption (no extra space before the figure beyond surrounding paragraph spacing)
 
 **Quality**:
 - Minimum 300 DPI for images
@@ -67,7 +68,7 @@ Figure 1.1. System Architecture Diagram
 
 ### 8.2 Table Requirements
 
-**Numbering**: Sequential within chapters (Table 1.1, 1.2, 2.1, 2.2...)
+**Numbering**: Per-chapter (Table 1.1, 1.2, 2.1...), same counter mechanics as figures
 
 **Caption Format**:
 ```
@@ -75,12 +76,11 @@ Table 2.1. Performance Comparison Results
 ```
 
 **Placement**:
-- Centered on page
-- Caption above table
+- Table body centered on page, caption above and left-aligned (full width)
 - 0.3cm space between caption and table
-- 0.6cm space before and after table block
+- 0.6cm space before and after the table block
 
-**Formatting**:
+**Formatting** (author responsibility; the template only styles the caption wrapper):
 - Simple borders (no heavy lines)
 - Header row in bold
 - Left-align text, right-align numbers
@@ -90,7 +90,7 @@ Table 2.1. Performance Comparison Results
 
 ### 8.3 Equations
 
-**Numbering**: Sequential within chapters (1.1, 1.2, 2.1...)
+**Numbering**: Not implemented by the template (no equation numbering rule in `ctu-styles.typ`, so equations cannot be auto-numbered or `@eq-...`-referenced). Number manually if your advisor requires it.
 
 **Format**:
 ```
@@ -98,11 +98,8 @@ Table 2.1. Performance Comparison Results
 ```
 
 **Placement**:
-- Centered
+- Centered (manual layout)
 - Equation number right-aligned in parentheses
-- 0.3cm space above and below
-
-**Referencing**: `Equation (1.1) describes...`
 
 ---
 
@@ -111,11 +108,11 @@ Table 2.1. Performance Comparison Results
 ### 9.1 Code Listings
 
 **Format**:
-- **Font**: Courier New or Consolas, 10pt
+- **Font**: Courier New, 10pt
 - **Background**: Light gray (#F5F5F5)
-- **Border**: 0.5pt gray border
+- **Border**: None (fill, inset, and radius only)
 - **Padding**: 0.3cm all sides
-- **Line Spacing**: Single (1.0)
+- **Line Spacing**: Single (0.15cm leading)
 
 **Syntax Highlighting**: Recommended but not required
 
@@ -126,12 +123,12 @@ def calculate_total(items):
     return sum(item.price for item in items)
 ```
 
-**Caption** (if needed):
-```
-Listing 2.1. Total Price Calculation Function
-```
+**Caption**: Block code has no automatic number or caption in the template. If you need listing numbers, wrap the code in a figure with a caption yourself.
 
 ### 9.2 Algorithms
+
+Content advice only: the template has no algorithm environment, so format
+pseudocode yourself (indented raw block or a table).
 
 **Format**: Pseudocode or structured text
 
@@ -176,6 +173,10 @@ Output: Index of x in A, or -1 if not found
 
 ## 10. Submission Requirements
 
+> External guidance only. The template builds a plain Typst PDF; it does not
+> produce PDF/A, check file size or naming, or enforce binding requirements.
+> Confirm submission details with your department.
+
 ### 10.1 Digital Submission
 
 **Format**: PDF/A (archival format)
@@ -215,6 +216,8 @@ Can Tho University
 ```
 
 ### 10.4 Submission Checklist
+
+Items are a mix of template-enforced checks (`check`: abstract placeholder/word count warning, keywords warning, citation existence) and external requirements (page count, binding, file size) that neither the template nor `check` enforces. Confirm the external items with your department.
 
 - [ ] Cover page with correct information
 - [ ] All front matter sections complete
@@ -264,8 +267,8 @@ Can Tho University
 
 ### 11.3 Citation Errors
 
-❌ **Wrong**: APA or MLA citation style  
-✅ **Correct**: IEEE citation style only
+❌ **Wrong**: APA or MLA citation style without checking your unit's choice  
+✅ **Correct**: IEEE (template default) or APA, as set in `format.citation_style`
 
 ❌ **Wrong**: Unreferenced figures or tables  
 ✅ **Correct**: All figures/tables referenced in text
@@ -279,7 +282,7 @@ Can Tho University
 
 ### 12.1 Official Documents
 
-- CTU Thesis Guidelines (Vietnamese): [Contact department]
+- CTU Thesis Guidelines (Vietnamese): [College of ICT, Can Tho University](https://cit.ctu.edu.vn/)
 - IEEE Citation Guide: https://ieee-dataport.org/sites/default/files/analysis/27/IEEE%20Citation%20Guidelines.pdf
 
 ### 12.2 Recommended Tools
@@ -311,7 +314,7 @@ Can Tho University
 - Can Tho University
 - Campus II, 3/2 Street, Ninh Kieu District, Can Tho City
 
-**Email**: [Contact department for current email]
+**Email**: see the [College of ICT site](https://cit.ctu.edu.vn/) for current faculty contacts
 
 **Office Hours**: Monday-Friday, 7:30 AM - 4:30 PM
 
@@ -378,11 +381,10 @@ Tables:       Table 1.1, Table 2.1...
 
 ---
 
-**Document Version**: 1.0  
-**Last Updated**: January 2026  
+**Template preset version**: see `ctu-thesis version`  
 **Prepared by**: Phat Nguyen Th.
 
-**Note**: These guidelines are based on CTU's official requirements for the 2025-2026 academic year. Always verify with your department for the most current requirements.
+**Note**: These pages summarize the template's `ctu-primary` preset (with `ctu-legacy` retained) against the dominant pattern in CTU primary sources; see [CTU standard research](../explanation/ctu-standard-research.en.md). Always verify with your advisor/department.
 
 ---
 

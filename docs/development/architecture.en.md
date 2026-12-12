@@ -10,10 +10,12 @@ internal/validation/          coded validators (structure/config/content/…)
 internal/document/            Typst subprocess build
 internal/template/            version status (report-only)
 internal/guide/               embedded EN/VI guide content
+internal/update/              self-update (download, checksum, replace)
 internal/assets/              go:embed canonical template + integrity tests
 internal/version/             CLI/template/schema/ruleset versions
 tests/integration/            golden workflow: create → check → build
 tools/genllms, tools/docscheck   llms.txt generation, docs checks (Go)
+tools/coveragegate/           coverage thresholds for task ci
 docs/                         this documentation site (MkDocs source)
 ```
 

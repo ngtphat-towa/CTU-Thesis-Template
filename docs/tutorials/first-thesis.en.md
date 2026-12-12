@@ -16,8 +16,11 @@ cd my-thesis
 ctu-thesis configure
 ```
 
-Answer the wizard (name, student ID, class, title, language, advisor).
-Everything lands in `thesis.toml`, the only metadata file you edit.
+Answer the wizard (name, student ID, class, title, language, academic
+year, advisor). Interactive `new` above already asked these questions, so
+rerun `configure` only to change answers. Everything lands in
+`thesis.toml`, the only profile file you edit for metadata (chapter files
+remain your Typst writing).
 
 ## 3. Check the skeleton
 
@@ -29,13 +32,18 @@ Expect one warning: the abstract still contains placeholder text.
 
 ## 4. Write and preview
 
-Replace the sample chapters under `chapters/`, then:
+Replace the sample chapters under `chapters/`, fill in both abstracts
+(`frontmatter/abstract.typ` and the second-language
+`frontmatter/abstract-alt.typ`), then:
 
 ```bash
 ctu-thesis preview
 ```
 
 ## 5. Finish
+
+Only now will `--strict` pass; until the abstracts are replaced it fails
+on the placeholder warning by design:
 
 ```bash
 ctu-thesis check --strict

@@ -6,7 +6,7 @@ Build the final PDF and prepare submission copies.
 
 What: exporting means producing the final PDF file you hand in.
 When: once `ctu-thesis check` passes and your advisor is satisfied with the content.
-How: run `ctu-thesis build`; the finished document appears as `output/thesis.pdf`.
+How: run `ctu-thesis build` (flags: `--dir`, `--output`); the finished document appears as `output/thesis.pdf`. Note that `build` only re-validates configuration and compiles; it does not enforce a passing full `ctu-thesis check`, so run `check` (ideally `--strict`) first.
 Mistake: submitting an old PDF from an earlier build, or a file you renamed by hand.
 Fix: rebuild with `ctu-thesis build` and open `output/thesis.pdf` to confirm it is the latest version.
 

@@ -6,8 +6,9 @@
   `@tab-…`) are **not** bibliography citations and are not flagged.
 - **`references.bibliography.unused`** (info), an entry is never cited;
   cite it or remove it.
-- **Duplicates/shadowing**, keep keys unique; Typst uses the first match
-  semantics of your .bib ordering.
+- **Duplicates**, keep keys unique yourself: `ctu-thesis check` does not
+  detect duplicate BibTeX keys, so a duplicated entry passes unnoticed.
 - **Style**, IEEE is the default; APA is selectable in `thesis.toml`
-  (`format.citation_style`). The training unit chooses, see
+  (`format.citation_style = "apa"`, lowercase exactly; the training unit
+  chooses. See
   [Citations](../guides/citations.md) and [Bibliography](../guides/bibliography.md).

@@ -1,4 +1,4 @@
-# CLI commands, Tiếng Việt
+# Lệnh CLI (Tiếng Việt)
 
 Trang này là bản chụp trợ giúp của từng lệnh (CLI hiện chỉ có trợ giúp tiếng Anh). Cấu trúc lệnh giống hệt bản tiếng Anh.
 
@@ -22,10 +22,12 @@ Available Commands:
   guide       Show student guidance topics
   help        Help about any command
   init        Initialize a thesis project in an existing directory
+  locale      Show or change the project language (localization)
   new         Create a new thesis project
   preview     Live-preview the thesis (recompiles on every save)
   setup       Prepare the writing environment (Typst + fonts check)
   template    Inspect template version and updates
+  update      Check for and install a newer (or chosen older) release
   version     Show CLI, template, schema and ruleset versions
 
 Flags:
@@ -59,9 +61,11 @@ Flags:
       --citation-style string   citation style: ieee or apa
       --class string            student class
       --dry-run                 show what would be created, write nothing
+      --font-size float         body font size in pt (9-16, default 13)
       --force                   overwrite an existing non-empty directory
   -h, --help                    help for new
       --language string         primary language: en or vi
+      --leading-cm float        extra line spacing in cm (0-0.6, default 0.25)
       --no-input                do not prompt; use flags/defaults
       --ruleset string          formatting ruleset preset: ctu-primary or ctu-legacy
       --student-id string       student ID, e.g. B2026001
@@ -89,8 +93,10 @@ Flags:
       --citation-style string   citation style: ieee or apa
       --class string            student class
       --dir string              target directory (default ".")
+      --font-size float         body font size in pt (9-16, default 13)
   -h, --help                    help for init
       --language string         primary language: en or vi
+      --leading-cm float        extra line spacing in cm (0-0.6, default 0.25)
       --no-input                do not prompt; use flags/defaults
       --ruleset string          formatting ruleset preset: ctu-primary or ctu-legacy
       --student-id string       student ID, e.g. B2026001
@@ -120,8 +126,10 @@ Flags:
       --citation-style string   citation style: ieee or apa
       --class string            student class
       --dir string              project directory containing thesis.toml (default ".")
+      --font-size float         body font size in pt (9-16, default 13)
   -h, --help                    help for configure
       --language string         primary language: en or vi
+      --leading-cm float        extra line spacing in cm (0-0.6, default 0.25)
       --no-input                do not prompt; require flags
       --ruleset string          formatting ruleset preset: ctu-primary or ctu-legacy
       --student-id string       student ID, e.g. B2026001
@@ -278,6 +286,62 @@ Flags:
 Use "ctu-thesis template [command] --help" for more information about a command.
 ```
 
+## `ctu-thesis update`
+
+```text
+Check GitHub Releases for a newer ctu-thesis version and, after
+confirmation, download, checksum-verify, and install it over the
+current executable.
+
+  ctu-thesis update                 update to the latest release
+  ctu-thesis update --check         only report availability
+  ctu-thesis update --version 0.1.0 install a specific version (downgrade allowed)
+  ctu-thesis update --force         reinstall the current version
+
+With --no-input, no confirmation is asked. A failed download or checksum
+leaves the current binary untouched.
+
+Usage:
+  ctu-thesis update [flags]
+
+Examples:
+  ctu-thesis update --check
+  ctu-thesis update --no-input
+
+Flags:
+      --check            only check whether an update is available
+      --force            reinstall even if already at the target version
+  -h, --help             help for update
+      --no-input         do not ask for confirmation
+      --version string   install this specific version instead of latest (downgrade allowed)
+```
+
+## `ctu-thesis locale`
+
+```text
+Show the thesis language configured in thesis.toml, or change it
+with "locale set en|vi". Changing the language switches captions,
+headings and front matter on the next build; localized fields that are
+empty fall back to the other locale instead of breaking the compile.
+
+Usage:
+  ctu-thesis locale [flags]
+  ctu-thesis locale [command]
+
+Examples:
+  ctu-thesis locale
+  ctu-thesis locale set vi
+
+Available Commands:
+  set         Set the project language
+
+Flags:
+      --dir string   project directory (default ".")
+  -h, --help         help for locale
+
+Use "ctu-thesis locale [command] --help" for more information about a command.
+```
+
 ## `ctu-thesis version`
 
 ```text
@@ -304,3 +368,68 @@ Flags:
 Global Flags:
       --dir string   project directory (default ".")
 ```
+
+## `ctu-thesis template upgrade`
+
+```text
+Upgrade project template (not yet available)
+
+Usage:
+  ctu-thesis template upgrade [flags]
+
+Flags:
+  -h, --help   help for upgrade
+
+Global Flags:
+      --dir string   project directory (default ".")
+```
+
+Chưa khả dụng: `template upgrade` giải thích rằng không có gì bị thay đổi và
+thoát với mã 1. Nâng cấp mẫu (sao lưu trước, báo cáo xung đột) là công việc
+tương lai; `template status` là đường kiểm tra được hỗ trợ hiện nay.
+
+## `ctu-thesis locale set`
+
+```text
+Set the project language
+
+Usage:
+  ctu-thesis locale set <en|vi> [flags]
+
+Flags:
+  -h, --help   help for set
+
+Global Flags:
+      --dir string   project directory (default ".")
+```
+
+## `ctu-thesis completion` và `ctu-thesis help`
+
+Cobra tự sinh (hoàn thiện lệnh shell và danh sách trợ giúp), không có cờ
+riêng cho dự án. `ctu-thesis help <lệnh>` in cùng văn bản như
+`ctu-thesis <lệnh> --help`.
+
+## Đầu ra `ctu-thesis version`
+
+```text
+ctu-thesis (CLI)     0.2.0
+template version      1.1.0
+config schema         1
+academic ruleset      ctu-primary/1
+```
+
+(Giá trị trên là ví dụ đã đóng dấu phát hành; bản build local có thể báo
+phiên bản CLI dạng `-dev`. Xem `ctu-thesis version --help` ở trên.)
+
+## `ctu-thesis update --version`
+
+`--version` chấp nhận cả hai dạng `0.1.0` và `v0.1.0`.
+
+## Giá trị mặc định của cờ số học
+
+`--font-size` và `--leading-cm` dùng `0` làm dấu “chưa đặt”: truyền
+`--font-size` sẽ đặt `format.font_size_pt`, truyền `--leading-cm` sẽ đặt
+`format.leading_cm`; bỏ qua cả hai giữ mặc định của mẫu (13pt, 0,25cm).
+Vì `0` nghĩa là chưa đặt, hai tùy chọn này không đặt được đúng `0` qua cờ
+CLI (hãy sửa trực tiếp `thesis.toml` cho trường hợp đó, sau khi kiểm tra
+validation chấp nhận).

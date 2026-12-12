@@ -92,6 +92,12 @@ func InstallTypst(d Deps, destDir string, log func(string)) (string, error) {
 	return dest, nil
 }
 
+// ExtractBinary extracts binName from a .zip/.tar.gz/.tar.xz archive to dest.
+// Exported for the self-update flow in internal/update.
+func ExtractBinary(archivePath, binName, dest string) error {
+	return extractBinary(archivePath, binName, dest)
+}
+
 func extractBinary(archivePath, binName, dest string) error {
 	switch {
 	case strings.HasSuffix(archivePath, ".zip"):

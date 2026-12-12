@@ -29,7 +29,7 @@ dưới `/en/`; `llms.txt` được công cụ Go `tools/genllms` sinh vào gố
   kiểm tra biên dịch tùy chọn; `--strict` nâng cảnh báo thành lỗi.
 - **Tài liệu:** `build` (kiểm tra cấu hình trước, `output/thesis.pdf`),
   `preview` (một tiến trình con `typst watch`, khóa tệp, Ctrl-C nhẹ nhàng).
-- **Hướng dẫn:** 19 chủ đề × EN/VI nhúng sẵn (`ctu-thesis guide [topic] [--lang]`).
+- **Hướng dẫn:** 22 chủ đề × EN/VI nhúng sẵn (`ctu-thesis guide [topic] [--lang]`).
 - **Mẫu v1.1:** trang cam đoan, trang tóm tắt ngôn ngữ thứ hai, đánh số
   hình/bảng theo chương (`Table 2.1…` khớp số đề mục đã hiển thị), chú thích
   bảng căn trái, đầu trang chạy tiêu đề ngắn mặc định tắt, kiểu trích dẫn do
@@ -42,7 +42,7 @@ dưới `/en/`; `llms.txt` được công cụ Go `tools/genllms` sinh vào gố
 
 | Kiểm tra | Kết quả |
 |---|---|
-| `task ci` (fmt-check, vet, `go test ./...`, xác minh mẫu) | **ĐẠT**, 37 test cấp cao nhất, 0 lỗi |
+| `task ci` (fmt-check, vet, `go test ./...`, xác minh mẫu) | **ĐẠT**, 68 test cấp cao nhất, 0 lỗi |
 | Mẫu nhúng biên dịch en + vi + thiếu trường locale (Typst 0.12.0) | **ĐẠT** (trong test `internal/assets`) |
 | `task smoke` (build binary → `new` → `check` dự án tạm) | **ĐẠT** |
 | E2E trực tiếp: `new --language vi` → `check --strict` (exit 1 do cảnh báo tóm tắt mẫu, đúng thiết kế) → `build` (PDF 687 KB) | **ĐẠT** |
@@ -63,7 +63,7 @@ dưới `/en/`; `llms.txt` được công cụ Go `tools/genllms` sinh vào gố
 | **GitHub Actions CI matrix** run 48992076394 (sau khi sửa: LF qua `.gitattributes`, test-aware Windows, Task bằng `go install`) | **ĐẠT trên ubuntu-latest + windows-latest + macos-latest**, toàn bộ `task ci` + biên dịch mẫu en/vi Typst 0.12.0 được thực thi trên từng hệ điều hành |
 | **GitHub Actions Docs workflow** (`.github/workflows/docs.yml`) các run trên PR/dev | **ĐẠT**, build strict + kiểm tra trang đã sinh; job deploy bị bỏ qua đúng thiết kế trên PR và push `dev` |
 
-## CHƯA CHẠY / bị chặn trong môi trường này
+## Đã kiểm chứng sau đó / ghi chú lịch sử
 
 - **Thực thi tương tác trên Windows/Darwin** (wizard/installer do người chạy trên
   các hệ điều hành đó): binary được thực thi trong CI (test + biên dịch mẫu trên
@@ -81,7 +81,7 @@ dưới `/en/`; `llms.txt` được công cụ Go `tools/genllms` sinh vào gố
   deploy đều xanh). URL công khai đã kiểm chứng bằng HTTP cùng ngày:
   `/` 200 (mặc định tiếng Việt), `/en/` 200 (tiếng Anh), `/llms.txt` và
   `/llms-full.txt` 200 (tiếng Anh, gốc trang), search index 200. Xem
-  [CI/CD](ci-cd.md#enabling-github-pages-one-time-repository-admin).
+  [CI/CD](ci-cd.md#bật-github-pages-một-lần-quản-trị-viên-repository).
 
 ## Giới hạn đã biết & rủi ro
 

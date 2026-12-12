@@ -55,7 +55,7 @@ Hình 1.1. Sơ đồ Kiến trúc Hệ thống
 - Canh giữa trang
 - Chú thích nằm dưới hình
 - Khoảng cách 0.3cm giữa hình và chú thích
-- Khoảng cách 0.6cm trước và sau khối hình
+- Khoảng cách 0,6cm phía sau chú thích (không thêm khoảng trước hình ngoài giãn đoạn xung quanh)
 
 **Chất lượng**:
 - Tối thiểu 300 DPI cho hình ảnh
@@ -78,7 +78,7 @@ Bảng 2.1. Kết quả So sánh Hiệu năng
 - Canh giữa trang
 - Chú thích nằm trên bảng
 - Khoảng cách 0.3cm giữa chú thích và bảng
-- Khoảng cách 0.6cm trước và sau khối bảng
+- Khoảng cách 0,6cm trước và sau khối bảng; chú thích phía trên căn trái toàn chiều rộng, thân bảng canh giữa
 
 **Định dạng**:
 - Đường viền đơn giản (không dùng nét đậm)
@@ -90,7 +90,7 @@ Bảng 2.1. Kết quả So sánh Hiệu năng
 
 ### 8.3 Công thức Toán học
 
-**Đánh số**: Tuần tự trong mỗi chương (1.1, 1.2, 2.1...)
+**Đánh số**: Mẫu không tự động đánh số phương trình (không có quy tắc đánh số phương trình trong `ctu-styles.typ`, nên không tham chiếu `@eq-...` tự động được). Hãy tự đánh số nếu GVHD yêu cầu.
 
 **Định dạng**:
 ```
@@ -111,11 +111,11 @@ Bảng 2.1. Kết quả So sánh Hiệu năng
 ### 9.1 Đoạn mã (Code Listings)
 
 **Định dạng**:
-- **Phông chữ**: Courier New hoặc Consolas, 10pt
+- **Phông chữ**: Courier New, 10pt
 - **Nền**: Xám nhạt (#F5F5F5)
-- **Viền**: Viền xám 0.5pt
-- **Đệm**: 0.3cm các cạnh
-- **Giãn dòng**: Đơn (1.0)
+- **Viền**: Không có (chỉ nền, đệm và bo góc)
+- **Đệm**: 0,3cm các cạnh
+- **Giãn dòng**: Đơn (leading 0,15cm)
 
 **Tô màu cú pháp**: Khuyến khích nhưng không bắt buộc
 
@@ -126,12 +126,12 @@ def calculate_total(items):
     return sum(item.price for item in items)
 ```
 
-**Chú thích** (nếu cần):
-```
-Đoạn mã 2.1. Hàm tính tổng giá tiền
-```
+**Chú thích**: Mã khối không tự động có số thứ tự hay chú thích trong mẫu. Nếu cần đánh số listing, hãy tự bọc mã trong một hình có chú thích.
 
 ### 9.2 Giải thuật
+
+Chỉ là hướng dẫn nội dung: mẫu không có môi trường thuật toán, nên hãy tự
+định dạng mã giả (khối thô thụt lề hoặc bảng).
 
 **Định dạng**: Mã giả (Pseudocode) hoặc văn bản có cấu trúc
 
@@ -176,11 +176,15 @@ Output: Index of x in A, or -1 if not found
 
 ## 10. Yêu cầu Nộp bài
 
+> Chỉ là hướng dẫn bên ngoài. Mẫu tạo PDF Typst thông thường; không tạo
+> PDF/A, không kiểm tra dung lượng hay tên tệp, và không thực thi yêu cầu
+> đóng bìa. Hãy xác nhận chi tiết nộp bài với bộ môn.
+
 ### 10.1 Nộp bản Điện tử (File mềm)
 
 **Định dạng**: PDF/A (định dạng lưu trữ)
 
-**Đặt tên File**: `[MSSV]_[HoTen]_[Nam].pdf`
+**Đặt tên File**: `[MSSV]_[HoTen]_LuanVan_[Nam].pdf`
 
 **Ví dụ**: `B2026001_NguyenVanA_LuanVan_2026.pdf`
 
@@ -215,6 +219,8 @@ Trường Đại học Cần Thơ
 ```
 
 ### 10.4 Danh sách Kiểm tra Nộp bài
+
+Các mục là hỗn hợp giữa kiểm tra do mẫu thực thi (`check`: cảnh báo tóm tắt mẫu/đếm từ, từ khóa, tồn tại trích dẫn) và yêu cầu bên ngoài (số trang, đóng bìa, dung lượng tệp) mà cả mẫu lẫn `check` đều không thực thi. Hãy xác nhận các mục bên ngoài với bộ môn.
 
 - [ ] Trang bìa đầy đủ thông tin
 - [ ] Các phần đầu (front matter) đầy đủ
@@ -264,8 +270,8 @@ Trường Đại học Cần Thơ
 
 ### 11.3 Lỗi Trích dẫn
 
-❌ **Sai**: Kiểu trích dẫn APA hoặc MLA  
-✅ **Đúng**: Chỉ sử dụng kiểu trích dẫn IEEE
+❌ **Sai**: Kiểu trích dẫn APA hoặc MLA mà không kiểm tra lựa chọn của đơn vị  
+✅ **Đúng**: IEEE (mặc định của mẫu) hoặc APA, như đã đặt trong `format.citation_style`
 
 ❌ **Sai**: Hình hoặc bảng không được tham chiếu  
 ✅ **Đúng**: Tất cả hình/bảng phải được tham chiếu trong văn bản
@@ -279,7 +285,7 @@ Trường Đại học Cần Thơ
 
 ### 12.1 Tài liệu Chính thức
 
-- Hướng dẫn Luận văn ĐHCT: [Liên hệ văn phòng khoa]
+- Hướng dẫn Luận văn ĐHCT: [Trường Công nghệ Thông tin và Truyền thông](https://cit.ctu.edu.vn/)
 - Hướng dẫn Trích dẫn IEEE: https://ieee-dataport.org/sites/default/files/analysis/27/IEEE%20Citation%20Guidelines.pdf
 
 ### 12.2 Công cụ Khuyên dùng
@@ -311,7 +317,7 @@ Trường Đại học Cần Thơ
 - Trường Đại học Cần Thơ
 - Khu II, Đường 3/2, Quận Ninh Kiều, TP. Cần Thơ
 
-**Email**: [Liên hệ văn phòng khoa để lấy email hiện tại]
+**Email**: xem [website Trường CNTT-TT](https://cit.ctu.edu.vn/) để có liên hệ khoa hiện tại
 
 **Giờ làm việc**: Thứ Hai - Thứ Sáu, 7:30 Sáng - 4:30 Chiều
 
@@ -378,11 +384,10 @@ Bảng:         Bảng 1.1, Bảng 2.1...
 
 ---
 
-**Phiên bản Tài liệu**: 1.0  
-**Cập nhật lần cuối**: Tháng 1, 2026  
+**Phiên bản preset mẫu**: xem `ctu-thesis version`  
 **Biên soạn bởi**: Phat Nguyen Th.
 
-**Lưu ý**: Các hướng dẫn này dựa trên các yêu cầu chính thức của ĐHCT cho năm học 2025-2026. Luôn kiểm tra lại với bộ môn/khoa của bạn để có các yêu cầu cập nhật nhất.
+**Lưu ý**: Các trang này tóm tắt preset `ctu-primary` của mẫu (kèm `ctu-legacy`) theo mẫu chiếm ưu thế trong các nguồn chính thống của ĐHCT; xem [Nghiên cứu chuẩn ĐHCT](../explanation/ctu-standard-research.md). Luôn kiểm tra lại với GVHD/bộ môn.
 
 ---
 

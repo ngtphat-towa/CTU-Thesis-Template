@@ -29,6 +29,9 @@ var topics = []string{
 	"compilation-errors",
 	"fonts",
 	"missing-references",
+	"updating",
+	"localization",
+	"preview",
 }
 
 // Topics returns the guide topic names in their display order.

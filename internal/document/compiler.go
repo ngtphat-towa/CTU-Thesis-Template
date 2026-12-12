@@ -30,10 +30,20 @@ func ResolveOutput(opts BuildOptions) string {
 	if out == "" {
 		out = filepath.Join("output", "thesis.pdf")
 	}
-	if !filepath.IsAbs(out) {
+	if !isAbsPath(out) {
 		out = filepath.Join(opts.Dir, out)
 	}
 	return out
+}
+
+// isAbsPath reports whether p is absolute for the host OS. Windows rooted
+// paths ("\proj\x.pdf") are not filepath.IsAbs (no volume), so treat a
+// leading separator or a volume name as absolute too.
+func isAbsPath(p string) bool {
+	if filepath.IsAbs(p) || filepath.VolumeName(p) != "" {
+		return true
+	}
+	return strings.HasPrefix(p, "/") || strings.HasPrefix(p, "\\")
 }
 
 // Build compiles the thesis in opts.Dir and returns the PDF path.

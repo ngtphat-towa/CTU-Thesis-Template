@@ -1,15 +1,24 @@
-# Hướng Dẫn Luận Văn Đại Học Cần Thơ (CTU) 2025-2026
+# Quy tắc định dạng (preset mẫu)
 
-**Quy định Chính thức về Định dạng Luận văn Tốt nghiệp**  
+**Cách mẫu CTU Thesis định dạng luận văn của bạn**  
 **Trường Công nghệ Thông tin và Truyền thông**
 
 ---
 
-> **⚠️ Miễn trừ trách nhiệm & Đóng góp từ Cộng đồng**:
->
-> Mặc dù tài liệu này được biên soạn dựa trên Quyết định 4125/QĐ-ĐHCT, sai sót là điều khó tránh khỏi.
-> 1.  **Luôn đối chiếu** các quy định với **Giảng viên hướng dẫn** và **Văn phòng Khoa** để đảm bảo tính cập nhật và chính xác tuyệt đối.
-> 2.  Nếu bạn phát hiện lỗi hoặc có thông tin mới, vui lòng **[báo lỗi (Issue)](https://github.com/ngtphat-towa/CTU-Thesis-Template/issues/new?template=bug_report.md)** hoặc gửi **Pull Request**. Sự đóng góp của bạn sẽ giúp ích rất nhiều cho các bạn sinh viên khóa sau!
+!!! warning "Miễn trừ trách nhiệm & Đóng góp từ Cộng đồng"
+
+    Trang này tóm tắt preset `ctu-primary` của mẫu và mẫu chiếm ưu thế trong
+    các nguồn chính thống của ĐHCT [1], [3], [4] (xem
+    [Nghiên cứu chuẩn ĐHCT](../explanation/ctu-standard-research.md)); đây
+    không phải quy định bắt buộc của trường. Sai sót là điều khó tránh khỏi.
+
+    1. **Luôn đối chiếu** các quy định với **Giảng viên hướng dẫn** và **Văn
+       phòng Khoa** để đảm bảo tính cập nhật và chính xác tuyệt đối.
+    2. Nếu bạn phát hiện lỗi hoặc có thông tin mới, vui lòng **[báo lỗi (Issue)](https://github.com/ngtphat-towa/CTU-Thesis-Template/issues/new?template=bug_report.md)**
+       hoặc gửi **Pull Request**. Sự đóng góp của bạn sẽ giúp ích rất nhiều
+       cho các bạn sinh viên khóa sau!
+
+    Nguồn đầy đủ: [Danh mục tham chiếu](references.md).
 
 ---
 
@@ -29,13 +38,15 @@
 | **Lề** | Trái: 3.0 cm<br>Phải: 2.0 cm<br>Trên: 2.0 cm<br>Dưới: 2.0 cm |
 | **Gáy sách** | Bên trái (lề 3cm để đóng bìa) |
 
+Preset `ctu-legacy` dùng lề trái 4cm và các lề còn lại 2,5cm. Chọn bằng `format.ruleset` trong `thesis.toml`; hãy xác nhận với giảng viên hướng dẫn.
+
 ### 1.3 Kiểu chữ
 
 | Thành phần | Quy định |
 |------------|----------|
 | **Phông chữ** | Times New Roman |
-| **Cỡ chữ** | 13 pt (văn bản chính) |
-| **Giãn dòng** | 1.2 (văn bản chính)<br>1.0 (bảng, hình, tài liệu tham khảo) |
+| **Cỡ chữ** | 13 pt (văn bản chính, mặc định của preset; `format.font_size_pt` 9-16) |
+| **Giãn dòng** | Tương đương 1.2 (văn bản chính, qua `format.leading_cm`, mặc định 0,25cm)<br>Giãn đơn trong chú thích hình/bảng và khối mã (leading 0,15cm) |
 | **Đoạn văn** | Thụt đầu dòng: 1.0 cm<br>Canh đều hai bên (Justified) |
 | **Ngôn ngữ** | Tiếng Anh hoặc Tiếng Việt |
 
@@ -52,11 +63,13 @@ LUẬN VĂN TỐT NGHIỆP
 │   ├── Trang Bìa Phụ (bìa trong)
 │   ├── Trang Nhận xét (dành cho giáo viên hướng dẫn)
 │   ├── Lời Cảm ơn
+│   ├── Tóm tắt (200-350 từ, ngôn ngữ chính)
+│   ├── Tóm tắt (200-350 từ, ngôn ngữ thứ hai)
+│   ├── Trang cam đoan
 │   ├── Mục lục
 │   ├── Danh mục Hình ảnh
 │   ├── Danh mục Bảng biểu
-│   ├── Danh mục Từ viết tắt
-│   └── Tóm tắt (200-350 từ)
+│   └── Danh mục Từ viết tắt
 │
 ├── NỘI DUNG CHÍNH (Số Ả Rập: 1, 2, 3...)
 │   ├── PHẦN 1: GIỚI THIỆU
@@ -76,11 +89,13 @@ LUẬN VĂN TỐT NGHIỆP
 │       └── II. Hướng phát triển
 │
 └── PHẦN CUỐI
-    ├── Tài liệu tham khảo (kiểu IEEE)
+    ├── Tài liệu tham khảo (IEEE mặc định, chọn được APA)
     └── Phụ lục (tùy chọn)
 ```
 
 ### 2.2 Yêu cầu Số trang Tối thiểu
+
+Chỉ là hướng dẫn: mẫu và `ctu-thesis check` không thực thi số trang.
 
 | Phần | Số trang tối thiểu |
 |------|--------------------|
@@ -96,20 +111,20 @@ LUẬN VĂN TỐT NGHIỆP
 ### 3.1 Tiêu đề
 
 #### Tiêu đề Phần (Part)
-- **Định dạng**: Canh giữa, in đậm, chữ in hoa, 14pt
-- **Khoảng cách**: Trên 2cm, dưới 1cm
-- **Đánh số**: Không (chỉ dùng để phân chia trực quan)
+- **Định dạng**: Canh giữa, in đậm, chữ in hoa, 14pt (kiểu tiêu đề cấp 1)
+- **Khoảng cách**: Tiêu đề Phần thêm 2cm phía trên qua `part-heading` trong `main.typ`; quy tắc cấp 1 tự nó chỉ thêm 12pt phía dưới
+- **Đánh số**: Không (chỉ phân chia trực quan; chặn đánh số tự động)
 - **Ví dụ**: `PHẦN 1: GIỚI THIỆU`
 
 #### Tiêu đề Chương (Cấp 1)
 - **Định dạng**: Canh giữa, in đậm, chữ in hoa, 14pt
-- **Khoảng cách**: Trên 1.5cm, dưới 1cm
-- **Đánh số**: `CHƯƠNG 1:`, `CHƯƠNG 2:`, v.v.
+- **Khoảng cách**: 12pt phía dưới (không thêm khoảng phía trên; ngắt trang xử lý trong `main.typ`)
+- **Đánh số**: Tiền tố tự động từ bộ đếm tiêu đề (mẫu `1.1.1.1`); các chương mẫu cũng ghi `CHAPTER 1:` vào sẵn nội dung tiêu đề, nên hãy sửa tại chỗ các tiêu đề đó thay vì tự thêm số
 - **Ví dụ**: `CHƯƠNG 1: CƠ SỞ LÝ THUYẾT VÀ CÁC CÔNG TRÌNH LIÊN QUAN`
 
 #### Tiêu đề Mục (Cấp 2)
 - **Định dạng**: Canh trái, in đậm, chữ in hoa, 13pt
-- **Khoảng cách**: 0.6cm trên và dưới
+- **Khoảng cách**: 0,6cm phía dưới
 - **Đánh số**: `1.1`, `1.2`, v.v.
 - **Ví dụ**: `1.1 LÝ DO CHỌN ĐỀ TÀI`
 
@@ -120,9 +135,8 @@ LUẬN VĂN TỐT NGHIỆP
 - **Ví dụ**: `1.1.1 Đặt vấn đề`
 
 #### Tiêu đề Tiểu mục nhỏ (Cấp 4)
-- **Định dạng**: Canh trái, in đậm, chữ thường (Sentence case), 13pt
-- **Khoảng cách**: 0.3cm trên và dưới
-- **Đánh số**: `1.1.1.1`, `1.1.1.2`, v.v.
+- **Định dạng**: Không có quy tắc riêng cho cấp 4 trong mẫu; thừa hưởng kiểu văn bản thân với đánh số tự động
+- **Đánh số**: `1.1.1.1`, `1.1.1.2`, v.v. (từ mẫu tiêu đề `1.1.1.1`)
 - **Ví dụ**: `1.1.1.1 Thách thức kỹ thuật`
 
 ### 3.2 Đánh số trang
@@ -130,24 +144,24 @@ LUẬN VĂN TỐT NGHIỆP
 #### Phần Đầu (Front Matter)
 - **Kiểu**: Số La Mã thường (i, ii, iii, iv...)
 - **Vị trí**: Dưới cùng, canh giữa
-- **Bắt đầu**: Từ Mục lục (trang i)
-- **Loại trừ**: Các trang bìa
+- **Bắt đầu**: Kiểu đánh số đặt tại trang phần đầu đầu tiên; trang bìa ẩn số hiển thị nên số La Mã nhìn thấy đầu tiên có thể không phải `i`
+- **Loại trừ**: Các trang bìa (ẩn số)
 
 #### Nội dung Chính
 - **Kiểu**: Số Ả Rập (1, 2, 3, 4...)
 - **Vị trí**: Dưới cùng, canh giữa
 - **Bắt đầu**: Từ Phần 1 Giới thiệu (trang 1)
-- **Tiêu đề trang (Header)**: Tên luận văn rút gọn (in nghiêng, 9pt) + đường gạch ngang
+- **Tiêu đề trang (Header)**: Không có theo mặc định. Bật tùy chọn bằng `format.running_title = true` để có đầu trang tiêu đề ngắn (in nghiêng, 9pt, khuyến nghị tối đa 50 ký tự)
 
 ### 3.3 Đầu trang và Chân trang (Headers and Footers)
 
-#### Đầu trang (Chỉ áp dụng cho Nội dung Chính)
+#### Đầu trang (tùy chọn, chỉ nội dung chính)
 ```
 Tên Luận văn Rút gọn (tối đa 50 ký tự, in nghiêng, 9pt)
 _______________________________________________ (đường kẻ 0.5pt)
 ```
 
-#### Chân trang (Tất cả các trang)
+#### Chân trang (chỉ các trang có đánh số; bìa và phụ lục ẩn)
 ```
 _______________________________________________ (đường kẻ 0.5pt)
                     Số trang

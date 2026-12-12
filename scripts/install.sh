@@ -9,17 +9,21 @@
 #   CTU_THESIS_RELEASE_BASE_URL
 #                              release base URL the artifacts are downloaded
 #                              from (default: the project's GitHub releases)
-# Flags: --version <ver>, --install-dir <dir>, --release-base-url <url>
+# Flags: --version <ver>, --install-dir <dir>, --release-base-url <url>,
+#        --check (report update availability only), --force (reinstall same version)
+# Env: CTU_THESIS_FORCE=1 is equivalent to --force.
 set -euo pipefail
 
 REPO="ngtphat-towa/CTU-Thesis-Template"
 RELEASE_BASE_URL="${CTU_THESIS_RELEASE_BASE_URL:-https://github.com/${REPO}/releases}"
 VERSION="${CTU_THESIS_VERSION:-}"
+CHECK_ONLY=0
+FORCE="${CTU_THESIS_FORCE:-0}"
 INSTALL_DIR="${CTU_THESIS_INSTALL_DIR:-${HOME}/.local/bin}"
 
 usage() {
     cat <<'EOF'
-Usage: install.sh [--version <ver>] [--install-dir <dir>] [--release-base-url <url>]
+Usage: install.sh [--version <ver>] [--install-dir <dir>] [--release-base-url <url>] [--check] [--force]
 
 Install the ctu-thesis binary (Linux/macOS) from GitHub Releases.
 
@@ -30,10 +34,13 @@ Options:
   --release-base-url <url>  base URL downloads are taken from, expected to be
                             the ".../releases" page of a release repository
                             (default: https://github.com/ngtphat-towa/CTU-Thesis-Template/releases)
+  --check                   only report whether an update is available
+                            (exit 0 = up to date, exit 3 = update available)
+  --force                   reinstall even if the target version is installed
   -h, --help                show this help
 
 Environment overrides: CTU_THESIS_VERSION, CTU_THESIS_INSTALL_DIR,
-CTU_THESIS_RELEASE_BASE_URL. Windows/MSYS users: run scripts/install.ps1.
+CTU_THESIS_RELEASE_BASE_URL, CTU_THESIS_FORCE=1 (same as --force). Windows/MSYS users: run scripts/install.ps1.
 EOF
 }
 
@@ -53,6 +60,10 @@ while [ "$#" -gt 0 ]; do
         --release-base-url)
             [ "$#" -ge 2 ] || { printf 'error: --release-base-url needs a value\n' >&2; exit 2; }
             RELEASE_BASE_URL="$2"; shift 2 ;;
+        --check)
+            CHECK_ONLY=1; shift ;;
+        --force)
+            FORCE=1; shift ;;
         -h|--help)
             usage; exit 0 ;;
         *)
@@ -122,6 +133,30 @@ fi
 case "$VERSION" in
     *[!0-9A-Za-z.+-]*|"") die "invalid version: '$VERSION' (expected e.g. 1.2.3)" ;;
 esac
+
+INSTALLED_VERSION=""
+if [ -x "${INSTALL_DIR}/ctu-thesis" ]; then
+    INSTALLED_VERSION="$("${INSTALL_DIR}/ctu-thesis" version 2>/dev/null | awk 'NR==1 {print $NF}' || true)"
+fi
+if [ "$CHECK_ONLY" = "1" ]; then
+    if [ -z "$INSTALLED_VERSION" ]; then
+        printf 'not installed (latest available: %s)\n' "$VERSION"
+        exit 3
+    elif [ "$INSTALLED_VERSION" = "$VERSION" ]; then
+        printf 'ctu-thesis %s is the latest version\n' "$VERSION"
+        exit 0
+    else
+        printf 'update available: installed %s, latest %s\n' "$INSTALLED_VERSION" "$VERSION"
+        exit 3
+    fi
+fi
+if [ -n "$INSTALLED_VERSION" ] && [ "$INSTALLED_VERSION" = "$VERSION" ] && [ "$FORCE" != "1" ]; then
+    printf 'ctu-thesis %s is already installed at %s (use --force to reinstall)\n' "$VERSION" "${INSTALL_DIR}/ctu-thesis"
+    exit 0
+fi
+if [ -n "$INSTALLED_VERSION" ]; then
+    printf 'Updating ctu-thesis %s -> %s ...\n' "$INSTALLED_VERSION" "$VERSION"
+fi
 
 ARCHIVE="ctu-thesis_${VERSION}_${OS}_${ARCH}.tar.gz"
 ARCHIVE_URL="${RELEASE_BASE_URL}/download/v${VERSION}/${ARCHIVE}"
