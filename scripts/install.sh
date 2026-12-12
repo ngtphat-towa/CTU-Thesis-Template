@@ -170,7 +170,9 @@ else
     # Archive wrapped in a directory named after the archive.
     BINARY="$(find "$TMP_DIR/extract" -type f -name ctu-thesis | head -n 1)"
 fi
-[ -n "$BINARY" ] && [ -f "$BINARY" ] || die "the ctu-thesis binary was not found inside $ARCHIVE"
+if [ -z "$BINARY" ] || [ ! -f "$BINARY" ]; then
+    die "the ctu-thesis binary was not found inside $ARCHIVE"
+fi
 
 mkdir -p "$INSTALL_DIR"
 STAGED="${INSTALL_DIR}/.ctu-thesis.tmp.$$"
