@@ -5,11 +5,20 @@
 
 ---
 
-> **⚠️ Disclaimer & Community Contributions**:
->
-> This page summarizes the template's `ctu-primary` preset and the dominant pattern in CTU primary sources (see [CTU standard research](../explanation/ctu-standard-research.en.md)); it is not a university mandate. Errors may occur.
-> 1.  **Always verify** the latest requirements with your **Advisor** and **Department**, as specific rules may change.
-> 2.  If you find any discrepancies or errors, please **[open an issue](https://github.com/ngtphat-towa/CTU-Thesis-Template/issues/new?template=bug_report.md)** or submit a **Pull Request**. Your contributions help the entire CTU student community!
+!!! warning "Disclaimer & Community Contributions"
+
+    This page summarizes the template's `ctu-primary` preset and the dominant
+    pattern in CTU primary sources [1], [3], [4] (see
+    [CTU standard research](../explanation/ctu-standard-research.en.md)); it is
+    not a university mandate. Errors may occur.
+
+    1. **Always verify** the latest requirements with your **Advisor** and
+       **Department**, as specific rules may change.
+    2. If you find any discrepancies or errors, please **[open an issue](https://github.com/ngtphat-towa/CTU-Thesis-Template/issues/new?template=bug_report.md)**
+       or submit a **Pull Request**. Your contributions help the entire CTU
+       student community!
+
+    Full sources: [Bibliography](references.en.md).
 
 ---
 

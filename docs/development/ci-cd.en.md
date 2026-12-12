@@ -15,7 +15,7 @@ Docs-only changes skip the Go matrix; code-only changes skip the docs build.
 
 Publishing rules: documentation deploys only from validated `main`;
 releases only from tags on `main`; no `gh-pages` branch involved,
-Pages source must be **GitHub Actions**.
+Pages source must be **GitHub Actions** [16], [17] (releases via GoReleaser [14]).
 
 ## Enabling GitHub Pages (one-time, repository admin)
 

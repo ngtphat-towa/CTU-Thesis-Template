@@ -16,7 +16,7 @@ flowchart TD
 
 Quy tắc phân lớp:
 
-- `internal/cli` nối các lệnh Cobra và sở hữu phần trình bày (prompt Huh,
+- `internal/cli` nối các lệnh Cobra [12] và sở hữu phần trình bày (prompt Huh,
   hiển thị) cộng thêm một phần điều phối: xử lý tiến trình con và khóa của
   preview, luồng nạp-kiểm tra-lưu của locale/configure, và xác nhận cập nhật.
 - Các service (`project`, `config`, `environment`, `validation`, `document`,

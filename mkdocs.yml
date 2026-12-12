@@ -88,6 +88,7 @@ plugins:
             "Nội dung định dạng": "Formatting, content"
             "Trích dẫn & nộp bài": "Formatting, citations and submission"
             "Quy tắc kiểm tra": "Validation rules"
+            "Danh mục tham chiếu": "Bibliography"
             "Giải thích": "Explanation"
             "Kiến trúc": "Architecture"
             "Tích hợp Typst": "Typst integration"
@@ -173,6 +174,7 @@ nav:
       - Nội dung định dạng: reference/formatting-content.md
       - Trích dẫn & nộp bài: reference/formatting-citations.md
       - Quy tắc kiểm tra: reference/validation-rules.md
+      - Danh mục tham chiếu: reference/references.md
   - Giải thích:
       - Kiến trúc: explanation/architecture.md
       - Tích hợp Typst: explanation/typst-integration.md

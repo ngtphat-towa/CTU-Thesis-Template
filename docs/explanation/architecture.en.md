@@ -16,7 +16,7 @@ flowchart TD
 
 Layering rules:
 
-- `internal/cli` wires Cobra commands and owns presentation (Huh prompts,
+- `internal/cli` wires Cobra commands [12] and owns presentation (Huh prompts,
   rendering) plus some orchestration: preview subprocess/lock handling,
   locale/configure load-validate-save flows, and update confirmation.
 - Services (`project`, `config`, `environment`, `validation`, `document`,

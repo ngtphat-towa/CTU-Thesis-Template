@@ -5,11 +5,20 @@
 
 ---
 
-> **⚠️ Miễn trừ trách nhiệm & Đóng góp từ Cộng đồng**:
->
-> Trang này tóm tắt preset `ctu-primary` của mẫu và mẫu chiếm ưu thế trong các nguồn chính thống của ĐHCT (xem [Nghiên cứu chuẩn ĐHCT](../explanation/ctu-standard-research.md)); đây không phải quy định bắt buộc của trường. Sai sót là điều khó tránh khỏi.
-> 1.  **Luôn đối chiếu** các quy định với **Giảng viên hướng dẫn** và **Văn phòng Khoa** để đảm bảo tính cập nhật và chính xác tuyệt đối.
-> 2.  Nếu bạn phát hiện lỗi hoặc có thông tin mới, vui lòng **[báo lỗi (Issue)](https://github.com/ngtphat-towa/CTU-Thesis-Template/issues/new?template=bug_report.md)** hoặc gửi **Pull Request**. Sự đóng góp của bạn sẽ giúp ích rất nhiều cho các bạn sinh viên khóa sau!
+!!! warning "Miễn trừ trách nhiệm & Đóng góp từ Cộng đồng"
+
+    Trang này tóm tắt preset `ctu-primary` của mẫu và mẫu chiếm ưu thế trong
+    các nguồn chính thống của ĐHCT [1], [3], [4] (xem
+    [Nghiên cứu chuẩn ĐHCT](../explanation/ctu-standard-research.md)); đây
+    không phải quy định bắt buộc của trường. Sai sót là điều khó tránh khỏi.
+
+    1. **Luôn đối chiếu** các quy định với **Giảng viên hướng dẫn** và **Văn
+       phòng Khoa** để đảm bảo tính cập nhật và chính xác tuyệt đối.
+    2. Nếu bạn phát hiện lỗi hoặc có thông tin mới, vui lòng **[báo lỗi (Issue)](https://github.com/ngtphat-towa/CTU-Thesis-Template/issues/new?template=bug_report.md)**
+       hoặc gửi **Pull Request**. Sự đóng góp của bạn sẽ giúp ích rất nhiều
+       cho các bạn sinh viên khóa sau!
+
+    Nguồn đầy đủ: [Danh mục tham chiếu](references.md).
 
 ---
 

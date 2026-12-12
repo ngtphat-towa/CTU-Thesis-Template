@@ -15,7 +15,7 @@ Thay đổi chỉ tài liệu bỏ qua ma trận Go; thay đổi chỉ mã bỏ 
 
 Quy tắc phát hành: tài liệu chỉ deploy từ `main` đã kiểm chứng;
 release chỉ từ tag trên `main`; không dùng nhánh `gh-pages`,
-nguồn Pages phải là **GitHub Actions**.
+nguồn Pages phải là **GitHub Actions** [16], [17] (phát hành qua GoReleaser [14]).
 
 ## Bật GitHub Pages (một lần, quản trị viên repository)
 
