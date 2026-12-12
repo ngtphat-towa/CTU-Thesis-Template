@@ -9,22 +9,22 @@
 >
 > Mặc dù tài liệu này được biên soạn dựa trên Quyết định 4125/QĐ-ĐHCT, sai sót là điều khó tránh khỏi.
 > 1.  **Luôn đối chiếu** các quy định với **Giảng viên hướng dẫn** và **Văn phòng Khoa** để đảm bảo tính cập nhật và chính xác tuyệt đối.
-> 2.  Nếu bạn phát hiện lỗi hoặc có thông tin mới, vui lòng **[báo lỗi (Issue)](../../.github/ISSUE_TEMPLATE/bug_report.md)** hoặc gửi **Pull Request**. Sự đóng góp của bạn sẽ giúp ích rất nhiều cho các bạn sinh viên khóa sau!
+> 2.  Nếu bạn phát hiện lỗi hoặc có thông tin mới, vui lòng **[báo lỗi (Issue)](https://github.com/ngtphat-towa/CTU-Thesis-Template/issues/new?template=bug_report.md)** hoặc gửi **Pull Request**. Sự đóng góp của bạn sẽ giúp ích rất nhiều cho các bạn sinh viên khóa sau!
 
 ---
 
 ## 📋 Mục lục
 
-1. [Yêu cầu Chung](#yêu-cầu-chung)
-2. [Cấu trúc Tài liệu](#cấu-trúc-tài-liệu)
-3. [Tiêu chuẩn Định dạng](#tiêu-chuẩn-định-dạng)
-4. [Phần Đầu (Front Matter)](#phần-đầu-front-matter)
-5. [Phần Nội dung Chính](#phần-nội-dung-chính)
-6. [Phần Cuối (Back Matter)](#phần-cuối-back-matter)
-7. [Trích dẫn và Tài liệu tham khảo](#trích-dẫn-và-tài-liệu-tham-khảo)
-8. [Hình ảnh và Bảng biểu](#hình-ảnh-và-bảng-biểu)
-9. [Mã nguồn và Nội dung Kỹ thuật](#mã-nguồn-và-nội-dung-kỹ-thuật)
-10. [Yêu cầu Nộp bài](#yêu-cầu-nộp-bài)
+1. Yêu cầu Chung
+2. Cấu trúc Tài liệu
+3. Tiêu chuẩn Định dạng
+4. Phần Đầu (Front Matter)
+5. Phần Nội dung Chính
+6. Phần Cuối (Back Matter)
+7. Trích dẫn và Tài liệu tham khảo
+8. Hình ảnh và Bảng biểu
+9. Mã nguồn và Nội dung Kỹ thuật
+10. Yêu cầu Nộp bài
 
 ---
 

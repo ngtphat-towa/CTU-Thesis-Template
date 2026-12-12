@@ -1,6 +1,6 @@
 # CTU Thesis CLI | Mẫu Luận Văn ĐHCT
 
-[English](README.md) | Tiếng Việt
+[English](README.md) | Tiếng Việt | [Trang tài liệu](https://ngtphat-towa.github.io/CTU-Thesis-Template/)
 
 > **Miễn trừ trách nhiệm:** Mẫu này dựa trên các nguồn chính thức của ĐHCT
 > (đặc biệt là khung quy định học vụ QĐ 3266/QĐ-ĐHCT, 2024). Tính đến

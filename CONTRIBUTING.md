@@ -38,5 +38,12 @@ If you have an idea for a new feature, please use the [Feature Request Template]
 - Typst: keep `template/` (style system) maintainer-owned; comments for complex logic.
 - Docs: user-facing text exists in English and Vietnamese (`internal/guide`, README-VI).
 
+## Documentation
+
+- Documentation source lives in `docs/` (MkDocs, Diátaxis layout) and is published to GitHub Pages; the generated `site/` output is never edited or committed.
+- English and Vietnamese pages must stay in parity: every `page.md` has a `page.vi.md` sibling (enforced by `task docs:check` on CI).
+- CLI changes update the CLI reference/guide in the same PR; config-schema changes update the configuration reference; academic formatting changes update the formatting/explanation pages (with primary-source evidence — never invented rules).
+- Local workflow: `task docs:install`, `task docs:serve`, `task docs:build`, `task docs:check`, `task docs:deploy-check`. PRs validate docs but never deploy; only `main` deploys.
+
 ## Questions?
 If you have any questions, feel free to open a [Discussion](https://github.com/ngtphat-towa/CTU-Thesis-Template/discussions) or an Issue.
