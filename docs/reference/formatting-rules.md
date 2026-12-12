@@ -26,8 +26,8 @@
 |------------|----------|
 | **Khổ giấy** | A4 (210mm × 297mm) |
 | **Hướng giấy** | Dọc (Portrait) |
-| **Lề** | Trái: 4.0 cm<br>Phải: 2.5 cm<br>Trên: 2.5 cm<br>Dưới: 2.5 cm |
-| **Gáy sách** | Bên trái (lề 4cm để đóng bìa) |
+| **Lề** | Trái: 3.0 cm<br>Phải: 2.0 cm<br>Trên: 2.0 cm<br>Dưới: 2.0 cm |
+| **Gáy sách** | Bên trái (lề 3cm để đóng bìa) |
 
 ### 1.3 Kiểu chữ
 

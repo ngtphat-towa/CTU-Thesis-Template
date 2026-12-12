@@ -47,7 +47,15 @@ var noiseRe = regexp.MustCompile("[*_`>#]")
 
 func firstParagraph(body string) string {
 	var lines []string
+	inFence := false
 	for _, line := range strings.Split(body, "\n") {
+		if strings.HasPrefix(strings.TrimSpace(line), "```") {
+			inFence = !inFence
+			continue
+		}
+		if inFence {
+			continue
+		}
 		s := strings.TrimSpace(line)
 		if strings.HasPrefix(s, "#") || strings.HasPrefix(s, "<!--") {
 			if len(lines) > 0 {
