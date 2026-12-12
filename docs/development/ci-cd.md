@@ -29,7 +29,7 @@ repository cần thực hiện một lần (**đã hoàn thành 2026-12-12**; ki
 
 Sau đó, merge PR khuyến mãi `dev → main` (hoặc dispatch `docs.yml` từ
 `main` với `deploy=true`) sẽ phát hành
-<https://ngtphat-towa.github.io/CTU-Thesis-Template/>. (Trước khi được bật
+<https://phatngth-dev.github.io/CTU-Thesis-Template/>. (Trước khi được bật
 ngày 2026-12-12, job deploy thất bại đúng thiết kế khi chờ bước quản trị;
 build/kiểm tra vẫn xanh suốt quá trình.)
 

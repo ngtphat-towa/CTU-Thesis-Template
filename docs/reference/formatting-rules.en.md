@@ -14,7 +14,7 @@
 
     1. **Always verify** the latest requirements with your **Advisor** and
        **Department**, as specific rules may change.
-    2. If you find any discrepancies or errors, please **[open an issue](https://github.com/ngtphat-towa/CTU-Thesis-Template/issues/new?template=bug_report.md)**
+    2. If you find any discrepancies or errors, please **[open an issue](https://github.com/phatngth-dev/CTU-Thesis-Template/issues/new?template=bug_report.md)**
        or submit a **Pull Request**. Your contributions help the entire CTU
        student community!
 

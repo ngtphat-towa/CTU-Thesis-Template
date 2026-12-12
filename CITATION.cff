@@ -5,8 +5,8 @@ type: software
 authors:
   - family-names: "Nguyen"
     given-names: "Phat"
-repository-code: "https://github.com/ngtphat-towa/CTU-Thesis-Template"
-url: "https://github.com/ngtphat-towa/CTU-Thesis-Template"
+repository-code: "https://github.com/phatngth-dev/CTU-Thesis-Template"
+url: "https://github.com/phatngth-dev/CTU-Thesis-Template"
 abstract: "A modern, high-performance thesis template for Can Tho University (CTU) students, built using Typst."
 keywords:
   - typst

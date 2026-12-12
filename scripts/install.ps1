@@ -40,7 +40,7 @@ $ProgressPreference = 'SilentlyContinue'
 # GitHub requires TLS 1.2; older Windows PowerShell defaults may not enable it.
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
-$Repo = 'ngtphat-towa/CTU-Thesis-Template'
+$Repo = 'phatngth-dev/CTU-Thesis-Template'
 
 if ($Help) {
     Get-Help $MyInvocation.MyCommand.Path -Full

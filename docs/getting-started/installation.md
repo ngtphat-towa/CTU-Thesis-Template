@@ -5,13 +5,13 @@ Cài binary `ctu-thesis` (không cần Go, Python, Node.js hay Task):
 **Linux / macOS**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ngtphat-towa/CTU-Thesis-Template/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/phatngth-dev/CTU-Thesis-Template/main/scripts/install.sh | bash
 ```
 
 **Windows (PowerShell)**
 
 ```powershell
-irm https://raw.githubusercontent.com/ngtphat-towa/CTU-Thesis-Template/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/phatngth-dev/CTU-Thesis-Template/main/scripts/install.ps1 | iex
 ```
 
 Trình cài đặt tải archive đúng hệ điều hành/kiến trúc, kiểm tra SHA-256 với

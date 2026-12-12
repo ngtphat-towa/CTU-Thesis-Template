@@ -14,7 +14,7 @@
 
     1. **Luôn đối chiếu** các quy định với **Giảng viên hướng dẫn** và **Văn
        phòng Khoa** để đảm bảo tính cập nhật và chính xác tuyệt đối.
-    2. Nếu bạn phát hiện lỗi hoặc có thông tin mới, vui lòng **[báo lỗi (Issue)](https://github.com/ngtphat-towa/CTU-Thesis-Template/issues/new?template=bug_report.md)**
+    2. Nếu bạn phát hiện lỗi hoặc có thông tin mới, vui lòng **[báo lỗi (Issue)](https://github.com/phatngth-dev/CTU-Thesis-Template/issues/new?template=bug_report.md)**
        hoặc gửi **Pull Request**. Sự đóng góp của bạn sẽ giúp ích rất nhiều
        cho các bạn sinh viên khóa sau!
 

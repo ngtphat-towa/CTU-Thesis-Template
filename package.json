@@ -4,7 +4,7 @@
   "description": "Modern Typst thesis template for Can Tho University (CTU). Follows 2025-2026 guidelines.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ngtphat-towa/CTU-Thesis-Template.git"
+    "url": "git+https://github.com/phatngth-dev/CTU-Thesis-Template.git"
   },
   "keywords": [
     "typst",
@@ -21,7 +21,7 @@
   "author": "Phat Nguyen",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/ngtphat-towa/CTU-Thesis-Template/issues"
+    "url": "https://github.com/phatngth-dev/CTU-Thesis-Template/issues"
   },
-  "homepage": "https://github.com/ngtphat-towa/CTU-Thesis-Template#readme"
+  "homepage": "https://github.com/phatngth-dev/CTU-Thesis-Template#readme"
 }

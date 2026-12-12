@@ -8,13 +8,13 @@ import (
 
 func TestUpdaterDefaults(t *testing.T) {
 	u := &Updater{}
-	if got := u.repo(); got != "ngtphat-towa/CTU-Thesis-Template" {
+	if got := u.repo(); got != "phatngth-dev/CTU-Thesis-Template" {
 		t.Errorf("default repo = %q", got)
 	}
-	if got := u.apiBase(); got != "https://api.github.com/repos/ngtphat-towa/CTU-Thesis-Template/releases" {
+	if got := u.apiBase(); got != "https://api.github.com/repos/phatngth-dev/CTU-Thesis-Template/releases" {
 		t.Errorf("default apiBase = %q", got)
 	}
-	if got := u.releaseBase(); got != "https://github.com/ngtphat-towa/CTU-Thesis-Template/releases" {
+	if got := u.releaseBase(); got != "https://github.com/phatngth-dev/CTU-Thesis-Template/releases" {
 		t.Errorf("default releaseBase = %q", got)
 	}
 	if u.client() == nil {

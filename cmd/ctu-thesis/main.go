@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/ngtphat-towa/CTU-Thesis-Template/internal/cli"
+	"github.com/phatngth-dev/CTU-Thesis-Template/internal/cli"
 )
 
 func main() {

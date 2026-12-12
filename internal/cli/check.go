@@ -7,7 +7,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/ngtphat-towa/CTU-Thesis-Template/internal/validation"
+	"github.com/phatngth-dev/CTU-Thesis-Template/internal/validation"
 )
 
 type checkOpts struct {

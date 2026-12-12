@@ -4,7 +4,7 @@ Go CLI (`ctu-thesis`, Cobra) + embedded Typst template for Can Tho University th
 Canonical template lives ONLY in `internal/assets/templates/default/` (Go `embed`);
 `starter-template/` and the Bash/PowerShell generators were removed on `feat/ctu-thesis-cli`.
 Branch flow: `feature/* → dev → main` (PRs only, never force-push; `main` publishes docs/releases).
-Docs site: <https://ngtphat-towa.github.io/CTU-Thesis-Template/> (source in `docs/`, Vietnamese default).
+Docs site: <https://phatngth-dev.github.io/CTU-Thesis-Template/> (source in `docs/`, Vietnamese default).
 
 ## Build / verify
 

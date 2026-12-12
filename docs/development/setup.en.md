@@ -6,7 +6,7 @@ docs toolchain, and Typst ≥ 0.12.0 only for template compile checks
 is absent).
 
 ```bash
-git clone https://github.com/ngtphat-towa/CTU-Thesis-Template.git
+git clone https://github.com/phatngth-dev/CTU-Thesis-Template.git
 cd CTU-Thesis-Template
 go build ./...          # or: task ci
 ```

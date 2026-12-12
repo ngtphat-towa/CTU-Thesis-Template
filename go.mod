@@ -1,4 +1,4 @@
-module github.com/ngtphat-towa/CTU-Thesis-Template
+module github.com/phatngth-dev/CTU-Thesis-Template
 
 go 1.26.0
 
