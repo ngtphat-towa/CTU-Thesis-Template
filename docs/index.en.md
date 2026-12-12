@@ -1,3 +1,7 @@
+---
+description: "CTU Thesis CLI creates, configures, validates, previews and builds Can Tho University graduation theses with Typst, with full EN/VI documentation."
+---
+
 # CTU Thesis Template
 
 **CTU Thesis CLI** creates and manages your whole Can Tho University graduation
@@ -33,3 +37,19 @@ Start with [Installation](getting-started/installation.md), then
 > vary. Always verify the final format with your advisor, automated checks
 > never guarantee university acceptance. See
 > [CTU standard research](explanation/ctu-standard-research.md).
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "CTU Thesis CLI",
+  "alternateName": "Can Tho University Typst Thesis Template",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Windows, Linux, macOS",
+  "url": "https://phatngth-dev.github.io/CTU-Thesis-Template/en/",
+  "description": "Create, configure, validate, preview and build Can Tho University graduation theses with Typst.",
+  "inLanguage": ["en", "vi"],
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+}
+</script>

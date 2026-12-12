@@ -1,3 +1,7 @@
+---
+description: "CTU Thesis CLI architecture: Go packages, the embedded Typst template, and the config-to-PDF flow."
+---
+
 # Architecture
 
 ```mermaid

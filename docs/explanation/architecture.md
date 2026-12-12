@@ -1,3 +1,7 @@
+---
+description: "Kiến trúc CTU Thesis CLI: các gói Go, mẫu Typst nhúng và luồng từ cấu hình đến PDF."
+---
+
 # Kiến trúc
 
 ```mermaid

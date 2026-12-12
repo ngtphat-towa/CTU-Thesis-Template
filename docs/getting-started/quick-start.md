@@ -1,3 +1,7 @@
+---
+description: "Từ thư mục trống đến khung luận văn chạy được: các lệnh đầu tiên với CTU Thesis CLI."
+---
+
 # Khởi động nhanh
 
 Từ thư mục trống đến khung luận văn chạy được chỉ với vài lệnh, sau đó lặp lại với `check` và `preview` trong khi viết:

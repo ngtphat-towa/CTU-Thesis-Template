@@ -1,3 +1,7 @@
+---
+description: "How to cite in a CTU thesis: BibTeX keys, IEEE/APA styles, and Vietnamese-language references."
+---
+
 # Citations
 
 ## citations
