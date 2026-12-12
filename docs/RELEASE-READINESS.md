@@ -50,18 +50,17 @@ Branch: `feat/ctu-thesis-cli` · Base: `99114a0` (main) · **Nothing committed/t
 | Live `preview` watch session: initial compile → chapter touch → recompile (PDF mtime advanced) → 2nd instance refused (exit 1) → SIGINT removes lock | **PASS** |
 | Preview lock unit tests (`TestAcquireLockRefusesRunningPreview`, `TestAcquireLockReplacesStaleLock`) | **PASS** (stale-lock test skips on Windows by design) |
 | Cross-compile windows/darwin (amd64+arm64) + linux/arm64; `GOOS=windows/darwin go vet ./...` | **PASS** — all builds + vets clean; `file` confirms PE32+/Mach-O/ELF artifacts |
+| **GitHub Actions CI matrix** (`.github/workflows/ci.yml`, PR #2) run 48991738305 | **FAIL (diagnosed, fixed)** — windows: CRLF `gofmt -l` + exec-bit test assertion; ubuntu: `arduino/setup-task` API rate limit. macOS passed outright |
+| **GitHub Actions CI matrix** run 48992076394 (after fixes: `.gitattributes` LF, windows-aware test, `go install` Task) | **PASS on ubuntu-latest + windows-latest + macos-latest** — full `task ci` + Typst 0.12.0 en/vi template compiles executed on each OS |
 
 ## NOT RUN / blocked in this environment
 
-- **Windows/Darwin binary execution** — no wine/qemu/macOS host available here; binaries
-  are cross-compiled + vetted + checksummed (snapshots above) but only linux/amd64 was
-  executed. The GitHub CI matrix (`.github/workflows/ci.yml`: ubuntu/windows/macos)
-  is the execution path for these.
-- **GitHub Actions workflows** (`ci.yml`, `release.yml`) — YAML-validated locally and
-  `gh` is authenticated, but execution requires commit + push, which the maintainer has
-  explicitly deferred ("do not commit until explicit ask"). **Blocked on that authorization.**
-- **Published GitHub Release** — none (no tag/commit without maintainer instruction;
-  local GoReleaser snapshot succeeded — see matrix).
+- **Windows/Darwin interactive execution** (wizards/installers run by a human on those OSes):
+  binaries execute in CI (tests + template compiles on windows/macos runners), but the
+  pty wizard/installer sessions were driven on Linux only (pwsh-on-Linux for `install.ps1`).
+- **Published GitHub Release** — none (no tag without maintainer instruction;
+  local GoReleaser snapshot + `release` workflow YAML verified — see matrix).
+  The `release.yml` workflow itself has not been triggered (needs a `v*` tag).
 
 ## Known limitations & risks
 
@@ -80,6 +79,8 @@ Branch: `feat/ctu-thesis-cli` · Base: `99114a0` (main) · **Nothing committed/t
 
 ## Recommendation
 
-**Ready for maintainer review and a v0.1.0 tag** once (a) the working tree is committed
-on explicit instruction, (b) CI matrix passes on GitHub, and (c) the logo asset check (2)
-is signed off. Do not publish a release from this machine state alone.
+**Ready for maintainer review and a v0.1.0 tag.** Committed and pushed to
+`feat/ctu-thesis-cli` (PR #2); GitHub CI matrix is green on ubuntu/windows/macos
+(run 48992076394). Remaining before tagging: (a) maintainer review/merge of PR #2,
+(b) logo asset check (2) sign-off. Tagging `v0.1.0` triggers `release.yml`
+(GoReleaser publish) — not done yet, pending explicit instruction.
