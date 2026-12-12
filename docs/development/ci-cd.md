@@ -7,6 +7,12 @@
 | `release.yml` | Tag `v*.*.*`, dispatch | Kiểm chứng qua `task ci`, phát hành ma trận GoReleaser, `SHA256SUMS`, ghi chú tự sinh |
 | `scheduled-checks.yml` | Cron tuần, dispatch | Kiểm tra liên kết ngoài (lychee), độ tươi dependency |
 
+Bộ lọc đường dẫn giúp pipeline tập trung: `ci.yml` chỉ chạy cho mã Go,
+go.mod/sum, Taskfile, assets mẫu nhúng, tools, tests, script cài đặt và chính
+các workflow CI/release; `docs.yml` chỉ chạy cho `docs/**`, `mkdocs.yml`,
+`requirements-docs.txt`, các công cụ tài liệu Go và workflow của chính nó.
+Thay đổi chỉ tài liệu bỏ qua ma trận Go; thay đổi chỉ mã bỏ qua build tài liệu.
+
 Quy tắc phát hành: tài liệu chỉ deploy từ `main` đã kiểm chứng;
 release chỉ từ tag trên `main`; không dùng nhánh `gh-pages` —
 nguồn Pages phải là **GitHub Actions**.

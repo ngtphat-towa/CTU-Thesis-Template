@@ -7,6 +7,12 @@
 | `release.yml` | Tag `v*.*.*`, dispatch | Verify via `task ci`, GoReleaser matrix publish, `SHA256SUMS`, generated notes |
 | `scheduled-checks.yml` | Weekly cron, dispatch | External link check (lychee), dependency freshness |
 
+Path filters keep pipelines focused: `ci.yml` runs only for Go code, go.mod/sum,
+Taskfile, embedded template assets, tools, tests, installer scripts, and the
+CI/release workflows themselves; `docs.yml` runs only for `docs/**`,
+`mkdocs.yml`, `requirements-docs.txt`, the Go docs tools, and its own workflow.
+Docs-only changes skip the Go matrix; code-only changes skip the docs build.
+
 Publishing rules: documentation deploys only from validated `main`;
 releases only from tags on `main`; no `gh-pages` branch involved —
 Pages source must be **GitHub Actions**.

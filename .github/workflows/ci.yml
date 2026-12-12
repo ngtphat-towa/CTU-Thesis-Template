@@ -5,10 +5,34 @@ on:
     branches:
       - main
       - dev
+    paths:
+      - "**/*.go"
+      - "go.mod"
+      - "go.sum"
+      - "Taskfile.yml"
+      - "internal/assets/**"
+      - "tools/**"
+      - "tests/**"
+      - ".github/workflows/ci.yml"
+      - ".github/workflows/release.yml"
+      - "scripts/install.sh"
+      - "scripts/install.ps1"
   pull_request:
     branches:
       - main
       - dev
+    paths:
+      - "**/*.go"
+      - "go.mod"
+      - "go.sum"
+      - "Taskfile.yml"
+      - "internal/assets/**"
+      - "tools/**"
+      - "tests/**"
+      - ".github/workflows/ci.yml"
+      - ".github/workflows/release.yml"
+      - "scripts/install.sh"
+      - "scripts/install.ps1"
   workflow_dispatch:
 
 permissions:
