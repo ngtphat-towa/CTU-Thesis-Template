@@ -1,12 +1,11 @@
 # Preview
 
-`ctu-thesis preview` starts `typst watch` for you: the PDF recompiles on
-every save. Press Ctrl-C to stop.
+`ctu-thesis preview` recompiles on every save. See also [Validation](validation.en.md).
 
-- Only **one** preview may run per project (guarded by
-  `.ctu-thesis/preview.lock`); a second start is refused with the running PID.
-- Output defaults to `output/thesis.pdf` (`--output` to override).
-- Missing Typst produces setup guidance instead of a raw error.
+## preview
 
-Pair it with `ctu-thesis check` before building the final PDF:
-see [Validation](validation.md).
+What: `ctu-thesis preview` runs Typst in watch mode, recompiling the PDF on every save.
+When: while writing, so you see layout, numbering, and caption changes immediately.
+How: run `ctu-thesis preview` in the project root (optional `--dir <path>` and `--output <path>`), edit files, and press Ctrl-C to stop. Only one preview runs per project (guarded by `.ctu-thesis/preview.lock`); stale locks are replaced automatically except on Windows, where a leftover lock must be deleted by hand.
+Mistake: starting a second preview instead of looking at the running one, or assuming preview validates your configuration (it does not; that is `ctu-thesis check`).
+Fix: stop the extra instance, and run `ctu-thesis check` before building the final PDF.

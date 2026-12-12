@@ -31,6 +31,7 @@ var topics = []string{
 	"missing-references",
 	"updating",
 	"localization",
+	"preview",
 }
 
 // Topics returns the guide topic names in their display order.

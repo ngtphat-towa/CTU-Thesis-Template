@@ -12,11 +12,21 @@ Thông tin và Truyền thông (CICT) có ban hành hướng dẫn mới hơn ha
 trực tiếp và, đối với PDF, được trích xuất văn bản trong tháng 12/2026: *“truy
 cập tháng 12/2026”* áp dụng cho mọi URL được trích dẫn. Các tệp của kho lưu trữ
 được đọc trong cây làm việc tại
-`/home/eltowa/Projects/phatngthdev/CTU-Thesis-Template`. Không dựa vào bất kỳ
+cây làm việc của kho lưu trữ. Không dựa vào bất kỳ
 bài viết thứ cấp nào; trường hợp dấu vết duy nhất của một tài liệu chỉ là đoạn
 trích từ công cụ tìm kiếm, tài liệu đều được nêu rõ như vậy.
 
 ---
+
+> **Trạng thái kể từ khi nghiên cứu (Template v1.1.0, tháng 12/2026):** các
+> phát hiện bên ngoài ở §0 và xếp hạng ở §1 vẫn giữ nguyên như đã viết. §5-§7
+> mô tả kho lưu trữ trước CLI và được giữ như một ảnh chụp có mốc thời gian.
+> Đã giải quyết từ đó: lề mặc định nay là `ctu-primary` L3/R2/T2/B2 (giữ lại
+> `ctu-legacy`), đầu trang chạy tiêu đề ngắn là tùy chọn và mặc định tắt,
+> chú thích bảng căn trái, đánh số hình/bảng theo chương, đã có trang cam
+> đoan và tóm tắt song ngữ, ngày bìa trong lấy từ cấu hình, và kiểu trích
+> dẫn chọn được (`ieee` mặc định, có `apa`). Còn mở: tầng Phần của mẫu,
+> trang chấp thuận của hội đồng, và đánh số/kiểu dáng phương trình.
 
 ## 0. Phát hiện chính
 
@@ -61,7 +71,7 @@ trích từ công cụ tìm kiếm, tài liệu đều được nêu rõ như v�
 
 ---
 
-## 1. Các tài liệu ứng viên được xếp hạng (mới nhất → cũ nhất, theo thẩm quyền ban hành)
+## 1. Các tài liệu ứng viên xếp theo thẩm quyền ban hành (ngày tháng luôn được nêu)
 
 | # | Ngày | Tài liệu | Cơ quan ban hành / thẩm quyền | Áp dụng cho luận văn ICT? |
 |---|------|----------|-------------------------------|----------------------------|
@@ -460,7 +470,7 @@ cặp §11.1 bị lỗi. (`AGENTS.md` đã ghi cờ xung đột tài liệu-vs-m
   dụng toàn cục (`:57-62`); tiêu đề L1 14pt đậm hoa canh giữa, L2 13pt đậm
   hoa, L3 13pt đậm (`:64-89`); chú thích hình phía dưới căn giữa 12pt
   (`:92-100`), chú thích bảng phía trên **căn giữa** 12pt (`:102-112`); khối
-  mã Courier New 10pt trên #f5f5f5 (`:114-115`). **Không đặt đánh số hình/
+  mã Courier New 10pt trên #f5f5f5 (`:114-125`). **Không đặt đánh số hình/
   bảng theo chương** (`#set figure(numbering: …)` vắng mặt khắp
   `starter-template/`), nên chú thích đánh số liên tục, không phải kiểu
   “Figure 1.1”.

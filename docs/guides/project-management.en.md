@@ -12,8 +12,8 @@ Fix: undo such edits and put every personal detail through `ctu-thesis configure
 
 ## project-structure
 
-What: the folders in your project: `chapters/` (your writing), `frontmatter/` (cover and abstract pages), `backmatter/` (the bibliography), `images/` (pictures), and `template/` (shared styles).
+What: a generated project contains `thesis.toml` and `main.typ` at the root, plus `chapters/` (your writing), `frontmatter/` (cover and abstract pages), `backmatter/` (the bibliography), `images/` (pictures), `output/` (built PDFs), and `template/` (shared styles).
 When: whenever you cannot find where a piece of content belongs.
 How: write chapter text under `chapters/`, figures under `images/`, and references in `backmatter/bibliography.bib`.
-Mistake: creating your own new folders or moving files, the template expects the existing layout.
-Fix: put each item back in the folder listed above and keep the given file names.
+Mistake: renaming or moving provided files that includes depend on, so references break.
+Fix: keep provided file names and locations; adding your own image subfolders or chapter files is fine as long as new chapter files are `#include`d from their container (see `chapters`).

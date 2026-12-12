@@ -76,6 +76,8 @@ plugins:
             "Kiểm tra": "Validation"
             "Xem trước": "Preview"
             "Xuất PDF và nộp luận văn": "PDF export and submission"
+            "Phụ lục": "Appendices"
+            "Định dạng": "Formatting"
             "Cập nhật CLI": "Updating the CLI"
             "Bản địa hóa: đổi ngôn ngữ dự án": "Localization: switching project language"
             "Tham chiếu": "Reference"
@@ -159,6 +161,8 @@ nav:
       - Kiểm tra: guides/validation.md
       - Xem trước: guides/preview.md
       - Xuất PDF và nộp luận văn: guides/pdf-export.md
+      - Phụ lục: guides/appendices.md
+      - Định dạng: guides/formatting.md
       - Cập nhật CLI: guides/updating.md
       - "Bản địa hóa: đổi ngôn ngữ dự án": guides/localization.md
   - Tham chiếu:

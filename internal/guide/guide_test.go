@@ -29,6 +29,7 @@ func TestTopics(t *testing.T) {
 		"missing-references",
 		"updating",
 		"localization",
+		"preview",
 	}
 	if got := Topics(); !reflect.DeepEqual(got, want) {
 		t.Errorf("Topics() = %v, want %v", got, want)

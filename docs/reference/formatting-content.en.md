@@ -1,6 +1,6 @@
-# Formatting, content
+# Formatting: content
 
-[Back to formatting rules overview](formatting-rules.md)
+[Back to formatting rules overview](formatting-rules.en.md)
 
 ## 4. Front Matter
 
@@ -16,7 +16,7 @@
    DEPARTMENT OF SOFTWARE ENGINEERING
    ```
 
-2. **University Logo** (3cm diameter, centered)
+2. **University Logo** (3.5cm wide, centered)
 
 3. **Thesis Type** (14pt, bold, uppercase):
    ```
@@ -48,7 +48,7 @@
 Same as outer cover but with:
 - 3pt border
 - 1cm inset
-- Slightly larger logo (3.5cm)
+- Same logo size (3.5cm wide); title is 16pt instead of 18pt
 
 ### 4.3 Evaluation Page
 
@@ -85,7 +85,7 @@ Same as outer cover but with:
 **Title**: "ABSTRACT" (centered, bold, uppercase)
 
 **Requirements**:
-- **Length**: 200-350 words (strictly enforced)
+- **Length**: 200-350 words (warning-level check on the primary abstract only; fails validation only under `--strict`. The second-language abstract in `frontmatter/abstract-alt.typ` is not checked)
 - **Structure**:
   1. Background and motivation (2-3 sentences)
   2. Objectives and methodology (3-4 sentences)
@@ -96,6 +96,12 @@ Same as outer cover but with:
 - **Count**: 3-5 keywords
 - **Format**: `Keywords: keyword1, keyword2, keyword3`
 - **Position**: After abstract, separated by 1cm space
+
+A second-language abstract follows in `frontmatter/abstract-alt.typ` (same
+200-350 word target, content you write in the other language), and the
+commitment (cam đoan) page in `frontmatter/commitment.typ` closes the front
+matter before the table of contents. See the structure tree in
+[Formatting rules](formatting-rules.en.md).
 
 ### 4.6 List of Abbreviations
 
@@ -109,7 +115,7 @@ Same as outer cover but with:
 | CTU | Can Tho University |
 | HTTP | Hypertext Transfer Protocol |
 
-**Sorting**: Alphabetical order
+**Order**: As listed in `thesis.toml` (the template does not sort; sort manually if you want alphabetical order)
 
 ---
 
@@ -188,7 +194,7 @@ Same as outer cover but with:
 
 ### 6.1 References
 
-**Style**: IEEE Citation Style (mandatory)
+**Style**: IEEE by default, APA selectable via `format.citation_style` (the training unit chooses)
 
 **Format**:
 ```
@@ -197,17 +203,17 @@ Same as outer cover but with:
 [3] C. Author, "Conference paper," in Proc. Conference Name, Year, pp. 1-5.
 ```
 
-**Requirements**:
+**Requirements** (external guidance, not enforced by the template or `check`):
 - Minimum 15 references
 - At least 5 from recent years (last 5 years)
 - Mix of journals, books, and conferences
 - Properly cited in text using [1], [2], etc.
 
-**Sorting**: Order of appearance in text
+**Sorting**: Order of appearance in text for IEEE; alphabetical for APA in most unit guides
 
 ### 6.2 Appendices
 
-**Numbering**: A, B, C...
+**Numbering**: Appendix headings use the `A.1` pattern (page numbering is off in appendices). The shipped sample keeps the English heading `APPENDICES` in both languages; rename it in `backmatter/appendices.typ` if your advisor expects the other language.
 
 **Common Content**:
 - Survey questionnaires

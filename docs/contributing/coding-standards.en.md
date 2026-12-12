@@ -9,6 +9,7 @@
 - **i18n:** every user-facing string exists in English and Vietnamese;
   `term()` keys are added to both dictionaries.
 - **Docs:** Diátaxis placement (tutorial/guide/reference/explanation);
-  generated pages (`llms.txt`, CLI reference captures) are regenerated,
-  never hand-edited in output.
+  `llms.txt` is generated at build time (never hand-edited), while the CLI
+  reference is a maintained snapshot of `--help` output, updated in the
+  same PR as CLI changes.
 - **Commits:** Conventional Commits; no force-push; preserve history.

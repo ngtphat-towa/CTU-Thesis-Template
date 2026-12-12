@@ -9,11 +9,22 @@ repo's docs and code.
 
 **Method / accessed.** All web sources below were fetched and, for PDFs, text-extracted
 directly in December 2026: *"accessed December 2026"* applies to every URL cited.
-Repo files were read in the working tree at `/home/eltowa/Projects/phatngthdev/CTU-Thesis-Template`.
+Repo files were read in the repository working tree.
 No secondary write-up is relied on; where a search engine snippet was the only trace of a
 document, that is stated.
 
 ---
+
+> **Status since this research (Template v1.1.0, Dec 2026):** section 0's
+> external findings and section 1's ranking stand as written. Sections 5-7
+> describe the pre-CLI repository and are kept as a dated snapshot.
+> Resolved since: default margins are now `ctu-primary` L3/R2/T2/B2
+> (`ctu-legacy` retained), the running short-title header is opt-in and off
+> by default, table captions are left-aligned, figure/table numbering is
+> per-chapter, the commitment page and bilingual abstracts exist, the
+> inner-cover date comes from config, and citation style is selectable
+> (`ieee` default, `apa` available). Still open: the template's Part tier,
+> council acceptance page, and equation numbering/styling.
 
 ## 0. Headline findings
 
@@ -38,7 +49,7 @@ document, that is stated.
    therefore QĐ 3266/2024 + QĐ 3493/2024 (academic integrity) at university level, plus whatever
    the college/department/advisor instructs, exactly the caveat in this repo's README disclaimer
    ("requirements may vary by department. Always verify the final format with your advisor",
-   `README.md:11-14`).
+   `README.md:18-23`).
 6. **Top repo discrepancy, margins.** Every primary formatting source retrieved specifies
    left 3.0 cm / right, top, bottom 2.0 cm as the dominant pattern (faculty variants exist, §2.4).
    The repo's *code* uses left 4 cm / others 2.5 cm (`starter-template/info.typ:102-107`), which
@@ -47,7 +58,7 @@ document, that is stated.
 
 ---
 
-## 1. Ranked candidate documents (newest → oldest, by issuing authority)
+## 1. Candidate documents ranked by issuing authority (dates shown)
 
 | # | Date | Document | Issuer / authority | Governs ICT theses? |
 |---|------|----------|--------------------|---------------------|
@@ -375,7 +386,7 @@ and `docs/CTU_THESIS_GUIDELINES_VI.md` (VI twin). Salient claims, with the prima
 
 The VI guideline is **internally split**: §1.2 (`:44`) and §11.1 (`:637-638`) say L4/R2.5/T2.5/B2.5,
 while its quick-reference appendix (`:747-748`) says L3/R2/T2/B2. The EN guideline's main tables
-say L3/R2/T2/B2 throughout except the garbled §11.1 pair. `AGENTS.md:66-70` already flags the
+say L3/R2/T2/B2 throughout except the garbled §11.1 pair (since fixed when the guidelines were split into modules). `AGENTS.md` already flags the
 docs-vs-code margin conflict.
 
 ## 5. What this repo's code actually implements

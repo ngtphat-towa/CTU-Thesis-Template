@@ -7,7 +7,11 @@ reproduce and screenshots/logs when relevant.
 Before opening a PR:
 
 - Branch from `dev` (`feature/<name>`).
-- `task ci` green; docs changes also pass `task docs:check`.
+- `task ci` green; typst template changes must also compile in English and
+  Vietnamese (`task template:verify`, Typst ≥ 0.12.0); docs changes also
+  pass `task docs:check`. Useful dev commands: `task smoke`, `task --list`.
+- Conventional Commit messages (release notes are grouped from PR labels
+  mapped from those prefixes; keep PR labels in sync).
 - Update docs in the same PR as CLI/schema/academic changes.
 - Conventional Commit messages (release notes are generated from them).
 
