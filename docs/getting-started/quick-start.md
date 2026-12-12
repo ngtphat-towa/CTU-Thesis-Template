@@ -1,5 +1,7 @@
 # Khởi động nhanh
 
+Từ thư mục trống đến khung luận văn chạy được chỉ với vài lệnh — sau đó lặp lại với `check` và `preview` trong khi viết:
+
 ```bash
 ctu-thesis setup        # kiểm tra/cài môi trường một lần
 ctu-thesis new my-thesis

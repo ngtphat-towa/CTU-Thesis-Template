@@ -91,8 +91,8 @@ search index 200 — see matrix. **Not yet done:** any release tag.
 
 ## Recommendation
 
-**Ready for maintainer review and a v0.1.0 tag.** Committed and pushed to
-`feat/ctu-thesis-cli` (PR #2); GitHub CI matrix is green on ubuntu/windows/macos
-(run 48992076394). Remaining before tagging: (a) maintainer review/merge of PR #2,
-(b) logo asset check (2) sign-off. Tagging `v0.1.0` triggers `release.yml`
-(GoReleaser publish) — not done yet, pending explicit instruction.
+**Ready for a v0.1.0 tag.** CLI merged via PR #2; docs platform merged via
+PR #3 (`dev`) and promotion PR #4 (`main`); GitHub CI matrix green on
+ubuntu/windows/macos (runs 48992076394, 48992518101) and the Pages deployment
+verified live. Remaining before tagging: logo asset check (2) sign-off.
+Tagging `v0.1.0` triggers `release.yml` (GoReleaser publish).

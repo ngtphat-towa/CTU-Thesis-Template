@@ -239,8 +239,8 @@ Trường Đại học Cần Thơ
 ❌ **Sai**: Dùng font Arial hoặc Calibri  
 ✅ **Đúng**: Times New Roman 13pt
 
-❌ **Sai**: Lề trái 3cm  
-✅ **Đúng**: Lề trái 4cm (để đóng bìa)
+❌ **Sai**: Tự đoán lề trái mà không kiểm tra preset/quy định của bộ môn  
+✅ **Đúng**: Dùng preset đã chọn (`ctu-primary`: lề trái 3cm, các lề còn lại 2cm) và xác nhận với giảng viên hướng dẫn
 
 ❌ **Sai**: Giãn dòng đôi (2.0)  
 ✅ **Đúng**: Giãn dòng 1.2 cho văn bản chính
