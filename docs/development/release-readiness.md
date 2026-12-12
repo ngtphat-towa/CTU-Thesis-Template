@@ -7,7 +7,7 @@ ngày 2026-12-12) với tiếng Việt là ngôn ngữ mặc định của trang
 dưới `/en/`; `llms.txt` được công cụ Go `tools/genllms` sinh vào gốc trang.
 **Đã kiểm chứng bản deploy đầu tiên trực tiếp** (2026-12-12): gốc (VI) 200,
 `/en/` 200, `/llms.txt` + `/llms-full.txt` 200, search index 200, xem ma trận.
-**Đã phát hành v0.2.0** (tag trên `main`, run GoReleaser 49004018054 thành công, 6 archive + `SHA256SUMS` đã kiểm chứng; bản v0.1.0 trước đó dùng run 49000247453); lệnh cài đặt công khai `curl | bash` đã chạy thử local (version/doctor/new/check/build, kể cả tùy chọn font-size/leading mới) rồi gỡ cài đặt, áp dụng cho cả hai bản. **Chưa làm:** ký duyệt tài sản logo (rủi ro 2).
+**Đã phát hành v0.3.0** (tag trên `main`, run GoReleaser 49011631162 thành công, 6 archive + `SHA256SUMS` đã kiểm chứng; các bản v0.1.0/v0.2.0 trước đó dùng run 49000247453/49004018054); lệnh cài đặt công khai `curl | bash` đã chạy thử toàn trình với v0.3.0 (cài, kiểm tra cập nhật, hạ cấp bằng CLI xuống v0.2.0, nâng lại bằng trình cài đặt vì binary trước 0.3.0 chưa có lệnh `update`, đổi ngôn ngữ, build) rồi gỡ cài đặt. **Chưa làm:** ký duyệt tài sản logo (rủi ro 2).
 
 ## Năng lực đã triển khai
 
