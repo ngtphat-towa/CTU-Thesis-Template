@@ -19,6 +19,7 @@ ctu-thesis build                 # final PDF -> output/thesis.pdf
 - `thesis.toml` configuration with an interactive wizard, students never edit Typst config
 - Validation of structure, configuration, citations, images, and compilation
 - Live preview and one-command PDF builds on Windows, Linux, and macOS
+- Self-update with checksum verification (`ctu-thesis update`, downgrade via `--version`)
 - Bilingual (English/Vietnamese) writing and guidance
 
 ## Documentation

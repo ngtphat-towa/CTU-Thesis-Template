@@ -2,7 +2,7 @@
 
 | Workflow | Kích hoạt | Jobs |
 |---|---|---|
-| `ci.yml` | PR → `main`/`dev`, push `dev`, dispatch | fmt/vet/test/biên dịch mẫu trên ubuntu/windows/macos; shellcheck + parse PowerShell |
+| `ci.yml` | PR → `main`/`dev`, push `dev`, dispatch | fmt/vet/test/biên dịch mẫu/cổng độ phủ trên ubuntu/windows/macos; shellcheck + parse PowerShell |
 | `docs.yml` | PR chạm tới docs (chỉ kiểm tra), push `dev` (kiểm tra), push `main` (build + deploy), dispatch (chỉ deploy từ `main` khi chọn) | Build MkDocs strict, `tools/docscheck` + `tools/genllms`, upload artifact Pages, job deploy (`pages: write`, `id-token: write`, môi trường `github-pages`), **không bao giờ trên PR** |
 | `release.yml` | Tag `v*.*.*`, dispatch | Kiểm chứng qua `task ci`, phát hành ma trận GoReleaser, `SHA256SUMS`, ghi chú tự sinh |
 | `scheduled-checks.yml` | Cron tuần, dispatch | Kiểm tra liên kết ngoài (lychee), độ tươi dependency |

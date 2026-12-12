@@ -12,5 +12,5 @@
 - **QA tài liệu:** `task docs:check` (build strict + kiểm tra liên kết nội bộ/parity/base-path);
   liên kết ngoài chỉ chạy theo lịch (xem [CI/CD](ci-cd.md)).
 
-Cổng chặn: `task ci` = kiểm tra fmt → vet → test → xác minh mẫu.
+Cổng chặn: `task ci` gồm kiểm tra fmt, vet, test, xác minh mẫu và cổng độ phủ trên các gói nội bộ (`task coverage:gate`, ép buộc trong CI).
 Độ phủ statement được báo bởi `task coverage`; đó là sàn để nâng theo từng giai đoạn.

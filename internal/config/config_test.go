@@ -93,6 +93,16 @@ func TestValidatePreferences(t *testing.T) {
 	}
 }
 
+func TestLoadParseError(t *testing.T) {
+	p := filepath.Join(t.TempDir(), "thesis.toml")
+	if err := os.WriteFile(p, []byte("this is = = not toml [[["), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Load(p); err == nil {
+		t.Error("expected parse error")
+	}
+}
+
 func TestLoadMissingFile(t *testing.T) {
 	if _, err := Load(filepath.Join(t.TempDir(), "nope.toml")); err == nil {
 		t.Error("expected error for missing file")

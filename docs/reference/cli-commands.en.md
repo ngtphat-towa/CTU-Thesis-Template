@@ -22,10 +22,12 @@ Available Commands:
   guide       Show student guidance topics
   help        Help about any command
   init        Initialize a thesis project in an existing directory
+  locale      Show or change the project language (localization)
   new         Create a new thesis project
   preview     Live-preview the thesis (recompiles on every save)
   setup       Prepare the writing environment (Typst + fonts check)
   template    Inspect template version and updates
+  update      Check for and install a newer (or chosen older) release
   version     Show CLI, template, schema and ruleset versions
 
 Flags:
@@ -59,9 +61,11 @@ Flags:
       --citation-style string   citation style: ieee or apa
       --class string            student class
       --dry-run                 show what would be created, write nothing
+      --font-size float         body font size in pt (9-16, default 13)
       --force                   overwrite an existing non-empty directory
   -h, --help                    help for new
       --language string         primary language: en or vi
+      --leading-cm float        extra line spacing in cm (0-0.6, default 0.25)
       --no-input                do not prompt; use flags/defaults
       --ruleset string          formatting ruleset preset: ctu-primary or ctu-legacy
       --student-id string       student ID, e.g. B2026001
@@ -89,8 +93,10 @@ Flags:
       --citation-style string   citation style: ieee or apa
       --class string            student class
       --dir string              target directory (default ".")
+      --font-size float         body font size in pt (9-16, default 13)
   -h, --help                    help for init
       --language string         primary language: en or vi
+      --leading-cm float        extra line spacing in cm (0-0.6, default 0.25)
       --no-input                do not prompt; use flags/defaults
       --ruleset string          formatting ruleset preset: ctu-primary or ctu-legacy
       --student-id string       student ID, e.g. B2026001
@@ -120,8 +126,10 @@ Flags:
       --citation-style string   citation style: ieee or apa
       --class string            student class
       --dir string              project directory containing thesis.toml (default ".")
+      --font-size float         body font size in pt (9-16, default 13)
   -h, --help                    help for configure
       --language string         primary language: en or vi
+      --leading-cm float        extra line spacing in cm (0-0.6, default 0.25)
       --no-input                do not prompt; require flags
       --ruleset string          formatting ruleset preset: ctu-primary or ctu-legacy
       --student-id string       student ID, e.g. B2026001
@@ -276,6 +284,62 @@ Flags:
   -h, --help         help for template
 
 Use "ctu-thesis template [command] --help" for more information about a command.
+```
+
+## `ctu-thesis update`
+
+```text
+Check GitHub Releases for a newer ctu-thesis version and, after
+confirmation, download, checksum-verify, and install it over the
+current executable.
+
+  ctu-thesis update                 update to the latest release
+  ctu-thesis update --check         only report availability
+  ctu-thesis update --version 0.1.0 install a specific version (downgrade allowed)
+  ctu-thesis update --force         reinstall the current version
+
+With --no-input, no confirmation is asked. A failed download or checksum
+leaves the current binary untouched.
+
+Usage:
+  ctu-thesis update [flags]
+
+Examples:
+  ctu-thesis update --check
+  ctu-thesis update --no-input
+
+Flags:
+      --check            only check whether an update is available
+      --force            reinstall even if already at the target version
+  -h, --help             help for update
+      --no-input         do not ask for confirmation
+      --version string   install this specific version instead of latest (downgrade allowed)
+```
+
+## `ctu-thesis locale`
+
+```text
+Show the thesis language configured in thesis.toml, or change it
+with "locale set en|vi". Changing the language switches captions,
+headings and front matter on the next build; localized fields that are
+empty fall back to the other locale instead of breaking the compile.
+
+Usage:
+  ctu-thesis locale [flags]
+  ctu-thesis locale [command]
+
+Examples:
+  ctu-thesis locale
+  ctu-thesis locale set vi
+
+Available Commands:
+  set         Set the project language
+
+Flags:
+      --dir string   project directory (default ".")
+  -h, --help         help for locale
+
+Use "ctu-thesis locale [command] --help" for more information about a command.
 ```
 
 ## `ctu-thesis version`

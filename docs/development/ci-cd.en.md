@@ -2,7 +2,7 @@
 
 | Workflow | Triggers | Jobs |
 |---|---|---|
-| `ci.yml` | PR → `main`/`dev`, push `dev`, dispatch | fmt/vet/test/template-compile on ubuntu/windows/macos; shellcheck + PowerShell parse |
+| `ci.yml` | PR → `main`/`dev`, push `dev`, dispatch | fmt/vet/test/template-compile/coverage gate on ubuntu/windows/macos; shellcheck + PowerShell parse |
 | `docs.yml` | PRs touching docs (validate only), push `dev` (validate), push `main` (build + deploy), dispatch (deploy only from `main` when opted in) | Strict MkDocs build, `tools/docscheck` + `tools/genllms`, Pages artifact upload, deploy job (`pages: write`, `id-token: write`, `github-pages` environment), **never on PRs** |
 | `release.yml` | Tag `v*.*.*`, dispatch | Verify via `task ci`, GoReleaser matrix publish, `SHA256SUMS`, generated notes |
 | `scheduled-checks.yml` | Weekly cron, dispatch | External link check (lychee), dependency freshness |

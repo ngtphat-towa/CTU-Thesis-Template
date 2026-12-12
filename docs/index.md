@@ -19,6 +19,7 @@ ctu-thesis build                 # PDF cuối -> output/thesis.pdf
 - Cấu hình `thesis.toml` bằng wizard tương tác, sinh viên không bao giờ sửa cấu hình Typst
 - Kiểm tra cấu trúc, cấu hình, trích dẫn, hình ảnh và biên dịch
 - Xem trước trực tiếp và tạo PDF bằng một lệnh trên Windows, Linux và macOS
+- Tự cập nhật có kiểm chứng checksum (`ctu-thesis update`, hạ cấp bằng `--version`)
 - Viết và hướng dẫn song ngữ Anh–Việt
 
 ## Tài liệu

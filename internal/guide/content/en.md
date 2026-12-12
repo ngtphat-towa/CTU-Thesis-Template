@@ -19,6 +19,8 @@ How: run `ctu-thesis configure` and answer the questions; you may also edit `the
 Mistake: editing a student's name inside `template/` or chapter files, your next build will use `thesis.toml` instead.
 Fix: change the value with `ctu-thesis configure`, save, then run `ctu-thesis check`.
 
+Formatting preferences: `thesis.toml` `[format]` also accepts `font_size_pt` (9-16, default 13) and `leading_cm` (0-0.6, default 0.25) for body size and line spacing. Set them with `ctu-thesis configure --font-size 14 --leading-cm 0.3` or edit TOML directly; out-of-range values are rejected by `ctu-thesis check`. Presets (`ruleset`, `citation_style`, `running_title`) stay maintainer-owned selections, not measurements.
+
 ## chapters
 What: each chapter is a `.typ` file under `chapters/`; the `part*.typ` files only collect chapter files together.
 When: when you write or replace the body text of the thesis.
@@ -132,3 +134,17 @@ When: after adding a citation such as `@smith2020` that is not yet in the biblio
 How: run `ctu-thesis check`; it lists every cited key that has no entry.
 Mistake: a typo, `@smiht2020` in the text versus `smith2020` in the `.bib` file.
 Fix: add the missing entry to `backmatter/bibliography.bib` or correct the `@key`, then run `ctu-thesis check` again.
+
+## updating
+What: `ctu-thesis update` checks GitHub Releases and installs a newer binary over the current one, verifying SHA256SUMS before replacing anything.
+When: when `ctu-thesis update --check` reports an update, or when you deliberately want a specific older version (downgrade).
+How: run `ctu-thesis update --check` to see availability, then `ctu-thesis update` to install; add `--no-input` to skip confirmation, `--version 0.1.0` for a specific release, or `--force` to reinstall the same version.
+Mistake: expecting an update to change your thesis files, it only replaces the ctu-thesis binary; project files are never touched by updates.
+Fix: if a download fails its checksum the update aborts and the current binary stays in place; re-run when the network is stable.
+
+## localization
+What: the project language lives in `thesis.toml` (`thesis.language`, "en" or "vi") and drives captions, headings, and front matter at build time.
+When: when you switch between writing in English and Vietnamese, or hand a project to a collaborator working in the other language.
+How: run `ctu-thesis locale` to see the current setting, `ctu-thesis locale set vi` (or `en`) to change it atomically in thesis.toml, then rebuild with `ctu-thesis build`.
+Mistake: editing Typst files directly to change language, instead of the one setting in thesis.toml.
+Fix: set the language with the locale command; empty localized fields fall back to the other locale instead of breaking the compile, and `ctu-thesis check` reports gaps.

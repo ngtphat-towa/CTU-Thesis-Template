@@ -12,6 +12,6 @@
 - **Docs QA:** `task docs:check` (strict build + internal-link/parity/base-path
   checks); external links only on schedule (see [CI/CD](ci-cd.md)).
 
-Gate: `task ci` = fmt-check → vet → tests → template verify.
+Gate: `task ci` = fmt-check, vet, tests, template verify, and a coverage gate over the internal packages (`task coverage:gate`, enforced in CI).
 Statement coverage is reported by `task coverage`; it is a floor to raise
 per phase, not a vanity metric.

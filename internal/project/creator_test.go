@@ -81,6 +81,36 @@ func TestCreateRefusesExistingDirAndDryRun(t *testing.T) {
 	}
 }
 
+func TestCreateNilConfig(t *testing.T) {
+	if _, err := Create(CreateOptions{Dir: filepath.Join(t.TempDir(), "x")}); err == nil {
+		t.Error("expected error for nil config")
+	}
+}
+
+func TestCreateForceOverwrites(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "proj")
+	if _, err := Create(CreateOptions{Dir: dir, Config: cfgFor("en")}); err != nil {
+		t.Fatal(err)
+	}
+	stale := filepath.Join(dir, "stale.txt")
+	if err := os.WriteFile(stale, []byte("stale"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Create(CreateOptions{Dir: dir, Config: cfgFor("vi"), Force: true}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(stale); !os.IsNotExist(err) {
+		t.Error("force recreate should remove stale files")
+	}
+	loaded, err := config.Load(filepath.Join(dir, "thesis.toml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if loaded.Thesis.Language != "vi" {
+		t.Errorf("force recreate language = %q", loaded.Thesis.Language)
+	}
+}
+
 func TestInitIdempotentAndPreservesConfig(t *testing.T) {
 	dir := t.TempDir()
 	res, err := Init(dir, cfgFor("vi"))

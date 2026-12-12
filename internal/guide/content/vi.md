@@ -19,6 +19,8 @@ Cách làm: chạy `ctu-thesis configure` và trả lời các câu hỏi; bạn
 Lỗi thường gặp: sửa tên sinh viên trong `template/` hoặc trong tệp chương, lần biên dịch sau sẽ dùng `thesis.toml`.
 Cách sửa: thay đổi giá trị bằng `ctu-thesis configure`, lưu lại, rồi chạy `ctu-thesis check`.
 
+Tùy chọn định dạng: `thesis.toml` `[format]` cũng nhận `font_size_pt` (9-16, mặc định 13) và `leading_cm` (0-0,6, mặc định 0,25) cho cỡ chữ thân bài và giãn dòng. Đặt bằng `ctu-thesis configure --font-size 14 --leading-cm 0.3` hoặc sửa trực tiếp TOML; giá trị ngoài khoảng bị `ctu-thesis check` từ chối. Các preset (`ruleset`, `citation_style`, `running_title`) vẫn là lựa chọn do người bảo trì mẫu quản lý, không phải giá trị đo.
+
 ## chapters
 Chương là gì: mỗi chương là một tệp `.typ` trong `chapters/`; các tệp `part*.typ` chỉ gom các tệp chương lại với nhau.
 Khi nào dùng: khi bạn viết hoặc thay thế phần thân của khóa luận.
@@ -132,3 +134,17 @@ Khi nào dùng: sau khi thêm trích dẫn như `@smith2020` chưa có trong dan
 Cách làm: chạy `ctu-thesis check`; chương trình liệt kê mọi khóa đã trích dẫn nhưng chưa có mục.
 Lỗi thường gặp: gõ sai chính tả, `@smiht2020` trong văn bản so với `smith2020` trong tệp `.bib`.
 Cách sửa: thêm mục còn thiếu vào `backmatter/bibliography.bib` hoặc sửa `@key`, rồi chạy lại `ctu-thesis check`.
+
+## updating
+Cập nhật là gì: `ctu-thesis update` kiểm tra GitHub Releases và cài bản binary mới hơn đè lên bản hiện tại, xác minh SHA256SUMS trước khi thay thế.
+Khi nào dùng: khi `ctu-thesis update --check` báo có bản mới, hoặc khi bạn chủ ý muốn một bản cũ hơn cụ thể (hạ cấp phiên bản).
+Cách làm: chạy `ctu-thesis update --check` để xem tình trạng, rồi `ctu-thesis update` để cài; dùng `--no-input` để bỏ qua xác nhận, `--version 0.1.0` cho một bản phát hành cụ thể, hoặc `--force` để cài lại cùng phiên bản.
+Lỗi thường gặp: tưởng cập nhật sẽ sửa tệp luận văn, thực tế cập nhật chỉ thay binary ctu-thesis; không bao giờ động vào tệp dự án.
+Cách sửa: nếu tải xuống sai checksum, cập nhật hủy bỏ và binary hiện tại giữ nguyên; chạy lại khi mạng ổn định.
+
+## localization
+Bản địa hóa là gì: ngôn ngữ của dự án nằm trong `thesis.toml` (`thesis.language`, "en" hoặc "vi") và điều khiển chú thích, tiêu đề, trang đầu khi build.
+Khi nào dùng: khi bạn chuyển qua lại giữa viết tiếng Anh và tiếng Việt, hoặc bàn giao dự án cho cộng tác viên dùng ngôn ngữ còn lại.
+Cách làm: chạy `ctu-thesis locale` để xem thiết lập hiện tại, `ctu-thesis locale set vi` (hoặc `en`) để thay đổi nguyên tử trong thesis.toml, rồi build lại bằng `ctu-thesis build`.
+Lỗi thường gặp: sửa trực tiếp tệp Typst để đổi ngôn ngữ, thay vì thiết lập duy nhất trong thesis.toml.
+Cách sửa: đặt ngôn ngữ bằng lệnh locale; trường locale trống sẽ dự phòng sang locale còn lại thay vì làm hỏng biên dịch, và `ctu-thesis check` báo các thiếu sót.

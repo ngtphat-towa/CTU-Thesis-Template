@@ -51,6 +51,43 @@ func TestBuildWithFakeTypst(t *testing.T) {
 	}
 }
 
+func TestResolveOutput(t *testing.T) {
+	if got := ResolveOutput(BuildOptions{Dir: "/proj"}); got != "/proj/output/thesis.pdf" {
+		t.Errorf("default output = %q", got)
+	}
+	if got := ResolveOutput(BuildOptions{Dir: "/proj", Output: "final/x.pdf"}); got != "/proj/final/x.pdf" {
+		t.Errorf("relative output = %q", got)
+	}
+	if got := ResolveOutput(BuildOptions{Dir: "/proj", Output: "/abs/x.pdf"}); got != "/abs/x.pdf" {
+		t.Errorf("absolute output = %q", got)
+	}
+}
+
+func TestBuildTypstNotFoundAutoDetect(t *testing.T) {
+	dir := scaffold(t)
+	t.Setenv("PATH", t.TempDir())
+	t.Setenv("HOME", t.TempDir())
+	_, err := Build(BuildOptions{Dir: dir})
+	if err == nil || !strings.Contains(err.Error(), "Typst not found") {
+		t.Errorf("expected Typst-not-found guidance, got %v", err)
+	}
+}
+
+func TestBuildMissingMainTyp(t *testing.T) {
+	dir := scaffold(t)
+	if err := os.Remove(filepath.Join(dir, "main.typ")); err != nil {
+		t.Fatal(err)
+	}
+	_, err := Build(BuildOptions{Dir: dir, TypstPath: fakeTypst(t)})
+	if err == nil || !containErr(err, "main.typ") {
+		t.Errorf("expected main.typ error, got %v", err)
+	}
+}
+
+func containErr(err error, sub string) bool {
+	return err != nil && strings.Contains(err.Error(), sub)
+}
+
 func TestBuildMissingTypstAndBadConfig(t *testing.T) {
 	dir := scaffold(t)
 	if _, err := Build(BuildOptions{Dir: dir, TypstPath: filepath.Join(t.TempDir(), "nope")}); err == nil {
