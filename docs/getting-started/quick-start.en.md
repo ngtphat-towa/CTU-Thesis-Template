@@ -1,3 +1,7 @@
+---
+description: "From an empty folder to a working thesis skeleton: your first CTU Thesis CLI commands."
+---
+
 # Quick start
 
 From an empty folder to a working thesis skeleton in a few commands, then iterate with `check` and `preview` as you write:

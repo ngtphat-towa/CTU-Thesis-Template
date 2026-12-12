@@ -3,8 +3,12 @@
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Typst](https://img.shields.io/badge/made_with-Typst-239dad.svg)](https://typst.app/)
 [![CTU](https://img.shields.io/badge/Can_Tho-University-003399.svg)](https://www.ctu.edu.vn/)
+[![Release](https://img.shields.io/github/v/release/phatngth-dev/CTU-Thesis-Template)](https://github.com/phatngth-dev/CTU-Thesis-Template/releases)
+[![Docs](https://img.shields.io/badge/docs-phatngth--dev.github.io-blue)](https://phatngth-dev.github.io/CTU-Thesis-Template/)
 
 [Tiếng Việt](#tiếng-việt) | [English](#english) | [Trang tài liệu / Documentation](https://phatngth-dev.github.io/CTU-Thesis-Template/)
+
+**Từ khóa / Keywords:** luận văn tốt nghiệp, mẫu luận văn Typst, ĐHCT, Đại học Cần Thơ, Can Tho University, CTU thesis template, Typst thesis, graduation thesis, LaTeX alternative, academic writing
 
 > **Miễn trừ trách nhiệm:** Mẫu này dựa trên các nguồn chính thức của ĐHCT
 > (đặc biệt là khung quy định học vụ QĐ 3266/QĐ-ĐHCT, 2024). Tính đến
@@ -101,6 +105,17 @@ task docs:check   # kiểm tra trang tài liệu (parity EN/VI, liên kết, llm
 Xem [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) và
 [trang tài liệu](https://phatngth-dev.github.io/CTU-Thesis-Template/).
 
+### Hỏi đáp nhanh
+
+**Hỏi: Tôi chưa biết Typst thì bắt đầu từ đâu?**
+Đáp: Cài CLI rồi chạy `ctu-thesis setup`, `ctu-thesis new`, `ctu-thesis configure` (wizard bằng tiếng Anh hoặc Việt theo ngôn ngữ tài liệu bạn đọc). Các chương mẫu trong Typst là điểm bắt đầu; xem [Hướng dẫn từng bước](https://phatngth-dev.github.io/CTU-Thesis-Template/tutorials/first-thesis/).
+
+**Hỏi: Cần cài gì trước?**
+Đáp: Chỉ cần binary `ctu-thesis` và Typst ≥ 0.12.0 để build PDF tại máy (setup có thể cài Typst ở mức người dùng), hoặc dùng Typst web app.
+
+**Hỏi: Cập nhật và hạ cấp phiên bản thế nào?**
+Đáp: `ctu-thesis update --check` để kiểm tra, `ctu-thesis update` để nâng cấp, `--version <x.y.z>` để cài bản cụ thể (kể cả hạ cấp). Binary cũ hơn v0.3.0 chưa có lệnh này; hãy cài lại bằng lệnh cài đặt ở trên.
+
 ---
 
 <a name="english"></a>
@@ -179,6 +194,17 @@ task docs:check   # documentation checks (EN/VI parity, links, llms.txt)
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md), and the
 [documentation site](https://phatngth-dev.github.io/CTU-Thesis-Template/).
+
+### FAQ
+
+**Q: I have never used Typst. Where do I start?**
+A: Install the CLI, then run `ctu-thesis setup`, `ctu-thesis new`, and `ctu-thesis configure` (the wizard asks for your details in plain questions). The sample Typst chapters are your starting point; see the [step-by-step tutorial](https://phatngth-dev.github.io/CTU-Thesis-Template/en/tutorials/first-thesis/).
+
+**Q: What do I need to install first?**
+A: Only the `ctu-thesis` binary plus Typst ≥ 0.12.0 for local PDF builds (`setup` can install Typst per-user), or use the Typst web app instead.
+
+**Q: How do I update or downgrade?**
+A: `ctu-thesis update --check` reports availability, `ctu-thesis update` installs the latest, and `--version <x.y.z>` installs a specific release (downgrades included). Binaries older than v0.3.0 have no `update` command; upgrade those by rerunning the install command above.
 
 ---
 

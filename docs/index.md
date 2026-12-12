@@ -1,3 +1,7 @@
+---
+description: "CTU Thesis CLI tạo, cấu hình, kiểm tra, xem trước và build luận văn tốt nghiệp Đại học Cần Thơ bằng Typst, với tài liệu Anh/Việt đầy đủ."
+---
+
 # Mẫu Luận Văn ĐHCT
 
 **CTU Thesis CLI** giúp bạn tạo và quản lý toàn bộ luận văn tốt nghiệp Đại học
@@ -33,3 +37,19 @@ Bắt đầu với [Cài đặt](getting-started/installation.md), rồi
 > tùy bộ môn và giảng viên hướng dẫn. Luôn đối chiếu định dạng cuối cùng với GVHD,
 > kiểm tra tự động không đảm bảo luận văn được chấp nhận. Xem
 > [Nghiên cứu chuẩn ĐHCT](explanation/ctu-standard-research.md).
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "CTU Thesis CLI",
+  "alternateName": "Mẫu Luận Văn ĐHCT bằng Typst",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Windows, Linux, macOS",
+  "url": "https://phatngth-dev.github.io/CTU-Thesis-Template/",
+  "description": "Tạo, cấu hình, kiểm tra, xem trước và build luận văn tốt nghiệp Đại học Cần Thơ bằng Typst.",
+  "inLanguage": ["vi", "en"],
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+}
+</script>

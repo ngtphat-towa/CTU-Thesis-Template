@@ -4,7 +4,7 @@
     "identifier": "ctu-thesis-template",
     "name": "CTU Thesis Template (Typst)",
     "version": "1.0.0",
-    "description": "A modern, high-performance thesis template for Can Tho University (CTU) students, built using Typst.",
+    "description": "CTU Thesis CLI: Typst thesis template and project manager for Can Tho University (EN/VI docs).",
     "license": "https://spdx.org/licenses/MIT",
     "author": [
         {

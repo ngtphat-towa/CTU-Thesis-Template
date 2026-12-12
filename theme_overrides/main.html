@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block site_meta %}
+  {{ super() }}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  {% if page is defined and page.title and not page.is_homepage %}
+  <meta property="og:title" content="{{ page.title | striptags }} - {{ config.site_name }}">
+  {% else %}
+  <meta property="og:title" content="{{ config.site_name }}">
+  {% endif %}
+  {% if page is defined and page.meta and page.meta.description %}
+  <meta property="og:description" content="{{ page.meta.description }}">
+  {% elif config.site_description %}
+  <meta property="og:description" content="{{ config.site_description }}">
+  {% endif %}
+  {% if page is defined and page.canonical_url %}
+  <meta property="og:url" content="{{ page.canonical_url }}">
+  {% else %}
+  <meta property="og:url" content="{{ config.site_url }}">
+  {% endif %}
+  <meta property="og:image" content="{{ config.site_url }}assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CTU Thesis CLI, Mẫu Luận Văn Đại Học Cần Thơ bằng Typst">
+  <meta property="og:locale" content="{{ config.theme.language }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ config.site_url }}assets/og.png">
+  <meta name="twitter:title" content="{{ (page.title | striptags ~ ' - ' ~ config.site_name) if page is defined and page.title and not page.is_homepage else config.site_name }}">
+  <meta name="keywords" content="CTU, Can Tho University, Đại học Cần Thơ, luận văn tốt nghiệp, Typst, thesis template, graduation thesis, LaTeX alternative">
+{% endblock %}

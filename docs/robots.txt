@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://phatngth-dev.github.io/CTU-Thesis-Template/sitemap.xml

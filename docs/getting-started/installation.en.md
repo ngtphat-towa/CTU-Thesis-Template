@@ -1,3 +1,7 @@
+---
+description: "Install the CTU Thesis CLI on Linux, macOS and Windows with checksum-verified installers, no Go or Python needed."
+---
+
 # Installation
 
 Install the `ctu-thesis` binary (no Go, Python, Node.js, or Task needed):
