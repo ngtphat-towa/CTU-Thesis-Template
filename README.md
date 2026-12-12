@@ -4,7 +4,7 @@
 [![Typst](https://img.shields.io/badge/made_with-Typst-239dad.svg)](https://typst.app/)
 [![CTU](https://img.shields.io/badge/Can_Tho-University-003399.svg)](https://www.ctu.edu.vn/)
 
-[English](#english) | [Tiếng Việt](README-VI.md)
+[English](#english) | [Tiếng Việt](README-VI.md) | [Documentation site](https://ngtphat-towa.github.io/CTU-Thesis-Template/)
 
 > **Disclaimer:** This template follows CTU primary sources (notably the
 > QĐ 3266/QĐ-ĐHCT academic-affairs framework, 2024). No university-wide

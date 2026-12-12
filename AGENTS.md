@@ -3,8 +3,8 @@
 Go CLI (`ctu-thesis`, Cobra) + embedded Typst template for Can Tho University theses.
 Canonical template lives ONLY in `internal/assets/templates/default/` (Go `embed`);
 `starter-template/` and the Bash/PowerShell generators were removed on `feat/ctu-thesis-cli`.
-Spec/plan: `docs/superpowers/specs/2026-12-12-ctu-thesis-cli-design.md`,
-`docs/superpowers/plans/2026-12-12-ctu-thesis-cli.md`. **No commits until the user explicitly
+Spec/plan: `docs/development/superpowers/cli-design.md`,
+`docs/development/superpowers/cli-plan.md`. **No commits until the user explicitly
 asks** — stage only (`git add`), even where a skill says commit.
 
 ## Build / verify
@@ -18,6 +18,8 @@ asks** — stage only (`git add`), even where a skill says commit.
 - Old root `Makefile` + `.github/workflows/build.yml` were stale (compiled a nonexistent root
   `main.typ`, CI pinned Typst 0.11.0) — superseded by `ci.yml`/`release.yml` + Taskfile.
 - `*.pdf` is gitignored; don't commit build output.
+- Docs site (MkDocs, `docs/` source, EN default + `.vi.md` suffix mirrors): `task docs:install|serve|build|check|deploy-check`
+  (strict build + `scripts/docs_check.py` parity/link/base-path checks). `site/` and `.venv-docs/` are gitignored — never edit generated output.
 
 ## Single source of truth — the main trap (inverted)
 

@@ -31,3 +31,7 @@ ehthumbs.db
 dist/
 coverage.out
 /ctu-thesis
+
+# MkDocs build output and venv
+site/
+.venv-docs/

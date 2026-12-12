@@ -1,0 +1,32 @@
+name: Scheduled checks
+
+on:
+  schedule:
+    # Weekly, Mondays 06:00 UTC. External-link and freshness checks are
+    # too slow/flaky for every commit; they belong here.
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  external-links:
+    name: external link check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check external links in documentation sources
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --max-retries 2
+            --timeout 20
+            'docs/**/*.md'
+            'README.md'
+            'README-VI.md'
+          fail: true

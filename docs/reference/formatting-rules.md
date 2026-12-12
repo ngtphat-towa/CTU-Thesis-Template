@@ -9,22 +9,22 @@
 >
 > While this document strives for accuracy based on Decision 4125/QĐ-ĐHCT, errors may occur.
 > 1.  **Always verify** the latest requirements with your **Advisor** and **Department**, as specific rules may change.
-> 2.  If you find any discrepancies or errors, please **[open an issue](../../.github/ISSUE_TEMPLATE/bug_report.md)** or submit a **Pull Request**. Your contributions help the entire CTU student community!
+> 2.  If you find any discrepancies or errors, please **[open an issue](https://github.com/ngtphat-towa/CTU-Thesis-Template/issues/new?template=bug_report.md)** or submit a **Pull Request**. Your contributions help the entire CTU student community!
 
 ---
 
 ## 📋 Table of Contents
 
-1. [General Requirements](#general-requirements)
-2. [Document Structure](#document-structure)
-3. [Formatting Standards](#formatting-standards)
-4. [Front Matter](#front-matter)
-5. [Main Content](#main-content)
-6. [Back Matter](#back-matter)
-7. [Citations and References](#citations-and-references)
-8. [Figures and Tables](#figures-and-tables)
-9. [Code and Technical Content](#code-and-technical-content)
-10. [Submission Requirements](#submission-requirements)
+1. General Requirements
+2. Document Structure
+3. Formatting Standards
+4. Front Matter
+5. Main Content
+6. Back Matter
+7. Citations and References
+8. Figures and Tables
+9. Code and Technical Content
+10. Submission Requirements
 
 ---
 
