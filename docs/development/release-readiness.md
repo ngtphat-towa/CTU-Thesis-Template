@@ -4,7 +4,9 @@ CLI đã merge vào `main` qua PR #2 (merge `78a2dc3`); CI xanh trên
 ubuntu/windows/macos (run 48992518101). Nền tảng tài liệu đã merge vào `dev`
 qua PR #3. **GitHub Pages đã bật** (`build_type: workflow`, kiểm chứng qua API
 ngày 2026-12-12) với tiếng Việt là ngôn ngữ mặc định của trang và tiếng Anh
-dưới `/en/`; `llms.txt` được công cụ Go `tools/genllms` sinh vào gốc trang.
+dưới `/en/`; `llms.txt` được công cụ Go `tools/genllms` sinh vào gốc trang. Quyền sở hữu repository đã chuyển từ `ngtphat-towa` sang
+`phatngth-dev` (hoàn thành 2026-12-12; URL repo cũ chuyển hướng, Pages nay
+phục vụ từ URL của chủ sở hữu mới).
 **Đã kiểm chứng bản deploy đầu tiên trực tiếp** (2026-12-12): gốc (VI) 200,
 `/en/` 200, `/llms.txt` + `/llms-full.txt` 200, search index 200, xem ma trận.
 **Đã phát hành v0.3.0** (tag trên `main`, run GoReleaser 49011631162 thành công, 6 archive + `SHA256SUMS` đã kiểm chứng; các bản v0.1.0/v0.2.0 trước đó dùng run 49000247453/49004018054); lệnh cài đặt công khai `curl | bash` đã chạy thử toàn trình với v0.3.0 (cài, kiểm tra cập nhật, hạ cấp bằng CLI xuống v0.2.0, nâng lại bằng trình cài đặt vì binary trước 0.3.0 chưa có lệnh `update`, đổi ngôn ngữ, build) rồi gỡ cài đặt. **Chưa làm:** ký duyệt tài sản logo (rủi ro 2).
