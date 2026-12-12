@@ -1,0 +1,32 @@
+# GitHub Release notes categories (used by GoReleaser `changelog.use: github`).
+# Conventional-commit prefixes map to sections via the labels below; keep the
+# PR labels in sync with these (Dependabot applies `dependencies`).
+changelog:
+  exclude:
+    labels:
+      - ignore-for-release
+      - no-changelog
+  categories:
+    - title: Features
+      labels:
+        - feat
+    - title: Bug Fixes
+      labels:
+        - fix
+    - title: Documentation
+      labels:
+        - docs
+    - title: Tests
+      labels:
+        - test
+    - title: Dependencies
+      labels:
+        - deps
+        - dependencies
+    - title: Build & CI/CD
+      labels:
+        - ci
+        - build
+    - title: Others
+      labels:
+        - "*"

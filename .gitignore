@@ -26,3 +26,8 @@ ehthumbs.db
 .DS_Store
 .AppleDouble
 .LSOverride
+
+# GoReleaser snapshot output
+dist/
+coverage.out
+/ctu-thesis
