@@ -1,0 +1,10 @@
+# Normalize line endings to LF on every platform (Windows checkouts with
+# autocrlf otherwise make `gofmt -l` report CRLF files as unformatted).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.ico binary

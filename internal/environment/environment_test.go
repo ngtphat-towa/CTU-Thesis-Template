@@ -4,6 +4,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 )
@@ -73,9 +74,11 @@ func TestInstallTypstUsesAssetAndExtracts(t *testing.T) {
 	if err != nil || string(b) != "fake-typst-binary" {
 		t.Errorf("installed content wrong: %q err=%v", b, err)
 	}
-	fi, _ := os.Stat(got)
-	if fi.Mode()&0o100 == 0 {
-		t.Error("installed binary not executable")
+	if runtime.GOOS != "windows" {
+		fi, _ := os.Stat(got)
+		if fi.Mode()&0o100 == 0 {
+			t.Error("installed binary not executable")
+		}
 	}
 }
 

@@ -38,7 +38,7 @@ jobs:
           go-version-file: go.mod
 
       - name: Set up Task
-        uses: arduino/setup-task@v2
+        run: go install github.com/go-task/task/v3/cmd/task@latest
 
       - name: Run task ci
         run: task ci
