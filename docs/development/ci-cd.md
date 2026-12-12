@@ -10,3 +10,18 @@
 Publishing rules: documentation deploys only from validated `main`;
 releases only from tags on `main`; no `gh-pages` branch involved —
 Pages source must be **GitHub Actions**.
+
+## Enabling GitHub Pages (one-time, repository admin)
+
+The `phatngth-dev` maintainer account has write (not admin) access, and the
+Pages API returns 404 for non-admins. A repository **admin** must do this once:
+
+1. Repository **Settings → Pages**.
+2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+3. Save. (No branch/folder source — do not select "Deploy from a branch".)
+
+After that, merging the `dev → main` promotion PR (or dispatching
+`docs.yml` from `main` with `deploy=true`) publishes
+<https://ngtphat-towa.github.io/CTU-Thesis-Template/>. Until Pages is
+enabled, the deploy job fails by design — that failure means "waiting for
+the admin step", not a docs build problem (build/validate stays green).

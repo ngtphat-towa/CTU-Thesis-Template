@@ -10,3 +10,19 @@
 Quy tắc phát hành: tài liệu chỉ deploy từ `main` đã kiểm chứng;
 release chỉ từ tag trên `main`; không dùng nhánh `gh-pages` —
 nguồn Pages phải là **GitHub Actions**.
+
+## Bật GitHub Pages (một lần, quản trị viên repository)
+
+Tài khoản maintainer `phatngth-dev` có quyền write (không phải admin), và
+API Pages trả 404 cho người không phải admin. Một **quản trị viên** của
+repository cần thực hiện một lần:
+
+1. **Settings → Pages** của repository.
+2. Mục **Build and deployment → Source**, chọn **GitHub Actions**.
+3. Save. (Không chọn nguồn branch/folder — không chọn "Deploy from a branch".)
+
+Sau đó, merge PR khuyến mãi `dev → main` (hoặc dispatch `docs.yml` từ
+`main` với `deploy=true`) sẽ phát hành
+<https://ngtphat-towa.github.io/CTU-Thesis-Template/>. Trước khi Pages được bật,
+job deploy thất bại là đúng thiết kế — nghĩa là "đang chờ bước quản trị",
+không phải lỗi build tài liệu (build/kiểm tra vẫn xanh).

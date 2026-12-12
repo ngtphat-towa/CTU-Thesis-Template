@@ -1,7 +1,9 @@
-# Release Readiness — CTU Thesis CLI v0.1.0 (working tree, 2026-12-12)
+# Release Readiness — CTU Thesis CLI v0.1.0 (2026-12-12)
 
-Branch: `feat/ctu-thesis-cli` · Base: `99114a0` (main) · **Nothing committed/tagged yet**
-(per maintainer instruction: stage only until explicitly asked to commit).
+CLI merged to `main` via PR #2 (merge `78a2dc3`); CI green on ubuntu/windows/macos
+(run 48992518101). Documentation platform on `feat/docs-github-pages` → PR #3 to `dev`.
+**Not yet done:** Pages enable (repo-admin action, see below), `dev → main` promotion,
+and any release tag.
 
 ## Implemented capabilities
 
@@ -61,6 +63,13 @@ Branch: `feat/ctu-thesis-cli` · Base: `99114a0` (main) · **Nothing committed/t
 - **Published GitHub Release** — none (no tag without maintainer instruction;
   local GoReleaser snapshot + `release` workflow YAML verified — see matrix).
   The `release.yml` workflow itself has not been triggered (needs a `v*` tag).
+- **GitHub Pages site** — workflow + content are merged-ready and validated in CI
+  (Docs workflow green on PRs, deploy correctly skipped), but Pages is **not enabled**
+  on the repository and the API enable call returns 404 for the write-only maintainer
+  account. A repo admin must set Settings → Pages → Source = "GitHub Actions" once;
+  see [CI/CD](ci-cd.md#enabling-github-pages-one-time-repository-admin).
+  The `dev → main` promotion PR stays draft until that is done, so no failing
+  deploy job is triggered prematurely.
 
 ## Known limitations & risks
 
