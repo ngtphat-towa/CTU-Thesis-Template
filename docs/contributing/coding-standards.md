@@ -1,14 +1,14 @@
-# Coding standards
+# Tiêu chuẩn lập trình
 
-- **Go:** `gofmt` clean, `go vet` clean; one responsibility per file;
-  CLI is presentation-only, services return coded errors.
-- **Typst:** the embedded tree under `internal/assets/templates/default/`
-  is the single source of truth — never copy Typst into Go strings or scripts.
-- **Config:** students edit `thesis.toml` only; academic rules live in
-  maintainer presets, never invented measurements.
-- **i18n:** every user-facing string exists in English and Vietnamese;
-  `term()` keys are added to both dictionaries.
-- **Docs:** Diátaxis placement (tutorial/guide/reference/explanation);
-  generated pages (`llms.txt`, CLI reference captures) are regenerated,
-  never hand-edited in output.
-- **Commits:** Conventional Commits; no force-push; preserve history.
+- **Go:** sạch `gofmt`, sạch `go vet`; mỗi tệp một trách nhiệm;
+  CLI chỉ trình bày, service trả lỗi có mã.
+- **Typst:** cây nhúng trong `internal/assets/templates/default/`
+  là nguồn sự thật duy nhất — không bao giờ sao chép Typst vào chuỗi Go hay script.
+- **Cấu hình:** sinh viên chỉ sửa `thesis.toml`; quy tắc học thuật nằm trong
+  preset của người bảo trì, không tự bịa giá trị đo.
+- **i18n:** mọi chuỗi người dùng đều có bản Anh và Việt;
+  khóa `term()` được thêm vào cả hai từ điển.
+- **Tài liệu:** đúng vị trí Diátaxis (tutorial/guide/reference/explanation);
+  trang tự sinh (`llms.txt`, ảnh chụp trợ giúp CLI) được tạo lại,
+  không sửa tay đầu ra.
+- **Commit:** Conventional Commits; không force-push; giữ nguyên lịch sử.

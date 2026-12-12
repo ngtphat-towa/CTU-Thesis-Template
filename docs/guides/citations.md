@@ -1,9 +1,9 @@
-# Citations
+# Trích dẫn
 
 ## citations
 
-What: a citation like `@smith2020` points from your sentence to a source in the bibliography.
-When: whenever you use someone else's idea, data, or wording.
-How: add the source to `backmatter/bibliography.bib` (see `bibliography`), then cite it by its key, e.g. `prior work @smith2020 shows ...`.
-Mistake: assuming IEEE is always required — the template defaults to IEEE, but your training unit chooses APA or IEEE.
-Fix: ask your advisor or department which style applies, set it with `ctu-thesis configure`, and cite uniformly.
+Trích dẫn là gì: trích dẫn như `@smith2020` trỏ từ câu văn của bạn tới một nguồn trong danh mục tham khảo.
+Khi nào dùng: mỗi khi bạn dùng ý tưởng, dữ liệu hay lời văn của người khác.
+Cách làm: thêm nguồn vào `backmatter/bibliography.bib` (xem `bibliography`), rồi trích dẫn bằng khóa của nó, ví dụ `prior work @smith2020 shows ...`.
+Lỗi thường gặp: cho rằng IEEE luôn bắt buộc — mẫu mặc định dùng IEEE, nhưng đơn vị đào tạo chọn APA hoặc IEEE.
+Cách sửa: hỏi giảng viên hướng dẫn hoặc khoa áp dụng kiểu nào, đặt kiểu đó bằng `ctu-thesis configure`, và trích dẫn thống nhất.

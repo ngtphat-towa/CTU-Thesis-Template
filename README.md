@@ -4,7 +4,16 @@
 [![Typst](https://img.shields.io/badge/made_with-Typst-239dad.svg)](https://typst.app/)
 [![CTU](https://img.shields.io/badge/Can_Tho-University-003399.svg)](https://www.ctu.edu.vn/)
 
-[English](#english) | [Tiếng Việt](README-VI.md) | [Documentation site](https://ngtphat-towa.github.io/CTU-Thesis-Template/)
+[Tiếng Việt](#tiếng-việt) | [English](#english) | [Trang tài liệu / Documentation](https://ngtphat-towa.github.io/CTU-Thesis-Template/)
+
+> **Miễn trừ trách nhiệm:** Mẫu này dựa trên các nguồn chính thức của ĐHCT
+> (đặc biệt là khung quy định học vụ QĐ 3266/QĐ-ĐHCT, 2024). Tính đến
+> tháng 12/2026, chưa xác minh được quyết định trình bày luận văn toàn trường
+> cho giai đoạn 2025–2026 hay quy định định dạng riêng của Trường CNTT-TT —
+> quy định có thể khác tùy bộ môn. **Luôn đối chiếu định dạng cuối cùng với
+> giảng viên hướng dẫn.** Kiểm tra tự động (`ctu-thesis check`) không đảm bảo
+> luận văn được trường chấp nhận.
+> Xem [Nghiên cứu chuẩn ĐHCT](https://ngtphat-towa.github.io/CTU-Thesis-Template/explanation/ctu-standard-research/).
 
 > **Disclaimer:** This template follows CTU primary sources (notably the
 > QĐ 3266/QĐ-ĐHCT academic-affairs framework, 2024). No university-wide
@@ -12,7 +21,83 @@
 > regulation could be verified as of December 2026 — departments vary.
 > **Always verify the final format with your advisor.** Automated checks
 > (`ctu-thesis check`) never guarantee university acceptance.
-> See [docs/CTU_LATEST_STANDARD_RESEARCH.md](docs/CTU_LATEST_STANDARD_RESEARCH.md).
+
+---
+
+<a name="tiếng-việt"></a>
+## Tiếng Việt
+
+**CTU Thesis CLI** giúp bạn tạo và quản lý toàn bộ luận văn tốt nghiệp Đại học
+Cần Thơ — không cần biết Typst hay các lệnh biên dịch.
+
+### Cài đặt
+
+Linux/macOS:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/ngtphat-towa/CTU-Thesis-Template/main/scripts/install.sh | bash
+```
+
+Windows (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/ngtphat-towa/CTU-Thesis-Template/main/scripts/install.ps1 | iex
+```
+
+Trình cài đặt chỉ đưa binary `ctu-thesis` vào thư mục người dùng và kiểm tra
+SHA-256. Không cần cài Go, Python, Node.js hay Task.
+
+### Quy trình làm việc
+
+```bash
+ctu-thesis setup                 # một lần: kiểm tra/cài Typst (>= 0.12.0)
+ctu-thesis new my-thesis         # tạo dự án (wizard hoặc flags)
+ctu-thesis new my-thesis --no-input --language vi \
+    --student-name "Nguyễn Văn A" --student-id B2026001 --title "Đề tài của tôi"
+cd my-thesis
+ctu-thesis configure             # sửa thesis.toml (tên, đề tài, GVHD, ngôn ngữ)
+ctu-thesis check                 # kiểm tra cấu trúc / cấu hình / tham khảo / biên dịch
+ctu-thesis preview               # xem trước trực tiếp khi viết
+ctu-thesis build                 # PDF cuối -> output/thesis.pdf
+ctu-thesis guide figures --lang vi   # hướng dẫn tích hợp sẵn
+ctu-thesis doctor                # chẩn đoán môi trường Typst/font
+ctu-thesis version               # phiên bản CLI/mẫu/schema/quy tắc
+```
+
+### Nguyên tắc hoạt động
+
+- **Một mẫu chuẩn duy nhất** được nhúng trong binary
+  (`internal/assets/templates/default/`); mọi dự án tạo ra đều sao chép nguyên mẫu này.
+- **Sinh viên chỉ sửa `thesis.toml`** (họ tên, MSSV, đề tài, GVHD, ngôn ngữ,
+  kiểu trích dẫn, preset định dạng). Typst đọc trực tiếp bằng `toml()`;
+  `ctu-thesis configure` cung cấp wizard để bạn không phải sửa cấu hình Typst bằng tay.
+- **Preset định dạng** do người bảo trì mẫu quản lý: `ctu-primary`
+  (lề trái 3cm, các lề còn lại 2cm, Times New Roman 13pt — mẫu chiếm ưu thế
+  trong các nguồn chính thức của ĐHCT) là mặc định; `ctu-legacy` (lề trái 4cm,
+  còn lại 2,5cm) dành cho tương thích. Bộ môn/GVHD có thể khác — hãy xác nhận với GVHD.
+- **Kiểm tra** (`check`) bao quát cấu trúc dự án, cấu hình, tóm tắt,
+  trích dẫn so với `backmatter/bibliography.bib`, đường dẫn hình và
+  (khi có Typst) biên dịch thật — kèm gợi ý sửa trỏ tới các chủ đề
+  `ctu-thesis guide …`.
+
+### Yêu cầu
+
+- Binary `ctu-thesis` (ở trên), hoặc tự build từ mã nguồn (Go ≥ 1.26, xem mục Phát triển).
+- Typst ≥ 0.12.0 để build PDF tại máy — `ctu-thesis setup` có thể cài ở mức người dùng
+  khi bạn đồng ý, hoặc dùng [Typst web app](https://typst.app/).
+- Nên có font Times New Roman; thiếu font chỉ gây cảnh báo.
+
+### Phát triển
+
+```bash
+go install github.com/go-task/task/v3/cmd/task@latest   # chỉ cho phát triển
+task ci        # kiểm tra format + vet + test + biên dịch mẫu (en/vi)
+task smoke     # build binary, tạo dự án tạm, kiểm tra nội dung
+task docs:check   # kiểm tra trang tài liệu (parity EN/VI, liên kết, llms.txt)
+```
+
+Xem [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) và
+[trang tài liệu](https://ngtphat-towa.github.io/CTU-Thesis-Template/).
 
 ---
 
@@ -85,14 +170,15 @@ ctu-thesis version               # CLI, template, schema, ruleset versions
 go install github.com/go-task/task/v3/cmd/task@latest   # dev only, or any task runner
 task ci        # fmt-check + vet + tests + template compile checks (en/vi)
 task smoke     # build binary, scaffold a temp project, assert contents
+task docs:check   # documentation checks (EN/VI parity, links, llms.txt)
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md), and
-[docs/superpowers/specs/](docs/superpowers/specs/) for design and roadmap.
+See [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md), and the
+[documentation site](https://ngtphat-towa.github.io/CTU-Thesis-Template/).
 
 ---
 
-## License
+## License / Giấy phép
 
 MIT — see [LICENSE](LICENSE). If you use this template academically, please cite
 it using [CITATION.cff](CITATION.cff).

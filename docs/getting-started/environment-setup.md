@@ -1,15 +1,15 @@
-# Environment setup
+# Thiết lập môi trường
 
-`ctu-thesis setup` prepares your writing environment:
+`ctu-thesis setup` chuẩn bị môi trường viết của bạn:
 
-1. Detects OS/architecture.
-2. Checks Typst installation and version (≥ 0.12.0 required).
-3. Checks for the Times New Roman font (warning only if missing).
-4. Offers a **user-level** Typst install (into `~/.local/bin`, no admin
-   rights) — only with your explicit confirmation. Nothing is downloaded
-   silently. With `--no-input`, setup only checks and prints manual steps.
+1. Nhận diện hệ điều hành/kiến trúc.
+2. Kiểm tra Typst và phiên bản (yêu cầu ≥ 0.12.0).
+3. Kiểm tra font Times New Roman (thiếu chỉ là cảnh báo).
+4. Đề nghị cài Typst ở mức **người dùng** (vào `~/.local/bin`, không cần quyền
+   quản trị) — chỉ khi bạn xác nhận rõ ràng. Không có gì được tải âm thầm.
+   Với `--no-input`, setup chỉ kiểm tra và in hướng dẫn cài tay.
 
-`ctu-thesis doctor` is the read-only version: diagnostics, no modifications.
+`ctu-thesis doctor` là bản chỉ-đọc: chẩn đoán, không sửa hệ thống.
 
-No local Typst? Use the [Typst web app](https://typst.app/) as an alternative
-workflow. Font problems: see [Fonts](../troubleshooting/fonts.md).
+Không có Typst tại máy? Dùng [Typst web app](https://typst.app/) như lựa chọn
+thay thế. Lỗi font: xem [Font](../troubleshooting/fonts.md).

@@ -1,13 +1,13 @@
-# Release process
+# Quy trình phát hành
 
-1. Land changes on `main` via `dev` promotion (green CI matrix required).
-2. Move `CHANGELOG.md` `[Unreleased]` → `[x.y.z] - YYYY-MM-DD`; mirror the
-   same content in `RELEASE.md` (newest first, `Latest` marker, assets table).
-3. Verify locally: `task ci`, `task docs:check`, `task release:check`,
-   `goreleaser release --snapshot --clean` (optional but recommended).
-4. Tag `vx.y.z`; `release.yml` verifies, builds 6 platform archives,
-   writes `SHA256SUMS`, and publishes the GitHub Release with generated notes.
-5. Verify release assets + installer smoke run (`ctu-thesis version`).
-6. Documentation deploys separately via `docs.yml` from the same `main` commit.
+1. Đưa thay đổi lên `main` qua khuyến mãi từ `dev` (CI matrix xanh bắt buộc).
+2. Chuyển `CHANGELOG.md` từ `[Unreleased]` → `[x.y.z] - YYYY-MM-DD`; phản ánh
+   cùng nội dung vào `RELEASE.md` (mới nhất trước, đánh dấu `Latest`, bảng assets).
+3. Kiểm chứng local: `task ci`, `task docs:check`, `task release:check`,
+   `goreleaser release --snapshot --clean` (khuyến nghị).
+4. Gắn tag `vx.y.z`; `release.yml` kiểm chứng, build 6 archive nền tảng,
+   ghi `SHA256SUMS` và phát hành GitHub Release với ghi chú tự sinh.
+5. Kiểm tra assets của release + chạy thử installer (`ctu-thesis version`).
+6. Tài liệu deploy riêng qua `docs.yml` từ cùng commit trên `main`.
 
-Never reuse a version number. Rollback = delete release + tag, fix forward.
+Không bao giờ dùng lại số phiên bản. Rollback = xóa release + tag, sửa tiến lên.

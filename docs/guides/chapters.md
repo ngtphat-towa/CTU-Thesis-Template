@@ -1,27 +1,27 @@
-# Chapters, headings and paragraphs
+# Chương, tiêu đề và đoạn văn
 
-Writing content with the template's chapter structure and heading levels.
+Viết nội dung theo cấu trúc chương và hệ thống tiêu đề của mẫu.
 
 ## chapters
 
-What: each chapter is a `.typ` file under `chapters/`; the `part*.typ` files only collect chapter files together.
-When: when you write or replace the body text of the thesis.
-How: open the chapter file for the part you are writing, delete the sample text, and write your own.
-Mistake: leaving the sample e-commerce text in your submitted thesis.
-Fix: search your chapters for the sample words and replace every leftover paragraph with your own writing.
+Chương là gì: mỗi chương là một tệp `.typ` trong `chapters/`; các tệp `part*.typ` chỉ gom các tệp chương lại với nhau.
+Khi nào dùng: khi bạn viết hoặc thay thế phần thân của khóa luận.
+Cách làm: mở tệp chương thuộc phần bạn đang viết, xóa văn bản mẫu và viết nội dung của riêng bạn.
+Lỗi thường gặp: để sót văn bản mẫu về thương mại điện tử trong khóa luận nộp chính thức.
+Cách sửa: tìm các từ mẫu trong các chương của bạn và thay mọi đoạn văn còn sót bằng chữ của chính bạn.
 
 ## headings
 
-What: headings divide your text into chapters, sections, and subsections, and the template numbers them for you.
-When: at the start of every chapter and section.
-How: type `= Introduction` for a chapter and `== Background` for a section; do not type the numbers yourself.
-Mistake: typing numbers by hand (such as `= 1. Introduction`) — numbering then appears twice.
-Fix: remove the numbers you typed and keep only the `=` signs and the title.
+Tiêu đề là gì: tiêu đề chia văn bản thành chương, mục và mục nhỏ, và mẫu tự động đánh số cho bạn.
+Khi nào dùng: ở đầu mỗi chương và mỗi mục.
+Cách làm: gõ `= Introduction` cho một chương và `== Background` cho một mục; đừng tự gõ số thứ tự.
+Lỗi thường gặp: tự gõ số bằng tay (như `= 1. Introduction`) — số sẽ xuất hiện hai lần.
+Cách sửa: xóa các số bạn đã gõ và chỉ giữ dấu `=` cùng tiêu đề.
 
 ## paragraphs
 
-What: a paragraph is a block of text separated from the next block by a blank line; the template handles indentation and spacing.
-When: for all ordinary body text.
-How: write one block of sentences, leave one empty line, then write the next block.
-Mistake: pressing Space many times to indent, or adding extra blank lines to space text out.
-Fix: delete manual spaces and extra lines; the formatting preset controls spacing for you.
+Đoạn văn là gì: một đoạn văn là khối chữ cách khối tiếp theo bằng một dòng trống; mẫu xử lý thụt đầu dòng và khoảng cách.
+Khi nào dùng: cho mọi văn bản thân bài thông thường.
+Cách làm: viết một khối câu, để trống một dòng, rồi viết khối tiếp theo.
+Lỗi thường gặp: nhấn phím cách nhiều lần để thụt đầu dòng, hoặc thêm dòng trống để giãn văn bản.
+Cách sửa: xóa các khoảng trắng và dòng thừa tự thêm; định dạng đã quy định khoảng cách cho bạn.

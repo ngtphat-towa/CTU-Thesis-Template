@@ -1,19 +1,18 @@
-# Versioning
+# Quản lý phiên bản
 
-Four independent versions — never conflate them:
+Bốn phiên bản độc lập — không bao giờ trộn lẫn:
 
-| Version | Meaning | Source |
+| Phiên bản | Ý nghĩa | Nguồn |
 |---|---|---|
-| CLI version | `ctu-thesis` binary release | Git tag via GoReleaser ldflags |
-| Template version | Embedded Typst tree revision | stamped into projects (`.ctu-thesis/template-version`) |
-| Config schema | `thesis.toml` `schema_version` | currently `1` |
-| Academic ruleset | Formatting preset revision | `ctu-primary/1` |
+| Phiên bản CLI | Bản phát hành binary `ctu-thesis` | Git tag qua GoReleaser ldflags |
+| Phiên bản mẫu | Bản sửa của cây Typst nhúng | Đóng dấu vào dự án (`.ctu-thesis/template-version`) |
+| Schema cấu hình | `schema_version` trong `thesis.toml` | hiện tại `1` |
+| Bộ quy tắc học thuật | Bản sửa của preset định dạng | `ctu-primary/1` |
 
-`ctu-thesis version` prints all four. `ctu-thesis template status` compares
-the project's stamped template version with the bundled one and lists
-changes — it **never** modifies files in this version. Template upgrades,
-when they arrive, will back up first, separate template-owned from
-student-owned files, and show conflicts for manual review.
+`ctu-thesis version` in cả bốn. `ctu-thesis template status` so sánh phiên bản
+mẫu trong dự án với bản đóng gói và liệt kê thay đổi — **không bao giờ** sửa tệp
+trong phiên bản này. Khi có nâng cấp mẫu, hệ thống sẽ sao lưu trước, tách tệp
+của mẫu khỏi tệp của sinh viên và hiển thị xung đột để xử lý thủ công.
 
-Generated projects record their template version at creation; a newer CLI
-never silently rewrites a student's thesis.
+Dự án được tạo sẽ ghi phiên bản mẫu lúc tạo; CLI mới hơn không bao giờ âm thầm
+viết lại luận văn của sinh viên.

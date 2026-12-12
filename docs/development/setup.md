@@ -1,18 +1,16 @@
-# Development setup
+# Thiết lập phát triển
 
-Requirements: Go (see `go.mod` for the floor version), Git, and Typst ≥ 0.12.0
-for template compile checks.
+Yêu cầu: Go (xem `go.mod` về phiên bản tối thiểu), Git, và Typst ≥ 0.12.0
+cho các kiểm tra biên dịch mẫu.
 
 ```bash
 git clone https://github.com/ngtphat-towa/CTU-Thesis-Template.git
 cd CTU-Thesis-Template
-go build ./...          # or: task ci
+go build ./...          # hoặc: task ci
 ```
 
-Dev task runner is Go Task — install it for development only
-(`go install github.com/go-task/task/v3/cmd/task@latest`); students never
-need it. Documentation tooling lives in a separate Python venv
-(`task docs:install`).
+Task runner cho phát triển là Go Task — chỉ cài cho phát triển
+(`go install github.com/go-task/task/v3/cmd/task@latest`); sinh viên không cần.
+Công cụ tài liệu nằm trong venv Python riêng (`task docs:install`).
 
-Branch model: `feature/* → dev → main`. `main` is the only branch that can
-publish documentation or releases.
+Mô hình nhánh: `feature/* → dev → main`. Chỉ `main` mới được phát hành tài liệu hay bản release.

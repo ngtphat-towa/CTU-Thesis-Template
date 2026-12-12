@@ -1,6 +1,6 @@
-# CLI commands
+# CLI commands — Tiếng Việt
 
-Captured from `ctu-thesis --help` output of the current binary.
+Trang này là bản chụp trợ giúp của từng lệnh (CLI hiện chỉ có trợ giúp tiếng Anh). Cấu trúc lệnh giống hệt bản tiếng Anh.
 
 ## `ctu-thesis`
 

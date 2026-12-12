@@ -1,26 +1,26 @@
-# Architecture
+# Kiến trúc
 
 ```mermaid
 flowchart TD
-    U[Student] --> CLI[ctu-thesis binary]
-    CLI --> P[project: create/init]
+    U[Sinh viên] --> CLI[binary ctu-thesis]
+    CLI --> P[project: tạo/khởi tạo]
     CLI --> C[config: thesis.toml]
     CLI --> V[validation]
-    CLI --> D[document: typst subprocess]
-    CLI --> G[guide: embedded content]
-    P --> E[embedded template<br/>internal/assets/templates/default]
-    E --> T[Typst compile]
+    CLI --> D[document: tiến trình typst]
+    CLI --> G[guide: nội dung nhúng]
+    P --> E[mẫu nhúng<br/>internal/assets/templates/default]
+    E --> T[biên dịch Typst]
     T --> PDF[output/thesis.pdf]
 ```
 
-Layering rules:
+Quy tắc phân lớp:
 
-- `internal/cli` is presentation only (Cobra, Huh prompts, rendering).
-- Services (`project`, `config`, `environment`, `validation`, `document`,
-  `template`, `guide`) own logic and return coded errors; the CLI maps them
-  to exit codes 0/1/2.
-- The embedded Typst tree is the **single source of truth** for document
-  content — never duplicated into Go strings or shell scripts.
-- Installers (`scripts/install.{sh,ps1}`) only install the binary.
+- `internal/cli` chỉ làm trình bày (Cobra, prompt Huh, hiển thị).
+- Các service (`project`, `config`, `environment`, `validation`, `document`,
+  `template`, `guide`) chứa logic và trả lỗi có mã; CLI ánh xạ sang
+  exit code 0/1/2.
+- Cây Typst nhúng là **nguồn sự thật duy nhất** cho nội dung — không bao giờ
+  sao chép vào chuỗi Go hay script shell.
+- Trình cài đặt (`scripts/install.{sh,ps1}`) chỉ cài binary.
 
-See also: [Development architecture](../development/architecture.md).
+Xem thêm: [Kiến trúc phát triển](../development/architecture.md).

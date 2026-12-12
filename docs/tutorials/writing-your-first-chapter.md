@@ -1,15 +1,15 @@
-# Writing your first chapter
+# Viết chương đầu tiên
 
-Chapters live in `chapters/`. The template ships a three-part structure
-(introduction, main content, conclusion) with sample text you replace.
+Các chương nằm trong `chapters/`. Mẫu có cấu trúc ba phần (giới thiệu, nội dung
+chính, kết luận) với văn bản mẫu để bạn thay thế.
 
-- Start from the files in `chapters/part1/` for the introduction.
-- Use `=` for chapter headings, `==`/`===`/`====` below them — numbering
-  (e.g. `1.1`, `2.1.1`) is automatic.
-- Every figure/table needs a caption and a label (`<fig-…>`, `<tab-…>`),
-  referenced in text as `@fig-…`. See [Figures](../guides/figures.md) and
-  [Tables](../guides/tables.md).
-- Cite sources with `@key` from `backmatter/bibliography.bib`.
-  See [Citations](../guides/citations.md).
+- Bắt đầu từ các tệp trong `chapters/part1/` cho phần giới thiệu.
+- Dùng `=` cho đề mục chương, `==`/`===`/`====` cho cấp dưới — đánh số
+  (ví dụ `1.1`, `2.1.1`) là tự động.
+- Mỗi hình/bảng cần chú thích và nhãn (`<fig-…>`, `<tab-…>`),
+  được nhắc trong văn bản bằng `@fig-…`. Xem [Hình](../guides/figures.md) và
+  [Bảng](../guides/tables.md).
+- Trích dẫn nguồn bằng `@key` từ `backmatter/bibliography.bib`.
+  Xem [Trích dẫn](../guides/citations.md).
 
-Keep `ctu-thesis preview` running while you write.
+Hãy để `ctu-thesis preview` chạy trong khi viết.

@@ -1,15 +1,15 @@
-# Creating your first thesis
+# Tạo luận văn đầu tiên
 
-1. **Install** the CLI and run `ctu-thesis setup` (see
-   [Installation](installation.md) and [Environment setup](environment-setup.md)).
-2. **Create** the project: `ctu-thesis new my-thesis` (wizard) or with flags.
-3. **Configure** metadata: `ctu-thesis configure` writes `thesis.toml` —
-   the only file you need for name/title/advisor/language.
-4. **Verify skeleton:** `ctu-thesis check` should pass except an
-   abstract-placeholder warning.
-5. **Write** in `chapters/` (replace the sample text), add figures to
-   `images/`, references to `backmatter/bibliography.bib`.
-6. **Preview + build:** `ctu-thesis preview` while writing,
-   `ctu-thesis build` for the final PDF in `output/`.
+1. **Cài đặt** CLI và chạy `ctu-thesis setup` (xem
+   [Cài đặt](installation.md) và [Thiết lập môi trường](environment-setup.md)).
+2. **Tạo** dự án: `ctu-thesis new my-thesis` (wizard) hoặc bằng flags.
+3. **Cấu hình** thông tin: `ctu-thesis configure` ghi `thesis.toml` —
+   tệp duy nhất bạn cần cho họ tên/đề tài/GVHD/ngôn ngữ.
+4. **Kiểm tra khung:** `ctu-thesis check` phải đạt, ngoại trừ cảnh báo
+   tóm tắt còn là văn bản mẫu.
+5. **Viết** trong `chapters/` (thay văn bản mẫu), thêm hình vào
+   `images/`, tài liệu tham khảo vào `backmatter/bibliography.bib`.
+6. **Xem trước + build:** `ctu-thesis preview` khi viết,
+   `ctu-thesis build` để có PDF cuối trong `output/`.
 
-Full walkthrough: [Your first thesis](../tutorials/first-thesis.md).
+Hướng dẫn đầy đủ: [Luận văn đầu tiên của bạn](../tutorials/first-thesis.md).

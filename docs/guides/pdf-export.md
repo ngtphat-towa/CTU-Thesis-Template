@@ -1,19 +1,19 @@
-# PDF export and submission
+# Xuất PDF và nộp luận văn
 
-Build the final PDF and prepare submission copies.
+Tạo PDF cuối cùng và chuẩn bị bản nộp.
 
 ## export
 
-What: exporting means producing the final PDF file you hand in.
-When: once `ctu-thesis check` passes and your advisor is satisfied with the content.
-How: run `ctu-thesis build`; the finished document appears as `output/thesis.pdf`.
-Mistake: submitting an old PDF from an earlier build, or a file you renamed by hand.
-Fix: rebuild with `ctu-thesis build` and open `output/thesis.pdf` to confirm it is the latest version.
+Xuất bản là gì: xuất bản là tạo tệp PDF cuối cùng bạn nộp.
+Khi nào dùng: khi `ctu-thesis check` đã đạt và giảng viên hài lòng với nội dung.
+Cách làm: chạy `ctu-thesis build`; tài liệu hoàn chỉnh sẽ xuất hiện tại `output/thesis.pdf`.
+Lỗi thường gặp: nộp tệp PDF cũ từ lần biên dịch trước, hoặc tệp bạn đã tự đổi tên.
+Cách sửa: biên dịch lại bằng `ctu-thesis build` và mở `output/thesis.pdf` để xác nhận đó là bản mới nhất.
 
 ## submission
 
-What: submission is handing in the finished PDF in the way your department requires.
-When: at the very end, after your advisor approves the final version.
-How: run `ctu-thesis check`, then `ctu-thesis build`, and submit the resulting `output/thesis.pdf` as instructed.
-Mistake: assuming the default preset matches your department — rules vary by department and advisor.
-Fix: confirm the required format and file name with your advisor first; validation never guarantees acceptance.
+Nộp bài là gì: nộp bài là nộp tệp PDF hoàn chỉnh theo cách khoa yêu cầu.
+Khi nào dùng: ở bước cuối cùng, sau khi giảng viên phê duyệt bản cuối.
+Cách làm: chạy `ctu-thesis check`, rồi `ctu-thesis build`, và nộp `output/thesis.pdf` tạo ra theo hướng dẫn.
+Lỗi thường gặp: cho rằng định dạng sẵn mặc định khớp với khoa của bạn — quy định thay đổi theo khoa và giảng viên.
+Cách sửa: xác nhận định dạng và tên tệp yêu cầu với giảng viên trước; kiểm tra không bao giờ bảo đảm được chấp nhận.

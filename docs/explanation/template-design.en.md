@@ -1,0 +1,21 @@
+# Template design
+
+Ownership is split to protect academic rules from accidental edits:
+
+| Area | Owner |
+|---|---|
+| `template/` (styles, i18n, config loader), `main.typ` wiring | Template maintainers |
+| `thesis.toml`, `chapters/**`, front-matter bodies, `bibliography.bib`, `images/**` | Student |
+
+Preserved behaviors (do not "clean up" without recompiling and checking the
+PDF outline):
+
+- Hand-managed counters in `main.typ`: Roman front matter → Arabic main
+  matter, `part-heading` mechanism, appendix `"A.1"` numbering.
+- Front-matter order and page-break ownership.
+- Per-chapter figure/table numbering via heading-scoped counter resets.
+
+Formatting presets (`ctu-primary`, `ctu-legacy`) live in `config.typ` —
+students select a preset; they do not edit measurements. See
+[CTU standard research](ctu-standard-research.md) for the evidence base,
+including why the previously cited 4125/QĐ-ĐHCT could not be verified.

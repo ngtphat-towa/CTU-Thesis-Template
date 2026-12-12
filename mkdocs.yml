@@ -1,7 +1,7 @@
 site_name: CTU Thesis Template
 site_description: >-
-  CTU Thesis CLI — create, configure, validate, preview and build your
-  Can Tho University graduation thesis without learning Typst.
+  CTU Thesis CLI — tạo, cấu hình, kiểm tra, xem trước và build luận văn
+  tốt nghiệp Đại học Cần Thơ mà không cần học Typst.
 site_author: Phat Nguyen
 site_url: https://ngtphat-towa.github.io/CTU-Thesis-Template/
 repo_name: ngtphat-towa/CTU-Thesis-Template
@@ -10,7 +10,7 @@ copyright: Copyright © 2026 Phat Nguyen — MIT License
 
 theme:
   name: material
-  language: en
+  language: vi
   features:
     - navigation.tabs
     - navigation.sections
@@ -45,16 +45,70 @@ plugins:
       docs_structure: suffix
       fallback_to_default: false
       languages:
-        - locale: en
-          default: true
-          name: English
-          build: true
         - locale: vi
+          default: true
           name: Tiếng Việt
           build: true
-
-hooks:
-  - hooks/llms_txt.py
+        - locale: en
+          name: English
+          build: true
+          nav_translations:
+            "Trang chủ": "Home"
+            "Bắt đầu": "Getting started"
+            "Cài đặt": "Installation"
+            "Khởi động nhanh": "Quick start"
+            "Tạo luận văn đầu tiên": "Creating your first thesis"
+            "Thiết lập môi trường": "Environment setup"
+            "Hướng dẫn từng bước": "Tutorials"
+            "Luận văn đầu tiên của bạn": "Your first thesis"
+            "Viết chương đầu tiên": "Writing your first chapter"
+            "Hoàn tất luận văn": "Completing your thesis"
+            "Cẩm nang": "Guides"
+            "Quản lý dự án": "Project management"
+            "Cấu hình": "Configuration"
+            "Chương, tiêu đề và đoạn văn": "Chapters, headings and paragraphs"
+            "Hình": "Figures"
+            "Bảng": "Tables"
+            "Phương trình": "Equations"
+            "Trích dẫn": "Citations"
+            "Tài liệu tham khảo": "Bibliography"
+            "Kiểm tra": "Validation"
+            "Xem trước": "Preview"
+            "Xuất PDF và nộp luận văn": "PDF export and submission"
+            "Tham chiếu": "Reference"
+            "Lệnh CLI": "CLI commands"
+            "Schema cấu hình": "Configuration schema"
+            "Cấu trúc mẫu": "Template structure"
+            "Quy tắc định dạng": "Formatting rules"
+            "Nội dung định dạng": "Formatting — content"
+            "Trích dẫn & nộp bài": "Formatting — citations and submission"
+            "Quy tắc kiểm tra": "Validation rules"
+            "Giải thích": "Explanation"
+            "Kiến trúc": "Architecture"
+            "Tích hợp Typst": "Typst integration"
+            "Thiết kế mẫu": "Template design"
+            "Thiết kế cấu hình": "Configuration design"
+            "Nghiên cứu chuẩn ĐHCT": "CTU standard research"
+            "Quản lý phiên bản": "Versioning"
+            "Phát triển": "Development"
+            "Thiết lập phát triển": "Setup"
+            "Kiến trúc phát triển": "Development architecture"
+            "Quy trình phát triển": "Development workflow"
+            "Kiểm thử": "Testing"
+            "Task runner": "Task runner"
+            "CI/CD": "CI/CD"
+            "Quy trình phát hành": "Release process"
+            "Mức độ sẵn sàng phát hành": "Release readiness"
+            "Đóng góp": "Contributing"
+            "Hướng dẫn đóng góp": "Contribution guide"
+            "Tiêu chuẩn lập trình": "Coding standards"
+            "Pull request": "Pull requests"
+            "Khắc phục sự cố": "Troubleshooting"
+            "Vấn đề thường gặp": "Common problems"
+            "Biên dịch": "Compilation"
+            "Font chữ": "Fonts"
+            "Tham khảo": "References"
+            
 
 markdown_extensions:
   - attr_list
@@ -80,59 +134,59 @@ extra:
       link: https://github.com/ngtphat-towa/CTU-Thesis-Template
 
 nav:
-  - Home: index.md
-  - Getting started:
-      - Installation: getting-started/installation.md
-      - Quick start: getting-started/quick-start.md
-      - Creating your first thesis: getting-started/creating-your-first-thesis.md
-      - Environment setup: getting-started/environment-setup.md
-  - Tutorials:
-      - Your first thesis: tutorials/first-thesis.md
-      - Writing your first chapter: tutorials/writing-your-first-chapter.md
-      - Completing your thesis: tutorials/completing-your-thesis.md
-  - Guides:
-      - Project management: guides/project-management.md
-      - Configuration: guides/configuration.md
-      - Chapters: guides/chapters.md
-      - Figures: guides/figures.md
-      - Tables: guides/tables.md
-      - Equations: guides/equations.md
-      - Citations: guides/citations.md
-      - Bibliography: guides/bibliography.md
-      - Validation: guides/validation.md
-      - Preview: guides/preview.md
-      - PDF export: guides/pdf-export.md
-  - Reference:
-      - CLI commands: reference/cli-commands.md
-      - Configuration schema: reference/configuration-schema.md
-      - Template structure: reference/template-structure.md
-      - Formatting rules: reference/formatting-rules.md
-      - Validation rules: reference/validation-rules.md
-  - Explanation:
-      - Architecture: explanation/architecture.md
-      - Typst integration: explanation/typst-integration.md
-      - Template design: explanation/template-design.md
-      - Configuration design: explanation/configuration-design.md
-      - CTU standard research: explanation/ctu-standard-research.md
-      - Versioning: explanation/versioning.md
-  - Development:
-      - Setup: development/setup.md
-      - Architecture: development/architecture.md
-      - Development workflow: development/development-workflow.md
-      - Testing: development/testing.md
+  - Trang chủ: index.md
+  - Bắt đầu:
+      - Cài đặt: getting-started/installation.md
+      - Khởi động nhanh: getting-started/quick-start.md
+      - Tạo luận văn đầu tiên: getting-started/creating-your-first-thesis.md
+      - Thiết lập môi trường: getting-started/environment-setup.md
+  - Hướng dẫn từng bước:
+      - Luận văn đầu tiên của bạn: tutorials/first-thesis.md
+      - Viết chương đầu tiên: tutorials/writing-your-first-chapter.md
+      - Hoàn tất luận văn: tutorials/completing-your-thesis.md
+  - Cẩm nang:
+      - Quản lý dự án: guides/project-management.md
+      - Cấu hình: guides/configuration.md
+      - Chương, tiêu đề và đoạn văn: guides/chapters.md
+      - Hình: guides/figures.md
+      - Bảng: guides/tables.md
+      - Phương trình: guides/equations.md
+      - Trích dẫn: guides/citations.md
+      - Tài liệu tham khảo: guides/bibliography.md
+      - Kiểm tra: guides/validation.md
+      - Xem trước: guides/preview.md
+      - Xuất PDF và nộp luận văn: guides/pdf-export.md
+  - Tham chiếu:
+      - Lệnh CLI: reference/cli-commands.md
+      - Schema cấu hình: reference/configuration-schema.md
+      - Cấu trúc mẫu: reference/template-structure.md
+      - Quy tắc định dạng: reference/formatting-rules.md
+      - Nội dung định dạng: reference/formatting-content.md
+      - Trích dẫn & nộp bài: reference/formatting-citations.md
+      - Quy tắc kiểm tra: reference/validation-rules.md
+  - Giải thích:
+      - Kiến trúc: explanation/architecture.md
+      - Tích hợp Typst: explanation/typst-integration.md
+      - Thiết kế mẫu: explanation/template-design.md
+      - Thiết kế cấu hình: explanation/configuration-design.md
+      - Nghiên cứu chuẩn ĐHCT: explanation/ctu-standard-research.md
+      - Quản lý phiên bản: explanation/versioning.md
+  - Phát triển:
+      - Thiết lập phát triển: development/setup.md
+      - Kiến trúc phát triển: development/architecture.md
+      - Quy trình phát triển: development/development-workflow.md
+      - Kiểm thử: development/testing.md
       - Task runner: development/task-runner.md
       - CI/CD: development/ci-cd.md
-      - Release process: development/release-process.md
-      - Release readiness: development/release-readiness.md
-      - CLI design spec: development/superpowers/cli-design.md
-      - CLI implementation plan: development/superpowers/cli-plan.md
-  - Contributing:
-      - Contribution guide: contributing/contribution-guide.md
-      - Coding standards: contributing/coding-standards.md
-      - Pull requests: contributing/pull-requests.md
-  - Troubleshooting:
-      - Common problems: troubleshooting/common-problems.md
-      - Installation: troubleshooting/installation.md
-      - Compilation: troubleshooting/compilation.md
-      - Fonts: troubleshooting/fonts.md
-      - References: troubleshooting/references.md
+      - Quy trình phát hành: development/release-process.md
+      - Mức độ sẵn sàng phát hành: development/release-readiness.md
+  - Đóng góp:
+      - Hướng dẫn đóng góp: contributing/contribution-guide.md
+      - Tiêu chuẩn lập trình: contributing/coding-standards.md
+      - Pull request: contributing/pull-requests.md
+  - Khắc phục sự cố:
+      - Vấn đề thường gặp: troubleshooting/common-problems.md
+      - Cài đặt: troubleshooting/installation.md
+      - Biên dịch: troubleshooting/compilation.md
+      - Font chữ: troubleshooting/fonts.md
+      - Tham khảo: troubleshooting/references.md

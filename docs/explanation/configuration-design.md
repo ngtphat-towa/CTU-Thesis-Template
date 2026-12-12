@@ -1,23 +1,22 @@
-# Configuration design
+# Thiết kế cấu hình
 
-Three layers, three owners:
+Ba lớp, ba chủ sở hữu:
 
-| Layer | Location | Owner |
+| Lớp | Vị trí | Chủ sở hữu |
 |---|---|---|
-| Thesis metadata | `thesis.toml` (project) | Student |
-| CLI preferences | OS config directory | Student (per-user) |
-| Academic formatting rules | Embedded presets in `template/config.typ` | Template maintainer |
+| Metadata luận văn | `thesis.toml` (dự án) | Sinh viên |
+| Tùy chọn CLI | Thư mục cấu hình hệ điều hành | Sinh viên (theo người dùng) |
+| Quy tắc định dạng học thuật | Preset nhúng trong `template/config.typ` | Người bảo trì mẫu |
 
-Design rules:
+Quy tắc thiết kế:
 
-- `thesis.toml` carries identity + preset selection, **not** raw
-  measurements (no margin/font scalars) — presets keep academic rules
-  consistent and versionable.
-- Both locale tables always exist; the Typst synthesis layer falls back
-  per-field, while Go `check` reports primary-locale gaps as warnings.
-- Saves are atomic (temp + rename) and deterministic; `configure` validates
-  before writing and leaves the file untouched on error.
-- Schema changes are additive within v1; breaking changes bump
-  `schema_version` with a migration path (see [Versioning](versioning.md)).
+- `thesis.toml` chứa định danh + lựa chọn preset, **không** chứa giá trị đo
+  thô (không có scalar lề/font) — preset giữ quy tắc học thuật nhất quán và có phiên bản.
+- Cả hai bảng locale luôn tồn tại; lớp tổng hợp Typst dự phòng theo từng trường,
+  trong khi `check` của Go báo các thiếu sót ở locale chính thành cảnh báo.
+- Lưu là nguyên tử (temp + rename) và xác định; `configure` kiểm tra trước khi ghi
+  và không chạm tệp khi có lỗi.
+- Thay đổi schema trong v1 chỉ bổ sung; thay đổi phá vỡ sẽ tăng `schema_version`
+  kèm đường dẫn migration (xem [Quản lý phiên bản](versioning.md)).
 
-Field reference: [Configuration schema](../reference/configuration-schema.md).
+Tham chiếu trường: [Schema cấu hình](../reference/configuration-schema.md).

@@ -36,7 +36,7 @@ If you have an idea for a new feature, please use the [Feature Request Template]
 ## Style Guide
 - Go: `gofmt` clean, `go vet` clean; one responsibility per file under `internal/`.
 - Typst: keep `template/` (style system) maintainer-owned; comments for complex logic.
-- Docs: user-facing text exists in English and Vietnamese (`internal/guide`, README-VI).
+- Docs: user-facing text exists in English and Vietnamese (`internal/guide/`; the root `README.md` contains both languages, Vietnamese first).
 
 ## Documentation
 

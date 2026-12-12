@@ -1,12 +1,12 @@
-# Installation problems
+# Vấn đề cài đặt
 
-- **`ctu-thesis: command not found`** — the install directory is not on PATH
-  yet. The installer prints the exact line to add; open a new terminal after.
-- **Checksum mismatch** — the installer refuses. Re-run once; if it persists,
-  report upstream with the printed hashes. Never bypass verification.
-- **Unsupported architecture** — only amd64/arm64 releases exist for
+- **`ctu-thesis: command not found`** — thư mục cài chưa có trong PATH.
+  Trình cài đặt in đúng dòng cần thêm; mở terminal mới sau đó.
+- **Sai checksum** — trình cài đặt từ chối. Chạy lại một lần; nếu vẫn lỗi,
+  báo upstream kèm các hash đã in. Không bao giờ bỏ qua kiểm chứng.
+- **Kiến trúc không được hỗ trợ** — chỉ có bản amd64/arm64 cho
   Windows/Linux/macOS.
-- **No version given / cannot resolve latest** — pass `-Version` /
-  `CTU_THESIS_VERSION explicitly, or check network access to github.com.
-- **Still stuck** — run `ctu-thesis doctor` (if the binary works) and see
-  [Common problems](common-problems.md).
+- **Không xác định được bản mới nhất** — truyền `-Version` /
+  `CTU_THESIS_VERSION` rõ ràng, hoặc kiểm tra kết nối tới github.com.
+- **Vẫn tắc** — chạy `ctu-thesis doctor` (nếu binary chạy được) và xem
+  [Vấn đề thường gặp](common-problems.md).

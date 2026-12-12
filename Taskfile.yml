@@ -84,18 +84,19 @@ tasks:
       - "{{.DOCS_VENV_PY}} -m mkdocs serve"
 
   docs:build:
-    desc: Build documentation site (strict) into site/
+    desc: Build documentation site (strict) into site/ + generate llms.txt
     deps: [docs:install]
     env:
       NO_MKDOCS_2_WARNING: "1"
     cmds:
       - "{{.DOCS_VENV_PY}} -m mkdocs build --strict"
+      - go run ./tools/genllms --site-dir site --docs-dir docs --config mkdocs.yml
 
   docs:check:
     desc: Strict build + parity/internal-link/base-path/llms validation
     deps: [docs:build]
     cmds:
-      - "{{.DOCS_VENV_PY}} scripts/docs_check.py --site-dir site --docs-dir docs"
+      - go run ./tools/docscheck --site-dir site --docs-dir docs
 
   docs:deploy-check:
     desc: All deployment validation without publishing anything

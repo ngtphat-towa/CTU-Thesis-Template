@@ -1,16 +1,16 @@
-# Contribution guide
+# Hướng dẫn đóng góp
 
-Bug reports and feature requests use the issue templates in
-`.github/ISSUE_TEMPLATE/`. Check existing issues first; include steps to
-reproduce and screenshots/logs when relevant.
+Báo lỗi và đề xuất tính năng dùng issue template trong
+`.github/ISSUE_TEMPLATE/`. Kiểm tra issue hiện có trước; kèm bước tái hiện
+và ảnh chụp/log khi liên quan.
 
-Before opening a PR:
+Trước khi mở PR:
 
-- Branch from `dev` (`feature/<name>`).
-- `task ci` green; docs changes also pass `task docs:check`.
-- Update docs in the same PR as CLI/schema/academic changes.
-- Conventional Commit messages (release notes are generated from them).
+- Tạo nhánh từ `dev` (`feature/<name>`).
+- `task ci` xanh; thay đổi tài liệu cũng phải đạt `task docs:check`.
+- Cập nhật tài liệu trong cùng PR với thay đổi CLI/schema/học thuật.
+- Message commit theo Conventional Commits (ghi chú phát hành sinh từ đó).
 
-Full process: [Pull requests](pull-requests.md). Standards:
-[Coding standards](coding-standards.md). The canonical
-`CONTRIBUTING.md` lives at the repository root.
+Quy trình đầy đủ: [Pull request](pull-requests.md). Tiêu chuẩn:
+[Tiêu chuẩn lập trình](coding-standards.md). Tệp `CONTRIBUTING.md` chuẩn
+nằm ở thư mục gốc repository.

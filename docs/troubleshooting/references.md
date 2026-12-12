@@ -1,13 +1,12 @@
-# Reference problems
+# Vấn đề tham khảo
 
-- **`references.citation.missing`** — a `@key` in your chapters has no entry
-  in `backmatter/bibliography.bib`. Add the BibTeX entry (mind the exact
-  key spelling) or fix the citation. Typst label references (`@fig-…`,
-  `@tab-…`) are **not** bibliography citations and are not flagged.
-- **`references.bibliography.unused`** (info) — an entry is never cited;
-  cite it or remove it.
-- **Duplicates/shadowing** — keep keys unique; Typst uses the first match
-  semantics of your .bib ordering.
-- **Style** — IEEE is the default; APA is selectable in `thesis.toml`
-  (`format.citation_style`). The training unit chooses — see
-  [Citations](../guides/citations.md) and [Bibliography](../guides/bibliography.md).
+- **`references.citation.missing`** — khóa `@key` trong chương chưa có mục
+  trong `backmatter/bibliography.bib`. Thêm mục BibTeX (chú ý đúng chính tả khóa)
+  hoặc sửa trích dẫn. Tham chiếu nhãn Typst (`@fig-…`, `@tab-…`) **không phải**
+  trích dẫn thư mục và không bị báo.
+- **`references.bibliography.unused`** (info) — mục không được trích bao giờ;
+  hãy trích hoặc xóa.
+- **Trùng khóa** — giữ khóa duy nhất.
+- **Kiểu trích dẫn** — IEEE là mặc định; APA chọn được trong `thesis.toml`
+  (`format.citation_style`). Đơn vị đào tạo lựa chọn — xem
+  [Trích dẫn](../guides/citations.md) và [Tài liệu tham khảo](../guides/bibliography.md).

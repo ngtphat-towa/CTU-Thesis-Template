@@ -1,6 +1,6 @@
-# Installation
+# Cài đặt
 
-Install the `ctu-thesis` binary (no Go, Python, Node.js, or Task needed):
+Cài binary `ctu-thesis` (không cần Go, Python, Node.js hay Task):
 
 **Linux / macOS**
 
@@ -14,17 +14,16 @@ curl -fsSL https://raw.githubusercontent.com/ngtphat-towa/CTU-Thesis-Template/ma
 irm https://raw.githubusercontent.com/ngtphat-towa/CTU-Thesis-Template/main/scripts/install.ps1 | iex
 ```
 
-The installers download the release archive for your OS/architecture, verify
-its SHA-256 checksum against `SHA256SUMS`, and install into a user-writable
-directory (never administrator-wide). They only install the application —
-they never generate thesis projects.
+Trình cài đặt tải archive đúng hệ điều hành/kiến trúc, kiểm tra SHA-256 với
+`SHA256SUMS` và cài vào thư mục người dùng (không cần quyền quản trị). Trình
+cài đặt chỉ cài ứng dụng — không bao giờ tự tạo dự án luận văn.
 
-Verify:
+Kiểm tra:
 
 ```bash
 ctu-thesis version
-ctu-thesis doctor    # also checks Typst and fonts
+ctu-thesis doctor    # đồng thời kiểm tra Typst và font
 ```
 
-Specific version: set `CTU_THESIS_VERSION=0.1.0` before running the installer.
-Trouble? See [Installation troubleshooting](../troubleshooting/installation.md).
+Chọn phiên bản cụ thể: đặt `CTU_THESIS_VERSION=0.1.0` trước khi chạy trình cài đặt.
+Gặp lỗi? Xem [Khắc phục cài đặt](../troubleshooting/installation.md).

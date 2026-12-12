@@ -1,21 +1,20 @@
-# Template design
+# Thiết kế mẫu
 
-Ownership is split to protect academic rules from accidental edits:
+Quyền sở hữu được tách để bảo vệ quy tắc học thuật khỏi sửa đổi vô ý:
 
-| Area | Owner |
+| Khu vực | Chủ sở hữu |
 |---|---|
-| `template/` (styles, i18n, config loader), `main.typ` wiring | Template maintainers |
-| `thesis.toml`, `chapters/**`, front-matter bodies, `bibliography.bib`, `images/**` | Student |
+| `template/` (kiểu, i18n, loader cấu hình), wiring trong `main.typ` | Người bảo trì mẫu |
+| `thesis.toml`, `chapters/**`, thân trang đầu, `bibliography.bib`, `images/**` | Sinh viên |
 
-Preserved behaviors (do not "clean up" without recompiling and checking the
-PDF outline):
+Các hành vi được giữ nguyên (không "dọn dẹp" khi chưa biên dịch lại và kiểm tra mục lục PDF):
 
-- Hand-managed counters in `main.typ`: Roman front matter → Arabic main
-  matter, `part-heading` mechanism, appendix `"A.1"` numbering.
-- Front-matter order and page-break ownership.
-- Per-chapter figure/table numbering via heading-scoped counter resets.
+- Bộ đếm quản lý tay trong `main.typ`: phần đầu số La Mã → thân số Ả Rập,
+  cơ chế `part-heading`, đánh số phụ lục `"A.1"`.
+- Thứ tự phần đầu và quyền sở hữu ngắt trang.
+- Đánh số hình/bảng theo chương bằng cách reset bộ đếm theo đề mục.
 
-Formatting presets (`ctu-primary`, `ctu-legacy`) live in `config.typ` —
-students select a preset; they do not edit measurements. See
-[CTU standard research](ctu-standard-research.md) for the evidence base,
-including why the previously cited 4125/QĐ-ĐHCT could not be verified.
+Preset định dạng (`ctu-primary`, `ctu-legacy`) nằm trong `config.typ` —
+sinh viên chọn preset; không sửa các giá trị đo trực tiếp. Xem
+[Nghiên cứu chuẩn ĐHCT](ctu-standard-research.md) về cơ sở bằng chứng,
+bao gồm lý do vì sao văn bản 4125/QĐ-ĐHCT trước đây không thể xác minh.

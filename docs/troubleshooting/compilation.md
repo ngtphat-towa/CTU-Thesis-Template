@@ -1,17 +1,17 @@
-# Compilation problems
+# Vấn đề biên dịch
 
-`ctu-thesis check` includes a compile step when Typst is present; failures
-surface the first Typst errors with a `guide compilation-errors` pointer.
+`ctu-thesis check` gồm bước biên dịch khi có Typst; lỗi sẽ hiện các lỗi Typst
+đầu tiên kèm gợi ý `guide compilation-errors`.
 
-Common causes:
+Nguyên nhân thường gặp:
 
-- **Typst missing or < 0.12.0** — `ctu-thesis doctor`, then
-  [Environment setup](../getting-started/environment-setup.md).
-- **Broken `#include`** — `structure.include.missing` in `check` names the file.
-- **Missing image** — `resources.image.missing`; fix the relative path.
-- **Unresolved citation** — compile may still succeed, but `check` flags
-  `references.citation.missing`. See [References](references.md).
-- **Font warnings** (`unknown font family`) are warnings, not failures.
-  See [Fonts](fonts.md).
+- **Thiếu Typst hoặc < 0.12.0** — `ctu-thesis doctor`, rồi xem
+  [Thiết lập môi trường](../getting-started/environment-setup.md).
+- **Sai `#include`** — `structure.include.missing` trong `check` nêu tên tệp.
+- **Thiếu hình** — `resources.image.missing`; sửa đường dẫn tương đối.
+- **Trích dẫn chưa giải quyết** — biên dịch có thể vẫn thành công, nhưng `check`
+  báo `references.citation.missing`. Xem [Tham khảo](references.md).
+- **Cảnh báo font** (`unknown font family`) chỉ là cảnh báo, không phải lỗi.
+  Xem [Font](fonts.md).
 
-Raw debugging (advanced): `typst compile main.typ out.pdf` in the project root.
+Gỡ lỗi thô (nâng cao): `typst compile main.typ out.pdf` tại thư mục gốc dự án.

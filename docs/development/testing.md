@@ -1,17 +1,16 @@
-# Testing
+# Kiểm thử
 
-- **Unit** (`go test ./...`): config schema/round-trip (incl. Vietnamese
-  UTF-8), validators on fixture projects, environment detection with
-  mocked dependencies, template manager, document diagnostics.
-- **Template integrity** (`internal/assets`): embedded tree completeness +
-  real Typst compiles (en, vi, missing-locale fallback) — skipped with an
-  explicit NOT RUN message when `typst` is absent, never reported as passed.
-- **Integration** (`tests/integration`): golden workflow create → check →
-  build in temp dirs, both languages.
-- **CLI tests** run commands in-process asserting `(exit, stdout, stderr)`.
-- **Docs QA:** `task docs:check` (strict build + internal-link/parity/base-path
-  checks); external links only on schedule (see [CI/CD](ci-cd.md)).
+- **Unit** (`go test ./...`): schema cấu hình/round-trip (kể cả UTF-8 tiếng Việt),
+  bộ kiểm tra trên dự án mẫu, phát hiện môi trường với dependency giả lập,
+  quản lý mẫu, chẩn đoán tài liệu.
+- **Toàn vẹn mẫu** (`internal/assets`): đầy đủ cây nhúng + biên dịch Typst thật
+  (en, vi, thiếu trường locale) — bỏ qua với thông báo KHÔNG CHẠY rõ ràng khi
+  thiếu `typst`, không bao giờ báo là đạt.
+- **Tích hợp** (`tests/integration`): workflow vàng tạo → kiểm tra → build
+  trong thư mục tạm, cả hai ngôn ngữ.
+- **Test CLI** chạy lệnh trong tiến trình, khẳng định `(exit, stdout, stderr)`.
+- **QA tài liệu:** `task docs:check` (build strict + kiểm tra liên kết nội bộ/parity/base-path);
+  liên kết ngoài chỉ chạy theo lịch (xem [CI/CD](ci-cd.md)).
 
-Gate: `task ci` = fmt-check → vet → tests → template verify.
-Statement coverage is reported by `task coverage`; it is a floor to raise
-per phase, not a vanity metric.
+Cổng chặn: `task ci` = kiểm tra fmt → vet → test → xác minh mẫu.
+Độ phủ statement được báo bởi `task coverage`; đó là sàn để nâng theo từng giai đoạn.

@@ -1,8 +1,8 @@
-# Your first thesis
+# Luận văn đầu tiên của bạn
 
-A learning-oriented walkthrough from an empty folder to a compiled PDF.
+Hướng dẫn từng bước từ thư mục trống đến PDF hoàn chỉnh.
 
-## 1. Prepare
+## 1. Chuẩn bị
 
 ```bash
 ctu-thesis setup
@@ -10,37 +10,37 @@ ctu-thesis new my-thesis
 cd my-thesis
 ```
 
-## 2. Configure
+## 2. Cấu hình
 
 ```bash
 ctu-thesis configure
 ```
 
-Answer the wizard (name, student ID, class, title, language, advisor).
-Everything lands in `thesis.toml` — the only metadata file you edit.
+Trả lời wizard (họ tên, MSSV, lớp, đề tài, ngôn ngữ, GVHD).
+Mọi thông tin nằm trong `thesis.toml` — tệp metadata duy nhất bạn sửa.
 
-## 3. Check the skeleton
+## 3. Kiểm tra khung
 
 ```bash
 ctu-thesis check
 ```
 
-Expect one warning: the abstract still contains placeholder text.
+Kỳ vọng có một cảnh báo: tóm tắt còn là văn bản mẫu.
 
-## 4. Write and preview
+## 4. Viết và xem trước
 
-Replace the sample chapters under `chapters/`, then:
+Thay nội dung mẫu trong `chapters/`, rồi:
 
 ```bash
 ctu-thesis preview
 ```
 
-## 5. Finish
+## 5. Hoàn tất
 
 ```bash
 ctu-thesis check --strict
 ctu-thesis build
 ```
 
-See [Writing your first chapter](writing-your-first-chapter.md) and
-[Completing your thesis](completing-your-thesis.md).
+Xem [Viết chương đầu tiên](writing-your-first-chapter.md) và
+[Hoàn tất luận văn](completing-your-thesis.md).
