@@ -6,7 +6,7 @@ import "fmt"
 
 // Overridable at release time via -ldflags -X (GoReleaser stamps CLI only).
 var (
-	CLI      = "0.1.0-dev"
+	CLI      = "0.2.0-dev"
 	Template = "1.1.0"
 	Schema   = "1"
 	Ruleset  = "ctu-primary/1"
