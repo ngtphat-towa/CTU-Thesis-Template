@@ -193,7 +193,9 @@ case ":${PATH}:" in
         ;;
     *)
         printf '\n%s is not on your PATH yet. Add it for this session and your shell profile:\n' "$INSTALL_DIR"
+        # shellcheck disable=SC2016 # $PATH here is literal text for the user's shell, not expansion here
         printf '  export PATH="%s:$PATH"\n' "$INSTALL_DIR"
+        # shellcheck disable=SC2016
         printf '  # persist it, e.g.: echo '\''export PATH="%s:$PATH"'\'' >> ~/.bashrc   # or ~/.zshrc for zsh\n' "$INSTALL_DIR"
         ;;
 esac
