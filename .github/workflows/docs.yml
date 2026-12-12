@@ -12,7 +12,6 @@ on:
       - "tools/genllms/**"
       - "tools/docscheck/**"
       - ".github/workflows/docs.yml"
-      - "Taskfile.yml"
   push:
     branches:
       - main
@@ -24,7 +23,6 @@ on:
       - "tools/genllms/**"
       - "tools/docscheck/**"
       - ".github/workflows/docs.yml"
-      - "Taskfile.yml"
   workflow_dispatch:
     inputs:
       deploy:
