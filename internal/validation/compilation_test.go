@@ -9,13 +9,27 @@ import (
 
 func fakeTypstScript(t *testing.T, fail bool) string {
 	t.Helper()
-	if runtime.GOOS == "windows" {
-		t.Skip("fake typst script is POSIX-only")
-	}
 	dir := t.TempDir()
 	code := "0"
 	if fail {
 		code = "1"
+	}
+	if runtime.GOOS == "windows" {
+		script := "@echo off\r\n" +
+			"if \"%~1\"==\"--version\" (echo typst 0.12.0 (fake) & exit /b 0)\r\n" +
+			"set \"last=\"\r\n" +
+			":loop\r\n" +
+			"if \"%~1\"==\"\" goto done\r\n" +
+			"set \"last=%~1\"\r\n" +
+			"shift\r\n" +
+			"goto loop\r\n" +
+			":done\r\n" +
+			"echo x>\"%last%\"\r\n" +
+			"exit /b " + code + "\r\n"
+		if err := os.WriteFile(filepath.Join(dir, "typst.cmd"), []byte(script), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		return dir
 	}
 	script := "#!/bin/sh\n" +
 		"if [ \"$1\" = \"--version\" ]; then echo 'typst 0.12.0 (fake)'; exit 0; fi\n" +
@@ -29,9 +43,6 @@ func fakeTypstScript(t *testing.T, fail bool) string {
 }
 
 func TestCompilationValidatorWithFakeTypst(t *testing.T) {
-	if runtime.GOOS == "windows" {
-		t.Skip("POSIX fake typst only")
-	}
 	dir := scaffold(t)
 
 	// Success path: no compilation results.

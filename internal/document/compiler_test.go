@@ -24,7 +24,22 @@ func scaffold(t *testing.T) string {
 func fakeTypst(t *testing.T) string {
 	t.Helper()
 	if runtime.GOOS == "windows" {
-		t.Skip("fake typst script is POSIX-only")
+		p := filepath.Join(t.TempDir(), "typst.cmd")
+		script := "@echo off\r\n" +
+			"if \"%~1\"==\"--version\" (echo typst 0.12.0 (fake) & exit /b 0)\r\n" +
+			"set \"last=\"\r\n" +
+			":loop\r\n" +
+			"if \"%~1\"==\"\" goto done\r\n" +
+			"set \"last=%~1\"\r\n" +
+			"shift\r\n" +
+			"goto loop\r\n" +
+			":done\r\n" +
+			"echo x>\"%last%\"\r\n" +
+			"exit /b 0\r\n"
+		if err := os.WriteFile(p, []byte(script), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		return p
 	}
 	p := filepath.Join(t.TempDir(), "typst")
 	script := "#!/bin/sh\n" +

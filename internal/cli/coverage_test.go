@@ -12,10 +12,24 @@ import (
 // (POSIX only) and returns that dir.
 func writeFakeTypst(t *testing.T) string {
 	t.Helper()
-	if runtime.GOOS == "windows" {
-		t.Skip("fake typst script is POSIX-only")
-	}
 	dir := t.TempDir()
+	if runtime.GOOS == "windows" {
+		script := "@echo off\r\n" +
+			"if \"%~1\"==\"--version\" (echo typst 0.12.0 (fake) & exit /b 0)\r\n" +
+			"set \"last=\"\r\n" +
+			":loop\r\n" +
+			"if \"%~1\"==\"\" goto done\r\n" +
+			"set \"last=%~1\"\r\n" +
+			"shift\r\n" +
+			"goto loop\r\n" +
+			":done\r\n" +
+			"echo x>\"%last%\"\r\n" +
+			"exit /b 0\r\n"
+		if err := os.WriteFile(filepath.Join(dir, "typst.cmd"), []byte(script), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		return dir
+	}
 	script := "#!/bin/sh\n" +
 		"if [ \"$1\" = \"--version\" ]; then echo 'typst 0.12.0 (fake)'; exit 0; fi\n" +
 		"last=''; for a in \"$@\"; do last=\"$a\"; done\n" +
