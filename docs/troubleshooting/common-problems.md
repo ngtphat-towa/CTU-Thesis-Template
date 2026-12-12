@@ -1,18 +1,18 @@
-# Common problems
+# Vấn đề thường gặp
 
-Start with diagnostics:
+Bắt đầu bằng chẩn đoán:
 
 ```bash
-ctu-thesis doctor     # Typst + fonts + OS
-ctu-thesis check      # project structure/config/references/compile
+ctu-thesis doctor     # Typst + font + hệ điều hành
+ctu-thesis check      # cấu trúc/cấu hình/tham khảo/biên dịch dự án
 ctu-thesis guide troubleshooting
 ```
 
-| Symptom | Likely section |
+| Triệu chứng | Mục liên quan |
 |---|---|
-| `ctu-thesis` command not found | [Installation](installation.md) — PATH after install |
-| Typst missing / too old | [Environment setup](../getting-started/environment-setup.md) |
-| Compile errors in the PDF | [Compilation](compilation.md) |
-| Wrong-looking fonts | [Fonts](fonts.md) |
-| Missing citation errors | [References](references.md) |
-| Preview does not update | restart preview; check only one instance runs ([Preview guide](../guides/preview.md)) |
+| Không tìm thấy lệnh `ctu-thesis` | [Cài đặt](installation.md) — PATH sau cài |
+| Thiếu Typst / phiên bản cũ | [Thiết lập môi trường](../getting-started/environment-setup.md) |
+| Lỗi biên dịch PDF | [Biên dịch](compilation.md) |
+| Font hiển thị sai | [Font](fonts.md) |
+| Lỗi trích dẫn thiếu | [Tham khảo](references.md) |
+| Preview không cập nhật | khởi động lại preview; kiểm tra chỉ chạy một tiến trình ([Hướng dẫn Preview](../guides/preview.md)) |

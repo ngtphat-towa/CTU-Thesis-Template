@@ -1,11 +1,11 @@
-# Configuration
+# Cấu hình
 
-`thesis.toml` is the only file students edit for metadata. Prefer the wizard: `ctu-thesis configure`.
+`thesis.toml` là tệp duy nhất sinh viên sửa để khai báo thông tin. Nên dùng wizard: `ctu-thesis configure`.
 
 ## configuration
 
-What: `thesis.toml` at the project root holds your name, student ID, advisor, thesis title, and language (`en` or `vi`).
-When: at the start, and again whenever any of those details change.
-How: run `ctu-thesis configure` and answer the questions; you may also edit `thesis.toml` by hand in a text editor.
-Mistake: editing a student's name inside `template/` or chapter files — your next build will use `thesis.toml` instead.
-Fix: change the value with `ctu-thesis configure`, save, then run `ctu-thesis check`.
+Cấu hình là gì: `thesis.toml` ở thư mục gốc chứa họ tên, mã số sinh viên, giảng viên hướng dẫn, tiêu đề khóa luận và ngôn ngữ (`en` hoặc `vi`) của bạn.
+Khi nào dùng: lúc bắt đầu, và mỗi khi một thông tin đó thay đổi.
+Cách làm: chạy `ctu-thesis configure` và trả lời các câu hỏi; bạn cũng có thể sửa `thesis.toml` trực tiếp bằng trình soạn thảo văn bản.
+Lỗi thường gặp: sửa tên sinh viên trong `template/` hoặc trong tệp chương — lần biên dịch sau sẽ dùng `thesis.toml`.
+Cách sửa: thay đổi giá trị bằng `ctu-thesis configure`, lưu lại, rồi chạy `ctu-thesis check`.

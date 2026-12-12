@@ -9,8 +9,8 @@ on:
       - "docs/**"
       - "mkdocs.yml"
       - "requirements-docs.txt"
-      - "hooks/**"
-      - "scripts/docs_check.py"
+      - "tools/genllms/**"
+      - "tools/docscheck/**"
       - ".github/workflows/docs.yml"
       - "Taskfile.yml"
   push:
@@ -21,8 +21,8 @@ on:
       - "docs/**"
       - "mkdocs.yml"
       - "requirements-docs.txt"
-      - "hooks/**"
-      - "scripts/docs_check.py"
+      - "tools/genllms/**"
+      - "tools/docscheck/**"
       - ".github/workflows/docs.yml"
       - "Taskfile.yml"
   workflow_dispatch:
@@ -63,8 +63,16 @@ jobs:
           NO_MKDOCS_2_WARNING: "1"
         run: python -m mkdocs build --strict
 
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Generate llms.txt (English, site root)
+        run: go run ./tools/genllms --site-dir site --docs-dir docs --config mkdocs.yml
+
       - name: Validate generated site
-        run: python scripts/docs_check.py --site-dir site --docs-dir docs
+        run: go run ./tools/docscheck --site-dir site --docs-dir docs
 
       - name: Upload Pages artifact
         if: >-

@@ -1,22 +1,22 @@
-# Development architecture
+# Kiến trúc phát triển
 
 ```
-cmd/ctu-thesis/main.go        entry point; maps errors to exit codes 0/1/2
-internal/cli/                 Cobra commands (presentation only)
-internal/project/             temp-dir-then-move project generation, init
-internal/config/              thesis.toml schema/load/save/validate
-internal/environment/         Typst/font detection, consent-gated install
-internal/validation/          coded validators (structure/config/content/…)
-internal/document/            Typst subprocess build
-internal/template/            version status (report-only)
-internal/guide/               embedded EN/VI guide content
-internal/assets/              go:embed canonical template + integrity tests
-internal/version/             CLI/template/schema/ruleset versions
-tests/integration/            golden workflow: create → check → build
-hooks/ scripts/               llms.txt generation, docs checks
-docs/                         this documentation site (MkDocs source)
+cmd/ctu-thesis/main.go        điểm vào; ánh xạ lỗi sang exit code 0/1/2
+internal/cli/                 lệnh Cobra (chỉ trình bày)
+internal/project/             tạo dự án theo kiểu temp→move, init
+internal/config/              schema/nạp/lưu/kiểm tra thesis.toml
+internal/environment/         phát hiện Typst/font, cài đặt khi được đồng ý
+internal/validation/          bộ kiểm tra có mã (cấu trúc/cấu hình/nội dung…)
+internal/document/            build qua tiến trình con Typst
+internal/template/            trạng thái phiên bản mẫu (chỉ báo cáo)
+internal/guide/               nội dung hướng dẫn EN/VI nhúng
+internal/assets/              go:embed mẫu chuẩn + test toàn vẹn
+internal/version/             phiên bản CLI/mẫu/schema/quy tắc
+tests/integration/            workflow vàng: tạo → kiểm tra → build
+tools/genllms, tools/docscheck   sinh llms.txt, kiểm tra tài liệu (Go)
+docs/                         trang tài liệu này (nguồn MkDocs)
 ```
 
-Rules: CLI parses and renders; services validate and return coded errors.
-Writers are injected (`cmd.SetOut/SetErr`) so commands are testable
-in-process. Template content is never duplicated into Go strings.
+Quy tắc: CLI phân tích và hiển thị; service kiểm tra và trả lỗi có mã.
+Writer được tiêm (`cmd.SetOut/SetErr`) để lệnh kiểm tra được trong tiến trình.
+Nội dung mẫu không bao giờ được sao chép vào chuỗi Go.

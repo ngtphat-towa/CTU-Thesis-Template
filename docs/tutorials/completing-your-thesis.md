@@ -1,12 +1,12 @@
-# Completing your thesis
+# Hoàn tất luận văn
 
-1. Replace the abstract placeholder (200–350 words) in
-   `frontmatter/abstract.typ`, and the acknowledgement text.
-2. Ensure every citation key exists in `backmatter/bibliography.bib`
-   (`ctu-thesis check` flags missing keys as errors).
-3. Run `ctu-thesis check --strict` — warnings fail in strict mode.
-4. Run `ctu-thesis build` → `output/thesis.pdf`.
-5. Verify the final format with your advisor — departments vary, and
-   automated checks never guarantee acceptance.
+1. Thay văn bản mẫu của tóm tắt (200–350 từ) trong
+   `frontmatter/abstract.typ`, và lời cảm ơn.
+2. Đảm bảo mọi khóa trích dẫn đều có trong `backmatter/bibliography.bib`
+   (`ctu-thesis check` báo lỗi cho khóa thiếu).
+3. Chạy `ctu-thesis check --strict` — cảnh báo sẽ thành lỗi ở chế độ strict.
+4. Chạy `ctu-thesis build` → `output/thesis.pdf`.
+5. Đối chiếu định dạng cuối cùng với GVHD — quy định khác nhau tùy bộ môn, và
+   kiểm tra tự động không đảm bảo luận văn được chấp nhận.
 
-See [PDF export and submission](../guides/pdf-export.md).
+Xem [Xuất PDF và nộp luận văn](../guides/pdf-export.md).

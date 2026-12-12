@@ -28,5 +28,4 @@ jobs:
             --timeout 20
             'docs/**/*.md'
             'README.md'
-            'README-VI.md'
           fail: true

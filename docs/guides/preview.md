@@ -1,12 +1,11 @@
-# Preview
+# Xem trước
 
-`ctu-thesis preview` starts `typst watch` for you: the PDF recompiles on
-every save. Press Ctrl-C to stop.
+`ctu-thesis preview` khởi động `typst watch` cho bạn: PDF được biên dịch lại
+mỗi khi lưu tệp. Nhấn Ctrl-C để dừng.
 
-- Only **one** preview may run per project (guarded by
-  `.ctu-thesis/preview.lock`); a second start is refused with the running PID.
-- Output defaults to `output/thesis.pdf` (`--output` to override).
-- Missing Typst produces setup guidance instead of a raw error.
+- Mỗi dự án chỉ chạy **một** preview (bảo vệ bởi
+  `.ctu-thesis/preview.lock`); lần chạy thứ hai bị từ chối kèm PID đang chạy.
+- Đầu ra mặc định là `output/thesis.pdf` (`--output` để đổi).
+- Thiếu Typst sẽ nhận hướng dẫn setup thay vì lỗi thô.
 
-Pair it with `ctu-thesis check` before building the final PDF:
-see [Validation](validation.md).
+Kết hợp với `ctu-thesis check` trước khi build PDF cuối: xem [Kiểm tra](validation.md).

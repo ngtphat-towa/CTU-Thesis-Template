@@ -1,33 +1,33 @@
-# CTU Thesis Template
+# Mẫu Luận Văn ĐHCT
 
-**CTU Thesis CLI** creates and manages your whole Can Tho University graduation
-thesis — no Typst knowledge required.
+**CTU Thesis CLI** giúp bạn tạo và quản lý toàn bộ luận văn tốt nghiệp Đại học
+Cần Thơ — không cần biết Typst.
 
 ```bash
-ctu-thesis setup                 # one-time: check/install Typst
-ctu-thesis new my-thesis         # create a project
+ctu-thesis setup                 # một lần: kiểm tra/cài Typst
+ctu-thesis new my-thesis         # tạo dự án
 cd my-thesis
-ctu-thesis configure             # your details in thesis.toml
-ctu-thesis check                 # validate everything
-ctu-thesis preview               # write with live preview
-ctu-thesis build                 # final PDF -> output/thesis.pdf
+ctu-thesis configure             # thông tin của bạn trong thesis.toml
+ctu-thesis check                 # kiểm tra mọi thứ
+ctu-thesis preview               # viết với xem trước trực tiếp
+ctu-thesis build                 # PDF cuối -> output/thesis.pdf
 ```
 
-## Capabilities
+## Tính năng
 
-- One canonical embedded template (Typst), no duplicated generators
-- `thesis.toml` configuration with an interactive wizard — students never edit Typst config
-- Validation of structure, configuration, citations, images, and compilation
-- Live preview and one-command PDF builds on Windows, Linux, and macOS
-- Bilingual (English/Vietnamese) writing and guidance
+- Một mẫu chuẩn duy nhất được nhúng trong ứng dụng (Typst), không còn các script tạo dự án trùng lặp
+- Cấu hình `thesis.toml` bằng wizard tương tác — sinh viên không bao giờ sửa cấu hình Typst
+- Kiểm tra cấu trúc, cấu hình, trích dẫn, hình ảnh và biên dịch
+- Xem trước trực tiếp và tạo PDF bằng một lệnh trên Windows, Linux và macOS
+- Viết và hướng dẫn song ngữ Anh–Việt
 
-## Documentation
+## Tài liệu
 
-Start with [Installation](getting-started/installation.md), then
-[Quick start](getting-started/quick-start.md). Command details live in the
-[CLI reference](reference/cli-commands.md).
+Bắt đầu với [Cài đặt](getting-started/installation.md), rồi
+[Khởi động nhanh](getting-started/quick-start.md). Chi tiết lệnh xem
+[Tham chiếu CLI](reference/cli-commands.md).
 
-> Formatting presets follow CTU primary sources, but departments and advisors
-> vary. Always verify the final format with your advisor — automated checks
-> never guarantee university acceptance. See
-> [CTU standard research](explanation/ctu-standard-research.md).
+> Các preset định dạng theo nguồn chính thức của ĐHCT, nhưng quy định có thể khác
+> tùy bộ môn và giảng viên hướng dẫn. Luôn đối chiếu định dạng cuối cùng với GVHD —
+> kiểm tra tự động không đảm bảo luận văn được chấp nhận. Xem
+> [Nghiên cứu chuẩn ĐHCT](explanation/ctu-standard-research.md).

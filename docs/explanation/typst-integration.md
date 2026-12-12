@@ -1,16 +1,15 @@
-# Typst integration
+# Tích hợp Typst
 
-- Students edit `thesis.toml`; Typst reads it with `toml("../thesis.toml")`
-  from `template/config.typ` (verified on Typst 0.12.0: subdir loads,
-  Vietnamese UTF-8, escaped quotes, unit conversion `x * 1cm`).
-- `config.typ` synthesizes the legacy `info.en`/`info.vi` + `settings`
-  contract with per-locale fallbacks, so existing template files keep
-  working unchanged and a missing localized field degrades to a `check`
-  warning instead of a compile error.
-- The CLI never renders Typst source from Go strings. `build`/`preview`
-  run Typst as a subprocess with a project-relative working directory;
-  output lands in `output/` (default `output/thesis.pdf`).
-- Minimum supported Typst: **0.12.0** (enforced by `doctor`/`setup`).
+- Sinh viên sửa `thesis.toml`; Typst đọc bằng `toml("../thesis.toml")`
+  từ `template/config.typ` (đã kiểm chứng trên Typst 0.12.0: nạp từ thư mục con,
+  UTF-8 tiếng Việt, dấu ngoặc kép thoát, chuyển đổi đơn vị `x * 1cm`).
+- `config.typ` tổng hợp hợp đồng `info.en`/`info.vi` + `settings` cũ với
+  dự phòng theo locale, nên các tệp mẫu hiện có không cần đổi và trường
+  locale thiếu sẽ thành cảnh báo của `check` thay vì lỗi biên dịch.
+- CLI không bao giờ tạo mã Typst từ chuỗi Go. `build`/`preview` chạy Typst
+  như tiến trình con với thư mục làm việc tương đối theo dự án;
+  đầu ra nằm trong `output/` (mặc định `output/thesis.pdf`).
+- Typst tối thiểu được hỗ trợ: **0.12.0** (kiểm tra bởi `doctor`/`setup`).
 
-See [Configuration design](configuration-design.md) and
-[Formatting rules](../reference/formatting-rules.md).
+Xem [Thiết kế cấu hình](configuration-design.md) và
+[Quy tắc định dạng](../reference/formatting-rules.md).

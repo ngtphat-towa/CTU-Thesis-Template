@@ -1,21 +1,21 @@
 # Task runner
 
-Go Task (`Taskfile.yml`) is the single dev/CI entry point — local and CI
-cannot drift because CI calls the same tasks.
+Go Task (`Taskfile.yml`) là đầu mối duy nhất cho phát triển/CI — local và CI
+không thể lệch nhau vì CI gọi cùng các task.
 
-| Task | Purpose |
+| Task | Mục đích |
 |---|---|
-| `task ci` | fmt-check + vet + tests + template verify (the gate) |
-| `task test` / `task vet` / `task fmt` | Individual gates |
-| `task template:verify` | Embedded assets + en/vi compiles |
-| `task smoke` | Build binary, scaffold temp project, assert contents |
-| `task coverage` | Coverage profile + total |
-| `task docs:install` | Create docs venv, install pinned docs deps |
-| `task docs:serve` | Local MkDocs dev server with reload |
-| `task docs:build` | Strict MkDocs build into `site/` |
-| `task docs:check` | Strict build + link/parity/base-path/llms checks |
-| `task docs:deploy-check` | All deployment validation, publishes nothing |
-| `task release:check` | Validate GoReleaser config (skips if absent) |
-| `task release:snapshot` | Local snapshot release (no publishing) |
+| `task ci` | fmt-check + vet + test + xác minh mẫu (cổng chặn) |
+| `task test` / `task vet` / `task fmt` | Từng cổng riêng lẻ |
+| `task template:verify` | Assets nhúng + biên dịch en/vi |
+| `task smoke` | Build binary, tạo dự án tạm, kiểm tra nội dung |
+| `task coverage` | Hồ sơ độ phủ + tổng |
+| `task docs:install` | Tạo venv tài liệu, cài dependency đã chốt phiên bản |
+| `task docs:serve` | Server MkDocs local với reload |
+| `task docs:build` | Build MkDocs strict vào `site/` |
+| `task docs:check` | Build strict + kiểm tra liên kết/parity/base-path/llms |
+| `task docs:deploy-check` | Mọi kiểm tra triển khai, không phát hành gì |
+| `task release:check` | Kiểm tra cấu hình GoReleaser (bỏ qua nếu thiếu) |
+| `task release:snapshot` | Snapshot release local (không phát hành) |
 
-Students never install Task — only the `ctu-thesis` binary.
+Sinh viên không bao giờ cài Task — chỉ cần binary `ctu-thesis`.

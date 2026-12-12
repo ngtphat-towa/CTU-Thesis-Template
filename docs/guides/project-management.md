@@ -1,19 +1,19 @@
-# Project management
+# Quản lý dự án
 
-How a CTU thesis project is organized and where everything lives.
+Tổ chức của một dự án luận văn ĐHCT và vị trí của từng thành phần.
 
 ## start
 
-What: the first steps after creating a thesis project. Your name, title, and language live in `thesis.toml`, not in the template files.
-When: right after `ctu-thesis new`, before writing any chapter.
-How: run `ctu-thesis configure` to fill in your details, then `ctu-thesis preview` to see the document while you write.
-Mistake: editing files under `template/` — those are shared style files, not your content.
-Fix: undo such edits and put every personal detail through `ctu-thesis configure` instead.
+Bắt đầu là gì: những bước đầu tiên sau khi tạo dự án khóa luận. Tên, tiêu đề và ngôn ngữ của bạn nằm trong `thesis.toml`, không nằm trong các tệp mẫu.
+Khi nào dùng: ngay sau `ctu-thesis new`, trước khi viết bất kỳ chương nào.
+Cách làm: chạy `ctu-thesis configure` để điền thông tin của bạn, rồi `ctu-thesis preview` để xem tài liệu trong lúc viết.
+Lỗi thường gặp: sửa các tệp trong `template/` — đó là tệp kiểu dùng chung, không phải nội dung của bạn.
+Cách sửa: hoàn tác các sửa đổi đó và nhập mọi thông tin cá nhân qua `ctu-thesis configure`.
 
 ## project-structure
 
-What: the folders in your project: `chapters/` (your writing), `frontmatter/` (cover and abstract pages), `backmatter/` (the bibliography), `images/` (pictures), and `template/` (shared styles).
-When: whenever you cannot find where a piece of content belongs.
-How: write chapter text under `chapters/`, figures under `images/`, and references in `backmatter/bibliography.bib`.
-Mistake: creating your own new folders or moving files — the template expects the existing layout.
-Fix: put each item back in the folder listed above and keep the given file names.
+Cấu trúc dự án là gì: các thư mục trong dự án: `chapters/` (phần bạn viết), `frontmatter/` (trang bìa và tóm tắt), `backmatter/` (danh mục tài liệu tham khảo), `images/` (hình ảnh) và `template/` (kiểu dùng chung).
+Khi nào dùng: mỗi khi bạn không tìm được nơi đặt một phần nội dung.
+Cách làm: viết nội dung chương trong `chapters/`, đặt hình trong `images/`, và để tài liệu tham khảo trong `backmatter/bibliography.bib`.
+Lỗi thường gặp: tự tạo thư mục mới hoặc di chuyển tệp — mẫu yêu cầu giữ nguyên bố cục sẵn có.
+Cách sửa: đặt lại từng mục vào thư mục ở trên và giữ nguyên tên tệp đã cho.

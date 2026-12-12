@@ -1,27 +1,28 @@
 # CI/CD
 
-| Workflow | Triggers | Jobs |
+| Workflow | Kích hoạt | Jobs |
 |---|---|---|
-| `ci.yml` | PR → `main`/`dev`, push `dev`, dispatch | fmt/vet/test/template-compile on ubuntu/windows/macos; shellcheck + PowerShell parse |
-| `docs.yml` | PRs touching docs (validate only), push `dev` (validate), push `main` (build + deploy), dispatch (deploy only from `main` when opted in) | Strict MkDocs build, `scripts/docs_check.py`, Pages artifact upload, deploy job (`pages: write`, `id-token: write`, `github-pages` environment) — **never on PRs** |
-| `release.yml` | Tag `v*.*.*`, dispatch | Verify via `task ci`, GoReleaser matrix publish, `SHA256SUMS`, generated notes |
-| `scheduled-checks.yml` | Weekly cron, dispatch | External link check (lychee), dependency freshness |
+| `ci.yml` | PR → `main`/`dev`, push `dev`, dispatch | fmt/vet/test/biên dịch mẫu trên ubuntu/windows/macos; shellcheck + parse PowerShell |
+| `docs.yml` | PR chạm tới docs (chỉ kiểm tra), push `dev` (kiểm tra), push `main` (build + deploy), dispatch (chỉ deploy từ `main` khi chọn) | Build MkDocs strict, `tools/docscheck` + `tools/genllms`, upload artifact Pages, job deploy (`pages: write`, `id-token: write`, môi trường `github-pages`) — **không bao giờ trên PR** |
+| `release.yml` | Tag `v*.*.*`, dispatch | Kiểm chứng qua `task ci`, phát hành ma trận GoReleaser, `SHA256SUMS`, ghi chú tự sinh |
+| `scheduled-checks.yml` | Cron tuần, dispatch | Kiểm tra liên kết ngoài (lychee), độ tươi dependency |
 
-Publishing rules: documentation deploys only from validated `main`;
-releases only from tags on `main`; no `gh-pages` branch involved —
-Pages source must be **GitHub Actions**.
+Quy tắc phát hành: tài liệu chỉ deploy từ `main` đã kiểm chứng;
+release chỉ từ tag trên `main`; không dùng nhánh `gh-pages` —
+nguồn Pages phải là **GitHub Actions**.
 
-## Enabling GitHub Pages (one-time, repository admin)
+## Bật GitHub Pages (một lần, quản trị viên repository)
 
-The `phatngth-dev` maintainer account has write (not admin) access, and the
-Pages API returns 404 for non-admins. A repository **admin** must do this once:
+Tài khoản maintainer `phatngth-dev` có quyền write (không phải admin), và
+API Pages trả 404 cho người không phải admin. Một **quản trị viên** của
+repository cần thực hiện một lần (**đã hoàn thành 2026-12-12**; kiểm chứng qua API: `build_type=workflow`):
 
-1. Repository **Settings → Pages**.
-2. Under **Build and deployment → Source**, choose **GitHub Actions**.
-3. Save. (No branch/folder source — do not select "Deploy from a branch".)
+1. **Settings → Pages** của repository.
+2. Mục **Build and deployment → Source**, chọn **GitHub Actions**.
+3. Save. (Không chọn nguồn branch/folder — không chọn "Deploy from a branch".)
 
-After that, merging the `dev → main` promotion PR (or dispatching
-`docs.yml` from `main` with `deploy=true`) publishes
-<https://ngtphat-towa.github.io/CTU-Thesis-Template/>. Until Pages is
-enabled, the deploy job fails by design — that failure means "waiting for
-the admin step", not a docs build problem (build/validate stays green).
+Sau đó, merge PR khuyến mãi `dev → main` (hoặc dispatch `docs.yml` từ
+`main` với `deploy=true`) sẽ phát hành
+<https://ngtphat-towa.github.io/CTU-Thesis-Template/>. Trước khi Pages được bật,
+job deploy thất bại là đúng thiết kế — nghĩa là "đang chờ bước quản trị",
+không phải lỗi build tài liệu (build/kiểm tra vẫn xanh).

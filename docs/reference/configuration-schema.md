@@ -1,22 +1,22 @@
-# Configuration schema (`thesis.toml`)
+# Schema cấu hình (`thesis.toml`)
 
-Canonical example (schema_version 1):
+Ví dụ chuẩn (schema_version 1):
 
 ```toml
 schema_version = 1
 
 [thesis]
-title = "Online Banking Management System"
-language = "en"
+title = "Hệ thống Ngân hàng Trực tuyến"
+language = "vi"
 academic_year = "2026-2027"
 
 [student]
-name = "Nguyen Van A"
+name = "Nguyễn Văn A"
 student_id = "B2026001"
 class = "CTK46"
 
 [advisor]
-name = "Dr. Nguyen Van B"
+name = "TS. Nguyễn Văn B"
 
 [university]
 name = "Can Tho University"
@@ -48,21 +48,16 @@ keywords = ["từ khóa 1", "từ khóa 2"]
 abbreviations = [["API", "Giao diện lập trình ứng dụng"]]
 ```
 
-## Fields
+## Trường dữ liệu
 
-| Field | Type | Required | Notes |
+| Trường | Kiểu | Bắt buộc | Ghi chú |
 |---|---|---|---|
-| `schema_version` | int | yes (=1) | Unsupported versions are rejected by `check` |
-| `thesis.title` | string | yes | |
-| `thesis.language` | `en`/`vi` | yes | Primary language |
-| `thesis.academic_year` | string | no | |
-| `student.name`, `student.student_id` | string | yes | |
-| `student.class` | string | no | Falls back across locales at render |
-| `advisor.name` | string | recommended | Warning if empty |
-| `university.name`, `university.faculty` | string | recommended | |
-| `format.ruleset` | `ctu-primary`/`ctu-legacy` | no | Maintainer preset (see [Formatting rules](formatting-rules.md)) |
-| `format.citation_style` | `ieee`/`apa` | no | Unit choice in CTU primaries; not a mandate |
-| `format.running_title` | bool | no | Short-title running header (default `false`) |
-| `locales.<lang>.*` | table | primary locale recommended | Missing primary fields → warnings; non-primary fields fall back at render |
+| `schema_version` | int | có (=1) | Phiên bản không được hỗ trợ bị `check` từ chối |
+| `thesis.title` | string | có | |
+| `thesis.language` | `en`/`vi` | có | Ngôn ngữ chính |
+| `student.name`, `student.student_id` | string | có | |
+| `format.ruleset` | `ctu-primary`/`ctu-legacy` | không | Preset của người bảo trì mẫu |
+| `format.citation_style` | `ieee`/`apa` | không | Đơn vị đào tạo lựa chọn; không phải quy định bắt buộc |
+| `locales.<lang>.*` | table | khuyến nghị đủ ở ngôn ngữ chính | Thiếu trường ngôn ngữ chính → cảnh báo; ngôn ngữ phụ được dự phòng khi hiển thị |
 
-Manage with `ctu-thesis configure` — never hand-edit Typst config.
+Quản lý bằng `ctu-thesis configure` — không sửa cấu hình Typst bằng tay.
