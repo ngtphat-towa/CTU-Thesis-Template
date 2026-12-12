@@ -5,13 +5,13 @@ Install the `ctu-thesis` binary (no Go, Python, Node.js, or Task needed):
 **Linux / macOS**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ngtphat-towa/CTU-Thesis-Template/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/phatngth-dev/CTU-Thesis-Template/main/scripts/install.sh | bash
 ```
 
 **Windows (PowerShell)**
 
 ```powershell
-irm https://raw.githubusercontent.com/ngtphat-towa/CTU-Thesis-Template/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/phatngth-dev/CTU-Thesis-Template/main/scripts/install.ps1 | iex
 ```
 
 The installers download the release archive for your OS/architecture, verify

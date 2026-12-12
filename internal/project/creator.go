@@ -13,8 +13,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/ngtphat-towa/CTU-Thesis-Template/internal/config"
-	"github.com/ngtphat-towa/CTU-Thesis-Template/internal/version"
+	"github.com/phatngth-dev/CTU-Thesis-Template/internal/config"
+	"github.com/phatngth-dev/CTU-Thesis-Template/internal/version"
 )
 
 // CreateOptions controls Create.

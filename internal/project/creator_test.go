@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ngtphat-towa/CTU-Thesis-Template/internal/assets"
-	"github.com/ngtphat-towa/CTU-Thesis-Template/internal/config"
+	"github.com/phatngth-dev/CTU-Thesis-Template/internal/assets"
+	"github.com/phatngth-dev/CTU-Thesis-Template/internal/config"
 )
 
 func cfgFor(lang string) *config.Thesis {

@@ -5,7 +5,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/ngtphat-towa/CTU-Thesis-Template/internal/config"
+	"github.com/phatngth-dev/CTU-Thesis-Template/internal/config"
 )
 
 // configFlags are the thesis metadata flags shared by new/init/configure.

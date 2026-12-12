@@ -10,8 +10,8 @@ import (
 	"github.com/charmbracelet/huh"
 	"github.com/spf13/cobra"
 
-	"github.com/ngtphat-towa/CTU-Thesis-Template/internal/update"
-	"github.com/ngtphat-towa/CTU-Thesis-Template/internal/version"
+	"github.com/phatngth-dev/CTU-Thesis-Template/internal/update"
+	"github.com/phatngth-dev/CTU-Thesis-Template/internal/version"
 )
 
 // updaterFactory builds the release updater (overridable in tests).

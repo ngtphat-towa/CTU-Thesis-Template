@@ -29,7 +29,7 @@ Pages API returns 404 for non-admins. A repository **admin** must do this once
 
 After that, merging the `dev → main` promotion PR (or dispatching
 `docs.yml` from `main` with `deploy=true`) publishes
-<https://ngtphat-towa.github.io/CTU-Thesis-Template/>. (Before this was
+<https://phatngth-dev.github.io/CTU-Thesis-Template/>. (Before this was
 enabled on 2026-12-12, the deploy job failed by design while waiting for
 the admin step; build/validate stayed green throughout.)
 

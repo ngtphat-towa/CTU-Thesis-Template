@@ -5,7 +5,7 @@ tài liệu, và Typst ≥ 0.12.0 chỉ cho các kiểm tra biên dịch mẫu
 (`template:verify` bỏ qua với thông báo KHÔNG CHẠY rõ ràng khi thiếu Typst).
 
 ```bash
-git clone https://github.com/ngtphat-towa/CTU-Thesis-Template.git
+git clone https://github.com/phatngth-dev/CTU-Thesis-Template.git
 cd CTU-Thesis-Template
 go build ./...          # hoặc: task ci
 ```

@@ -4,7 +4,7 @@
 [![Typst](https://img.shields.io/badge/made_with-Typst-239dad.svg)](https://typst.app/)
 [![CTU](https://img.shields.io/badge/Can_Tho-University-003399.svg)](https://www.ctu.edu.vn/)
 
-[Tiếng Việt](#tiếng-việt) | [English](#english) | [Trang tài liệu / Documentation](https://ngtphat-towa.github.io/CTU-Thesis-Template/)
+[Tiếng Việt](#tiếng-việt) | [English](#english) | [Trang tài liệu / Documentation](https://phatngth-dev.github.io/CTU-Thesis-Template/)
 
 > **Miễn trừ trách nhiệm:** Mẫu này dựa trên các nguồn chính thức của ĐHCT
 > (đặc biệt là khung quy định học vụ QĐ 3266/QĐ-ĐHCT, 2024). Tính đến
@@ -13,7 +13,7 @@
 > quy định có thể khác tùy bộ môn. **Luôn đối chiếu định dạng cuối cùng với
 > giảng viên hướng dẫn.** Kiểm tra tự động (`ctu-thesis check`) không đảm bảo
 > luận văn được trường chấp nhận.
-> Xem [Nghiên cứu chuẩn ĐHCT](https://ngtphat-towa.github.io/CTU-Thesis-Template/explanation/ctu-standard-research/).
+> Xem [Nghiên cứu chuẩn ĐHCT](https://phatngth-dev.github.io/CTU-Thesis-Template/explanation/ctu-standard-research/).
 
 > **Disclaimer:** This template follows CTU primary sources (notably the
 > QĐ 3266/QĐ-ĐHCT academic-affairs framework, 2024). No university-wide
@@ -35,13 +35,13 @@ Cần Thơ: Typst đảm nhiệm việc trình bày và biên dịch ở phía d
 Linux/macOS:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ngtphat-towa/CTU-Thesis-Template/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/phatngth-dev/CTU-Thesis-Template/main/scripts/install.sh | bash
 ```
 
 Windows (PowerShell):
 
 ```powershell
-irm https://raw.githubusercontent.com/ngtphat-towa/CTU-Thesis-Template/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/phatngth-dev/CTU-Thesis-Template/main/scripts/install.ps1 | iex
 ```
 
 Trình cài đặt chỉ đưa binary `ctu-thesis` vào thư mục người dùng và kiểm tra
@@ -99,7 +99,7 @@ task docs:check   # kiểm tra trang tài liệu (parity EN/VI, liên kết, llm
 ```
 
 Xem [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) và
-[trang tài liệu](https://ngtphat-towa.github.io/CTU-Thesis-Template/).
+[trang tài liệu](https://phatngth-dev.github.io/CTU-Thesis-Template/).
 
 ---
 
@@ -114,13 +114,13 @@ thesis powered by Typst.
 Linux/macOS:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ngtphat-towa/CTU-Thesis-Template/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/phatngth-dev/CTU-Thesis-Template/main/scripts/install.sh | bash
 ```
 
 Windows (PowerShell):
 
 ```powershell
-irm https://raw.githubusercontent.com/ngtphat-towa/CTU-Thesis-Template/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/phatngth-dev/CTU-Thesis-Template/main/scripts/install.ps1 | iex
 ```
 
 Installers only place the `ctu-thesis` binary in a user directory and verify
@@ -178,7 +178,7 @@ task docs:check   # documentation checks (EN/VI parity, links, llms.txt)
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md), and the
-[documentation site](https://ngtphat-towa.github.io/CTU-Thesis-Template/).
+[documentation site](https://phatngth-dev.github.io/CTU-Thesis-Template/).
 
 ---
 

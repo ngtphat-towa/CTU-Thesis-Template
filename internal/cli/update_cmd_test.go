@@ -15,8 +15,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ngtphat-towa/CTU-Thesis-Template/internal/environment"
-	"github.com/ngtphat-towa/CTU-Thesis-Template/internal/update"
+	"github.com/phatngth-dev/CTU-Thesis-Template/internal/environment"
+	"github.com/phatngth-dev/CTU-Thesis-Template/internal/update"
 )
 
 func TestPrintReportBranches(t *testing.T) {

@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/ngtphat-towa/CTU-Thesis-Template/internal/assets"
+	"github.com/phatngth-dev/CTU-Thesis-Template/internal/assets"
 )
 
 func embeddedFS() fs.FS { return assets.FS() }

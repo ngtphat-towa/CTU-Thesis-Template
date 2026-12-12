@@ -5,8 +5,8 @@ entrypoint = "internal/assets/templates/default/main.typ"
 authors = ["Phat Nguyen"]
 license = "MIT"
 description = "A modern, high-performance thesis template for Can Tho University (CTU) students."
-repository = "https://github.com/ngtphat-towa/CTU-Thesis-Template"
-homepage = "https://github.com/ngtphat-towa/CTU-Thesis-Template"
+repository = "https://github.com/phatngth-dev/CTU-Thesis-Template"
+homepage = "https://github.com/phatngth-dev/CTU-Thesis-Template"
 keywords = [
   "thesis",
   "ctu",

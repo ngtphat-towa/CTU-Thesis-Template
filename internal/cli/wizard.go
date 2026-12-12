@@ -6,7 +6,7 @@ import (
 	"github.com/charmbracelet/huh"
 	"golang.org/x/term"
 
-	"github.com/ngtphat-towa/CTU-Thesis-Template/internal/config"
+	"github.com/phatngth-dev/CTU-Thesis-Template/internal/config"
 )
 
 // isTerminalStdin reports whether stdin is an interactive terminal.

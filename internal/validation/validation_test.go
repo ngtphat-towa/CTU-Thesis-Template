@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/ngtphat-towa/CTU-Thesis-Template/internal/config"
-	"github.com/ngtphat-towa/CTU-Thesis-Template/internal/project"
+	"github.com/phatngth-dev/CTU-Thesis-Template/internal/config"
+	"github.com/phatngth-dev/CTU-Thesis-Template/internal/project"
 )
 
 func scaffold(t *testing.T) string {
