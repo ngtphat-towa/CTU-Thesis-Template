@@ -1,0 +1,50 @@
+# GoReleaser v2 configuration for the ctu-thesis CLI.
+#
+# Version stamping: only internal/version.CLI is stamped from the git tag
+# ({{ .Version }}, without the leading "v"). Template, Schema and Ruleset in
+# internal/version are static defaults in code and are intentionally NOT
+# overridden here, so a release never silently changes the template/schema/
+# ruleset versions a binary reports. See RELEASE.md.
+version: 2
+
+project_name: ctu-thesis
+
+builds:
+  - id: ctu-thesis
+    main: ./cmd/ctu-thesis
+    binary: ctu-thesis
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - windows
+      - linux
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w -X github.com/ngtphat-towa/CTU-Thesis-Template/internal/version.CLI={{.Version}}
+
+archives:
+  - id: default
+    formats:
+      - tar.gz
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+    # ctu-thesis_<version>_<os>_<arch>.tar.gz (linux/darwin) / .zip (windows)
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+
+checksum:
+  name_template: "SHA256SUMS"
+  algorithm: sha256
+
+changelog:
+  use: github
+
+release:
+  github:
+    owner: ngtphat-towa
+    name: CTU-Thesis-Template
+  draft: false

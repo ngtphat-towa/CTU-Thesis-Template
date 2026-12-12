@@ -1,0 +1,80 @@
+version: '3'
+
+# Developer/CI automation only — students never install Task.
+
+vars:
+  BIN: ./ctu-thesis
+
+tasks:
+  default:
+    desc: List available tasks
+    cmds:
+      - task --list
+
+  fmt:
+    desc: Fail if any Go file is unformatted
+    cmds:
+      - |
+        unformatted=$(gofmt -l cmd internal tests 2>/dev/null || true)
+        if [ -n "$unformatted" ]; then echo "Unformatted:"; echo "$unformatted"; exit 1; fi
+        echo "fmt OK"
+
+  fmt-fix:
+    desc: Format all Go files
+    cmds:
+      - gofmt -w cmd internal tests
+
+  vet:
+    desc: Run go vet
+    cmds:
+      - go vet ./...
+
+  test:
+    desc: Run all Go tests
+    cmds:
+      - go test ./...
+
+  template:verify:
+    desc: Verify embedded template assets + compile en/vi when typst present
+    cmds:
+      - go test ./internal/assets/...
+
+  coverage:
+    desc: Run tests with coverage profile
+    cmds:
+      - go test -coverprofile=coverage.out ./...
+      - go tool cover -func=coverage.out | tail -1
+
+  smoke:
+    desc: Build binary and run a golden scaffold workflow
+    cmds:
+      - go build -o {{.BIN}} ./cmd/ctu-thesis
+      - "{{.BIN}} version"
+      - |
+        tmp=$(mktemp -d)
+        {{.BIN}} new "$tmp/smoke-thesis" --no-input --student-name "Smoke Test" --student-id B0000001 --title "Smoke Thesis" --language en
+        test -f "$tmp/smoke-thesis/thesis.toml"
+        test -f "$tmp/smoke-thesis/images/logo/CTU_logo.png"
+        grep -q "Smoke Thesis" "$tmp/smoke-thesis/thesis.toml"
+        {{.BIN}} check --dir "$tmp/smoke-thesis" || true
+        echo "smoke OK (project: $tmp/smoke-thesis)"
+
+  ci:
+    desc: Full CI gate (fmt, vet, test, template verify)
+    deps: [fmt, vet, test, template:verify]
+
+  clean:
+    desc: Remove build artifacts
+    cmds:
+      - rm -f {{.BIN}} coverage.out thesis.pdf
+
+  release:check:
+    desc: Validate GoReleaser configuration (skips with message if absent)
+    cmds:
+      - |
+        if command -v goreleaser >/dev/null 2>&1; then goreleaser check; else echo "goreleaser not found — release:check NOT run"; fi
+
+  release:snapshot:
+    desc: Build a local release snapshot without publishing
+    cmds:
+      - goreleaser release --snapshot --clean

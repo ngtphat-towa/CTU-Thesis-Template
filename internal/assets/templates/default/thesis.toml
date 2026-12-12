@@ -1,0 +1,56 @@
+# CTU Thesis project configuration — edit via: ctu-thesis configure
+schema_version = 1
+
+[thesis]
+title = "Your Thesis Title Here"
+language = "en"
+academic_year = "2026-2027"
+
+[student]
+name = "Your Name"
+student_id = "B1234567"
+class = "Your Class"
+
+[advisor]
+name = "Dr. Advisor Name"
+
+[university]
+name = "Can Tho University"
+faculty = "College of Information and Communication Technology"
+
+[format]
+ruleset = "ctu-primary"
+citation_style = "ieee"
+running_title = false
+
+[locales.en]
+major = "INFORMATION TECHNOLOGY"
+program = "High-Quality Program"
+degree = "BACHELOR OF ENGINEERING"
+date = "December 2026"
+location = "Can Tho"
+short_title = "SHORT TITLE FOR HEADERS"
+keywords = ["keyword 1", "keyword 2", "keyword 3", "keyword 4", "keyword 5"]
+abbreviations = [
+  ["API", "Application Programming Interface"],
+  ["CTU", "Can Tho University"],
+  ["ICT", "Information and Communication Technology"],
+  ["UI/UX", "User Interface/User Experience"],
+  ["HTTP", "Hypertext Transfer Protocol"],
+]
+
+[locales.vi]
+major = "Công nghệ Thông tin"
+program = "Chất lượng cao"
+degree = "KỸ SƯ"
+date = "Tháng 12/2026"
+location = "Cần Thơ"
+short_title = "TIÊU ĐỀ NGẮN"
+keywords = ["từ khóa 1", "từ khóa 2", "từ khóa 3", "từ khóa 4", "từ khóa 5"]
+abbreviations = [
+  ["API", "Giao diện lập trình ứng dụng"],
+  ["CTU", "Đại học Cần Thơ"],
+  ["CNTT-TT", "Công nghệ Thông tin và Truyền thông"],
+  ["UI/UX", "Giao diện/Trải nghiệm người dùng"],
+  ["HTTP", "Giao thức truyền tải siêu văn bản"],
+]

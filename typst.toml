@@ -1,7 +1,7 @@
 [package]
 name = "ctu-thesis-template"
 version = "1.0.0"
-entrypoint = "starter-template/main.typ"
+entrypoint = "internal/assets/templates/default/main.typ"
 authors = ["Phat Nguyen"]
 license = "MIT"
 description = "A modern, high-performance thesis template for Can Tho University (CTU) students."
@@ -18,4 +18,4 @@ keywords = [
   "report"
 ]
 compiler = "0.12.0"
-exclude = ["docs", "Generate-CtUThesis.ps1", "generate-ctu-thesis.sh", ".github"]
+exclude = ["docs", ".github"]
