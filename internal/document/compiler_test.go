@@ -52,14 +52,16 @@ func TestBuildWithFakeTypst(t *testing.T) {
 }
 
 func TestResolveOutput(t *testing.T) {
-	if got := ResolveOutput(BuildOptions{Dir: "/proj"}); got != "/proj/output/thesis.pdf" {
-		t.Errorf("default output = %q", got)
+	base := filepath.Join(string(filepath.Separator), "proj")
+	if got, want := ResolveOutput(BuildOptions{Dir: base}), filepath.Join(base, "output", "thesis.pdf"); got != want {
+		t.Errorf("default output = %q, want %q", got, want)
 	}
-	if got := ResolveOutput(BuildOptions{Dir: "/proj", Output: "final/x.pdf"}); got != "/proj/final/x.pdf" {
-		t.Errorf("relative output = %q", got)
+	if got, want := ResolveOutput(BuildOptions{Dir: base, Output: filepath.Join("final", "x.pdf")}), filepath.Join(base, "final", "x.pdf"); got != want {
+		t.Errorf("relative output = %q, want %q", got, want)
 	}
-	if got := ResolveOutput(BuildOptions{Dir: "/proj", Output: "/abs/x.pdf"}); got != "/abs/x.pdf" {
-		t.Errorf("absolute output = %q", got)
+	abs := filepath.Join(base, "abs", "x.pdf")
+	if got := ResolveOutput(BuildOptions{Dir: base, Output: abs}); got != abs {
+		t.Errorf("absolute output = %q, want %q", got, abs)
 	}
 }
 
