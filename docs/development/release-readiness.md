@@ -7,7 +7,7 @@ ngày 2026-12-12) với tiếng Việt là ngôn ngữ mặc định của trang
 dưới `/en/`; `llms.txt` được công cụ Go `tools/genllms` sinh vào gốc trang.
 **Đã kiểm chứng bản deploy đầu tiên trực tiếp** (2026-12-12): gốc (VI) 200,
 `/en/` 200, `/llms.txt` + `/llms-full.txt` 200, search index 200 — xem ma trận.
-**Chưa làm:** bất kỳ tag phát hành nào.
+**Đã phát hành v0.1.0** (tag trên `main`, run GoReleaser 49000247453 thành công, 6 archive + `SHA256SUMS` đã kiểm chứng); lệnh cài đặt công khai `curl | bash` đã chạy thử local (version/doctor/new/check/build) rồi gỡ cài đặt. **Chưa làm:** ký duyệt tài sản logo (rủi ro 2).
 
 ## Năng lực đã triển khai
 
@@ -69,9 +69,12 @@ dưới `/en/`; `llms.txt` được công cụ Go `tools/genllms` sinh vào gố
   các hệ điều hành đó): binary được thực thi trong CI (test + biên dịch mẫu trên
   runner windows/macos), nhưng các phiên wizard/installer trong pty chỉ được lái
   trên Linux (pwsh-trên-Linux cho `install.ps1`).
-- **GitHub Release đã phát hành** — chưa có (chưa gắn tag nếu không có chỉ thị của
-  người bảo trì; snapshot GoReleaser local + YAML workflow `release` đã kiểm chứng
-  — xem ma trận). Bản thân workflow `release.yml` chưa được kích hoạt (cần tag `v*`).
+- **GitHub Release đã phát hành** — **v0.1.0 đã phát hành** qua `release.yml` kích
+  hoạt bằng tag (run 49000247453): đủ 6 archive nền tảng + `SHA256SUMS`, kiểm chứng
+  qua trình cài đặt công khai (lệnh `curl -fsSL …/install.sh | bash` phân giải bản
+  mới nhất, kiểm chứng checksum, binary đã cài báo cáo
+  `CLI 0.1.0 / template 1.1.0 / schema 1 / ruleset ctu-primary/1`, đạt smoke test
+  new→check→build, sau đó đã gỡ cài đặt).
 - **Deploy GitHub Pages** — Pages đã bật với nguồn = GitHub Actions (bước admin đã
   hoàn thành; kiểm chứng qua API). PR khuyến mãi `dev → main` (#4) đã merge
   (2026-12-12); workflow Docs run 48997050614 deploy thành công (cả job build và
