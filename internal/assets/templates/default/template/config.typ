@@ -54,7 +54,8 @@
   running_title: _fmt.at("running_title", default: false),
   format: (
     font: "Times New Roman",
-    font_size: 13pt,
+    font_size: _fmt.at("font_size_pt", default: 13) * 1pt,
+    leading: _fmt.at("leading_cm", default: 0.25) * 1cm,
     line_spacing: 1.2,
     margins: _margins,
     paragraph_indent: 1cm,

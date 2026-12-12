@@ -140,14 +140,16 @@ func main() {
 	var llms strings.Builder
 	llms.WriteString("# CTU Thesis Template\n\n")
 	llms.WriteString("> CTU Thesis CLI documentation (English): create, configure, validate, preview " +
-		"and build a Can Tho University graduation thesis without learning Typst. " +
+		"and build a Can Tho University graduation thesis with Typst. " +
 		"Vietnamese documentation is the site default under / and mirrors these pages under /en/.\n\n")
 	llms.WriteString("## Pages\n\n")
 
 	var full strings.Builder
-	full.WriteString("# CTU Thesis Template — full documentation (English)\n\n")
+	full.WriteString("# CTU Thesis Template, full documentation (English)\n\n")
 	full.WriteString("Generated from the canonical MkDocs sources by tools/genllms.\n")
 
+	type entry struct{ title, dest, url, summary string }
+	var viEntries []entry
 	for _, p := range pages {
 		srcRel := enSource(*docsDir, p.rel)
 		body, err := os.ReadFile(filepath.Join(*docsDir, srcRel))
@@ -168,9 +170,28 @@ func main() {
 			fmt.Fprintf(&llms, "- [%s](%s)\n", title, url)
 		}
 		fmt.Fprintf(&full, "\n\n## %s (%s)\n\n%s", title, dest, body)
+
+		// Vietnamese (site-default) counterpart for the references section.
+		if vb, err := os.ReadFile(filepath.Join(*docsDir, p.rel)); err == nil {
+			vt := firstHeading(string(vb))
+			if vt == "" {
+				vt = p.navTitle
+			}
+			viEntries = append(viEntries, entry{title: vt, dest: dest, url: url, summary: firstParagraph(string(vb))})
+		}
+	}
+	if len(viEntries) > 0 {
+		llms.WriteString("\n## Tiếng Việt (ngôn ngữ mặc định của trang)\n\n")
+		for _, e := range viEntries {
+			if e.summary != "" {
+				fmt.Fprintf(&llms, "- [%s](%s): %s\n", e.title, e.url, e.summary)
+			} else {
+				fmt.Fprintf(&llms, "- [%s](%s)\n", e.title, e.url)
+			}
+		}
 	}
 	llms.WriteString("\nNote: Vietnamese is the site default language; English mirrors live under /en/. " +
-		"Formatting presets are defaults — departments/advisors vary; automated validation never guarantees university acceptance.\n")
+		"Formatting presets are defaults, departments/advisors vary; automated validation never guarantees university acceptance.\n")
 
 	if err := os.MkdirAll(*siteDir, 0o755); err != nil {
 		fmt.Fprintln(os.Stderr, err)

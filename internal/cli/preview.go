@@ -69,7 +69,7 @@ func runPreview(cmd *cobra.Command, o previewOpts) error {
 	c.Stdin = cmd.InOrStdin()
 	c.Stdout = cmd.OutOrStdout()
 	c.Stderr = cmd.ErrOrStderr()
-	fmt.Fprintf(cmd.OutOrStdout(), "Previewing %s — recompiling on save. Ctrl-C to stop.\n", out)
+	fmt.Fprintf(cmd.OutOrStdout(), "Previewing %s, recompiling on save. Ctrl-C to stop.\n", out)
 	if err := c.Run(); err != nil && ctx.Err() == nil {
 		return fmt.Errorf("preview stopped: %w", err)
 	}

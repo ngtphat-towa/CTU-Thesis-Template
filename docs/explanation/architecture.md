@@ -19,7 +19,7 @@ Quy tắc phân lớp:
 - Các service (`project`, `config`, `environment`, `validation`, `document`,
   `template`, `guide`) chứa logic và trả lỗi có mã; CLI ánh xạ sang
   exit code 0/1/2.
-- Cây Typst nhúng là **nguồn sự thật duy nhất** cho nội dung — không bao giờ
+- Cây Typst nhúng là **nguồn sự thật duy nhất** cho nội dung, không bao giờ
   sao chép vào chuỗi Go hay script shell.
 - Trình cài đặt (`scripts/install.{sh,ps1}`) chỉ cài binary.
 

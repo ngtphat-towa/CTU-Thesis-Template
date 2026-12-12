@@ -1,7 +1,7 @@
 # Mẫu Luận Văn ĐHCT
 
 **CTU Thesis CLI** giúp bạn tạo và quản lý toàn bộ luận văn tốt nghiệp Đại học
-Cần Thơ — không cần biết Typst.
+Cần Thơ: Typst đảm nhiệm việc trình bày và biên dịch.
 
 ```bash
 ctu-thesis setup                 # một lần: kiểm tra/cài Typst
@@ -16,7 +16,7 @@ ctu-thesis build                 # PDF cuối -> output/thesis.pdf
 ## Tính năng
 
 - Một mẫu chuẩn duy nhất được nhúng trong ứng dụng (Typst), không còn các script tạo dự án trùng lặp
-- Cấu hình `thesis.toml` bằng wizard tương tác — sinh viên không bao giờ sửa cấu hình Typst
+- Cấu hình `thesis.toml` bằng wizard tương tác, sinh viên không bao giờ sửa cấu hình Typst
 - Kiểm tra cấu trúc, cấu hình, trích dẫn, hình ảnh và biên dịch
 - Xem trước trực tiếp và tạo PDF bằng một lệnh trên Windows, Linux và macOS
 - Viết và hướng dẫn song ngữ Anh–Việt
@@ -28,6 +28,6 @@ Bắt đầu với [Cài đặt](getting-started/installation.md), rồi
 [Tham chiếu CLI](reference/cli-commands.md).
 
 > Các preset định dạng theo nguồn chính thức của ĐHCT, nhưng quy định có thể khác
-> tùy bộ môn và giảng viên hướng dẫn. Luôn đối chiếu định dạng cuối cùng với GVHD —
+> tùy bộ môn và giảng viên hướng dẫn. Luôn đối chiếu định dạng cuối cùng với GVHD,
 > kiểm tra tự động không đảm bảo luận văn được chấp nhận. Xem
 > [Nghiên cứu chuẩn ĐHCT](explanation/ctu-standard-research.md).

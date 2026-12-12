@@ -16,7 +16,7 @@ irm https://raw.githubusercontent.com/ngtphat-towa/CTU-Thesis-Template/main/scri
 
 Trình cài đặt tải archive đúng hệ điều hành/kiến trúc, kiểm tra SHA-256 với
 `SHA256SUMS` và cài vào thư mục người dùng (không cần quyền quản trị). Trình
-cài đặt chỉ cài ứng dụng — không bao giờ tự tạo dự án luận văn.
+cài đặt chỉ cài ứng dụng, không bao giờ tự tạo dự án luận văn.
 
 Kiểm tra:
 

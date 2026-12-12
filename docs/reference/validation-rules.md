@@ -26,8 +26,8 @@
 | `resources.image.missing` | error | Tệp hình được tham chiếu không tồn tại |
 | `formatting.ruleset.unknown` | error | Mẫu không có preset đã chọn |
 | `compilation.failed` | error | Biên dịch Typst thất bại |
-| `compilation.skipped` | info | Không có Typst — không kiểm tra biên dịch (KHÔNG CHẠY) |
+| `compilation.skipped` | info | Không có Typst, không kiểm tra biên dịch (KHÔNG CHẠY) |
 
 Mỗi kết quả đều kèm gợi ý sửa (thường là một chủ đề `ctu-thesis guide …`).
-Kiểm tra tự động không đảm bảo luận văn được chấp nhận — xem
+Kiểm tra tự động không đảm bảo luận văn được chấp nhận, xem
 [Hướng dẫn kiểm tra](../guides/validation.md).

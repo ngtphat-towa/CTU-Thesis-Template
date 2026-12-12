@@ -261,7 +261,7 @@ func validateCompilation(dir string) []Result {
 	if typst == "" {
 		return []Result{{
 			RuleID: "compilation.skipped", Severity: SeverityInfo, File: "main.typ",
-			Message:    "Typst not found — compilation not checked (NOT RUN)",
+			Message:    "Typst not found, compilation not checked (NOT RUN)",
 			Suggestion: "Run 'ctu-thesis setup' or see: ctu-thesis guide compilation-errors",
 		}}
 	}

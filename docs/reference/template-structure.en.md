@@ -6,7 +6,7 @@ One canonical tree is embedded in the binary
 ```
 my-thesis/
 ├── thesis.toml          # YOUR metadata (ctu-thesis configure)
-├── main.typ             # entry point — wiring, counters, bibliography
+├── main.typ             # entry point, wiring, counters, bibliography
 ├── template/
 │   ├── ctu-styles.typ   # page/text/heading/figure/table rules (maintainer-owned)
 │   ├── i18n.typ         # en/vi dictionary + term()

@@ -19,11 +19,13 @@ type configFlags struct {
 	advisorName   string
 	citationStyle string
 	ruleset       string
+	fontSize      float64
+	leading       float64
 }
 
 var configFlagNames = []string{
 	"title", "language", "academic-year", "student-name", "student-id",
-	"class", "advisor-name", "citation-style", "ruleset",
+	"class", "advisor-name", "citation-style", "ruleset", "font-size", "leading-cm",
 }
 
 func (f *configFlags) register(cmd *cobra.Command) {
@@ -37,6 +39,8 @@ func (f *configFlags) register(cmd *cobra.Command) {
 	fl.StringVar(&f.advisorName, "advisor-name", "", "advisor name")
 	fl.StringVar(&f.citationStyle, "citation-style", "", "citation style: ieee or apa")
 	fl.StringVar(&f.ruleset, "ruleset", "", "formatting ruleset preset: ctu-primary or ctu-legacy")
+	fl.Float64Var(&f.fontSize, "font-size", 0, "body font size in pt (9-16, default 13)")
+	fl.Float64Var(&f.leading, "leading-cm", 0, "extra line spacing in cm (0-0.6, default 0.25)")
 }
 
 // anyChanged reports whether the user set at least one config flag.
@@ -77,6 +81,12 @@ func (f *configFlags) applyTo(cfg *config.Thesis) {
 	}
 	if f.ruleset != "" {
 		cfg.Format.Ruleset = f.ruleset
+	}
+	if f.fontSize != 0 {
+		cfg.Format.FontSizePt = f.fontSize
+	}
+	if f.leading != 0 {
+		cfg.Format.LeadingCm = f.leading
 	}
 }
 

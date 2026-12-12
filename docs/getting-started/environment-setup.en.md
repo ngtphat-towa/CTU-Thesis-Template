@@ -6,7 +6,7 @@
 2. Checks Typst installation and version (≥ 0.12.0 required).
 3. Checks for the Times New Roman font (warning only if missing).
 4. Offers a **user-level** Typst install (into `~/.local/bin`, no admin
-   rights) — only with your explicit confirmation. Nothing is downloaded
+   rights), only with your explicit confirmation. Nothing is downloaded
    silently. With `--no-input`, setup only checks and prints manual steps.
 
 `ctu-thesis doctor` is the read-only version: diagnostics, no modifications.

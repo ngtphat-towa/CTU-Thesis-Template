@@ -14,7 +14,7 @@ Các hành vi được giữ nguyên (không "dọn dẹp" khi chưa biên dịc
 - Thứ tự phần đầu và quyền sở hữu ngắt trang.
 - Đánh số hình/bảng theo chương bằng cách reset bộ đếm theo đề mục.
 
-Preset định dạng (`ctu-primary`, `ctu-legacy`) nằm trong `config.typ` —
+Preset định dạng (`ctu-primary`, `ctu-legacy`) nằm trong `config.typ`,
 sinh viên chọn preset; không sửa các giá trị đo trực tiếp. Xem
 [Nghiên cứu chuẩn ĐHCT](ctu-standard-research.md) về cơ sở bằng chứng,
 bao gồm lý do vì sao văn bản 4125/QĐ-ĐHCT trước đây không thể xác minh.

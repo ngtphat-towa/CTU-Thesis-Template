@@ -2,21 +2,21 @@
 Bắt đầu là gì: những bước đầu tiên sau khi tạo dự án khóa luận. Tên, tiêu đề và ngôn ngữ của bạn nằm trong `thesis.toml`, không nằm trong các tệp mẫu.
 Khi nào dùng: ngay sau `ctu-thesis new`, trước khi viết bất kỳ chương nào.
 Cách làm: chạy `ctu-thesis configure` để điền thông tin của bạn, rồi `ctu-thesis preview` để xem tài liệu trong lúc viết.
-Lỗi thường gặp: sửa các tệp trong `template/` — đó là tệp kiểu dùng chung, không phải nội dung của bạn.
+Lỗi thường gặp: sửa các tệp trong `template/`, đó là tệp kiểu dùng chung, không phải nội dung của bạn.
 Cách sửa: hoàn tác các sửa đổi đó và nhập mọi thông tin cá nhân qua `ctu-thesis configure`.
 
 ## project-structure
 Cấu trúc dự án là gì: các thư mục trong dự án: `chapters/` (phần bạn viết), `frontmatter/` (trang bìa và tóm tắt), `backmatter/` (danh mục tài liệu tham khảo), `images/` (hình ảnh) và `template/` (kiểu dùng chung).
 Khi nào dùng: mỗi khi bạn không tìm được nơi đặt một phần nội dung.
 Cách làm: viết nội dung chương trong `chapters/`, đặt hình trong `images/`, và để tài liệu tham khảo trong `backmatter/bibliography.bib`.
-Lỗi thường gặp: tự tạo thư mục mới hoặc di chuyển tệp — mẫu yêu cầu giữ nguyên bố cục sẵn có.
+Lỗi thường gặp: tự tạo thư mục mới hoặc di chuyển tệp, mẫu yêu cầu giữ nguyên bố cục sẵn có.
 Cách sửa: đặt lại từng mục vào thư mục ở trên và giữ nguyên tên tệp đã cho.
 
 ## configuration
 Cấu hình là gì: `thesis.toml` ở thư mục gốc chứa họ tên, mã số sinh viên, giảng viên hướng dẫn, tiêu đề khóa luận và ngôn ngữ (`en` hoặc `vi`) của bạn.
 Khi nào dùng: lúc bắt đầu, và mỗi khi một thông tin đó thay đổi.
 Cách làm: chạy `ctu-thesis configure` và trả lời các câu hỏi; bạn cũng có thể sửa `thesis.toml` trực tiếp bằng trình soạn thảo văn bản.
-Lỗi thường gặp: sửa tên sinh viên trong `template/` hoặc trong tệp chương — lần biên dịch sau sẽ dùng `thesis.toml`.
+Lỗi thường gặp: sửa tên sinh viên trong `template/` hoặc trong tệp chương, lần biên dịch sau sẽ dùng `thesis.toml`.
 Cách sửa: thay đổi giá trị bằng `ctu-thesis configure`, lưu lại, rồi chạy `ctu-thesis check`.
 
 ## chapters
@@ -30,7 +30,7 @@ Cách sửa: tìm các từ mẫu trong các chương của bạn và thay mọi
 Tiêu đề là gì: tiêu đề chia văn bản thành chương, mục và mục nhỏ, và mẫu tự động đánh số cho bạn.
 Khi nào dùng: ở đầu mỗi chương và mỗi mục.
 Cách làm: gõ `= Introduction` cho một chương và `== Background` cho một mục; đừng tự gõ số thứ tự.
-Lỗi thường gặp: tự gõ số bằng tay (như `= 1. Introduction`) — số sẽ xuất hiện hai lần.
+Lỗi thường gặp: tự gõ số bằng tay (như `= 1. Introduction`), số sẽ xuất hiện hai lần.
 Cách sửa: xóa các số bạn đã gõ và chỉ giữ dấu `=` cùng tiêu đề.
 
 ## paragraphs
@@ -65,8 +65,10 @@ Cách sửa: đặt công thức trong `$ ... $`, và thêm khoảng trắng nga
 Trích dẫn là gì: trích dẫn như `@smith2020` trỏ từ câu văn của bạn tới một nguồn trong danh mục tham khảo.
 Khi nào dùng: mỗi khi bạn dùng ý tưởng, dữ liệu hay lời văn của người khác.
 Cách làm: thêm nguồn vào `backmatter/bibliography.bib` (xem `bibliography`), rồi trích dẫn bằng khóa của nó, ví dụ `prior work @smith2020 shows ...`.
-Lỗi thường gặp: cho rằng IEEE luôn bắt buộc — mẫu mặc định dùng IEEE, nhưng đơn vị đào tạo chọn APA hoặc IEEE.
+Lỗi thường gặp: cho rằng IEEE luôn bắt buộc, mẫu mặc định dùng IEEE, nhưng đơn vị đào tạo chọn APA hoặc IEEE.
 Cách sửa: hỏi giảng viên hướng dẫn hoặc khoa áp dụng kiểu nào, đặt kiểu đó bằng `ctu-thesis configure`, và trích dẫn thống nhất.
+
+Tài liệu tham khảo tiếng Việt: BibTeX hỗ trợ đầy đủ tiêu đề UTF-8 có dấu, ví dụ `@nguyen2024thuongmai` trong danh mục mẫu. Giữ nguyên thứ tự họ tên tác giả như trong nguồn đã xuất bản (nguồn tiếng Việt đặt họ trước), ghi tiêu đề đúng như đã công bố, và đặt `language = "vi"` nếu tiếng Việt là ngôn ngữ chính để chú thích và tiêu đề chuyển theo. Khóa trích dẫn nên giữ ASCII (ví dụ `nguyen2024thuongmai`) để nhãn Typst và `ctu-thesis check` không mơ hồ.
 
 ## bibliography
 Danh mục tham khảo là gì: `backmatter/bibliography.bib` liệt kê mọi nguồn khóa luận trích dẫn, mỗi nguồn một mục.
@@ -87,7 +89,7 @@ Cách sửa: bỏ các số tự gõ và đặt kết quả chính trong bản t
 Khi nào dùng: trước khi bạn đánh giá giao diện các trang; định dạng áp dụng cho toàn bộ tài liệu cùng lúc.
 Cách làm: chọn định dạng sẵn qua `ctu-thesis configure`; đừng bao giờ sửa số đo trong `template/`.
 Lỗi thường gặp: tự đổi lề hoặc phông chữ trong tệp chương, hoặc cho rằng một định dạng phù hợp mọi khoa.
-Cách sửa: yêu cầu thay đổi theo khoa và giảng viên hướng dẫn — hãy xác nhận định dạng cuối cùng với giảng viên; đạt `ctu-thesis check` không bao giờ bảo đảm được chấp nhận.
+Cách sửa: yêu cầu thay đổi theo khoa và giảng viên hướng dẫn, hãy xác nhận định dạng cuối cùng với giảng viên; đạt `ctu-thesis check` không bao giờ bảo đảm được chấp nhận.
 
 ## validation
 Kiểm tra là gì: `ctu-thesis check` xem xét dự án và báo lỗi bằng các dòng PASS, WARN hoặc FAIL, kèm gợi ý sửa cho từng dòng.
@@ -107,26 +109,26 @@ Cách sửa: biên dịch lại bằng `ctu-thesis build` và mở `output/thesi
 Nộp bài là gì: nộp bài là nộp tệp PDF hoàn chỉnh theo cách khoa yêu cầu.
 Khi nào dùng: ở bước cuối cùng, sau khi giảng viên phê duyệt bản cuối.
 Cách làm: chạy `ctu-thesis check`, rồi `ctu-thesis build`, và nộp `output/thesis.pdf` tạo ra theo hướng dẫn.
-Lỗi thường gặp: cho rằng định dạng sẵn mặc định khớp với khoa của bạn — quy định thay đổi theo khoa và giảng viên.
+Lỗi thường gặp: cho rằng định dạng sẵn mặc định khớp với khoa của bạn, quy định thay đổi theo khoa và giảng viên.
 Cách sửa: xác nhận định dạng và tên tệp yêu cầu với giảng viên trước; kiểm tra không bao giờ bảo đảm được chấp nhận.
 
 ## compilation-errors
 Lỗi biên dịch là gì: lỗi biên dịch nghĩa là Typst không thể biến các tệp của bạn thành PDF, thường do lỗi cú pháp.
 Khi nào dùng: khi `ctu-thesis build` hoặc `ctu-thesis preview` dừng với thông báo lỗi.
 Cách làm: chạy `ctu-thesis check`, đọc lỗi đầu tiên cùng tệp và dòng của nó, sửa chỗ đó, rồi biên dịch lại.
-Lỗi thường gặp: chỉ đọc lỗi cuối cùng — các lỗi sau thường là hệ quả của lỗi đầu tiên.
+Lỗi thường gặp: chỉ đọc lỗi cuối cùng, các lỗi sau thường là hệ quả của lỗi đầu tiên.
 Cách sửa: sửa vị trí được báo đầu tiên (thường là thiếu dấu phẩy, ngoặc hoặc nháy), rồi biên dịch lại.
 
 ## fonts
-Phông chữ là gì: nếu thiếu Times New Roman trên máy, Typst sẽ thay bằng phông khác và chỉ in cảnh báo — tệp PDF vẫn biên dịch được.
+Phông chữ là gì: nếu thiếu Times New Roman trên máy, Typst sẽ thay bằng phông khác và chỉ in cảnh báo, tệp PDF vẫn biên dịch được.
 Khi nào dùng: khi bạn thấy cảnh báo phông chữ trong `ctu-thesis build` hoặc `ctu-thesis preview`.
 Cách làm: cài Times New Roman hợp pháp (ví dụ qua hệ điều hành hoặc bộ văn phòng có bản quyền) rồi biên dịch lại.
-Lỗi thường gặp: tải phông chữ độc quyền từ các trang không chính thức — đừng làm vậy.
+Lỗi thường gặp: tải phông chữ độc quyền từ các trang không chính thức, đừng làm vậy.
 Cách sửa: cài phông qua kênh hợp pháp, chạy `ctu-thesis doctor` để kiểm tra, hoặc mở dự án trong ứng dụng Typst trên web.
 
 ## missing-references
 Tham khảo thiếu là gì: tham khảo thiếu là trích dẫn có khóa không có mục tương ứng trong `backmatter/bibliography.bib`, hiển thị thành chỗ trống trong PDF.
 Khi nào dùng: sau khi thêm trích dẫn như `@smith2020` chưa có trong danh mục tham khảo.
 Cách làm: chạy `ctu-thesis check`; chương trình liệt kê mọi khóa đã trích dẫn nhưng chưa có mục.
-Lỗi thường gặp: gõ sai chính tả — `@smiht2020` trong văn bản so với `smith2020` trong tệp `.bib`.
+Lỗi thường gặp: gõ sai chính tả, `@smiht2020` trong văn bản so với `smith2020` trong tệp `.bib`.
 Cách sửa: thêm mục còn thiếu vào `backmatter/bibliography.bib` hoặc sửa `@key`, rồi chạy lại `ctu-thesis check`.

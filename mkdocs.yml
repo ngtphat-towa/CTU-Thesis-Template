@@ -1,13 +1,13 @@
 site_name: CTU Thesis Template
 site_description: >-
-  CTU Thesis CLI — tạo, cấu hình, kiểm tra, xem trước và build luận văn
+  CTU Thesis CLI, tạo, cấu hình, kiểm tra, xem trước và build luận văn
   tốt nghiệp Đại học Cần Thơ bằng Typst | Create, configure, validate,
   preview and build Can Tho University graduation theses with Typst.
 site_author: Phat Nguyen
 site_url: https://ngtphat-towa.github.io/CTU-Thesis-Template/
 repo_name: ngtphat-towa/CTU-Thesis-Template
 repo_url: https://github.com/ngtphat-towa/CTU-Thesis-Template
-copyright: Copyright © 2026 Phat Nguyen — MIT License
+copyright: Copyright © 2026 Phat Nguyen, MIT License
 
 theme:
   name: material
@@ -81,8 +81,8 @@ plugins:
             "Schema cấu hình": "Configuration schema"
             "Cấu trúc mẫu": "Template structure"
             "Quy tắc định dạng": "Formatting rules"
-            "Nội dung định dạng": "Formatting — content"
-            "Trích dẫn & nộp bài": "Formatting — citations and submission"
+            "Nội dung định dạng": "Formatting, content"
+            "Trích dẫn & nộp bài": "Formatting, citations and submission"
             "Quy tắc kiểm tra": "Validation rules"
             "Giải thích": "Explanation"
             "Kiến trúc": "Architecture"

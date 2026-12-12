@@ -1,6 +1,6 @@
 version: '3'
 
-# Developer/CI automation only — students never install Task.
+# Developer/CI automation only, students never install Task.
 
 vars:
   BIN: ./ctu-thesis
@@ -108,7 +108,7 @@ tasks:
     desc: Validate GoReleaser configuration (skips with message if absent)
     cmds:
       - |
-        if command -v goreleaser >/dev/null 2>&1; then goreleaser check; else echo "goreleaser not found — release:check NOT run"; fi
+        if command -v goreleaser >/dev/null 2>&1; then goreleaser check; else echo "goreleaser not found, release:check NOT run"; fi
 
   release:snapshot:
     desc: Build a local release snapshot without publishing

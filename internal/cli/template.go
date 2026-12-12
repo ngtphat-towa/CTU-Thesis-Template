@@ -22,7 +22,7 @@ func newTemplateCmd(root *cobra.Command) {
 		Long: `Show the template version installed in this project vs the version
 bundled with this CLI. Bare "template" is shorthand for "template status".
 
-Template upgrades are never applied automatically in this version —
+Template upgrades are never applied automatically in this version,
 your files are reported on, never silently overwritten.`,
 		Example: `  ctu-thesis template status`,
 		Args:    cobra.NoArgs,

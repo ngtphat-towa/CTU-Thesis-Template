@@ -76,6 +76,23 @@ func TestSaveLoadRoundTripVietnamese(t *testing.T) {
 	}
 }
 
+func TestValidatePreferences(t *testing.T) {
+	cfg := Defaults("en")
+	cfg.Format.FontSizePt = 20
+	cfg.Format.LeadingCm = 0.9
+	got := codes(cfg.Validate())
+	for _, want := range []string{"config.format.font_size.invalid", "config.format.leading_cm.invalid"} {
+		if !got[want] {
+			t.Errorf("missing issue %q (got %v)", want, got)
+		}
+	}
+	cfg.Format.FontSizePt = 12.5
+	cfg.Format.LeadingCm = 0.3
+	if HasErrors(cfg.Validate()) {
+		t.Errorf("valid preferences must not error: %+v", cfg.Validate())
+	}
+}
+
 func TestLoadMissingFile(t *testing.T) {
 	if _, err := Load(filepath.Join(t.TempDir(), "nope.toml")); err == nil {
 		t.Error("expected error for missing file")

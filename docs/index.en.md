@@ -1,7 +1,7 @@
 # CTU Thesis Template
 
 **CTU Thesis CLI** creates and manages your whole Can Tho University graduation
-thesis — no Typst knowledge required.
+thesis powered by Typst.
 
 ```bash
 ctu-thesis setup                 # one-time: check/install Typst
@@ -16,7 +16,7 @@ ctu-thesis build                 # final PDF -> output/thesis.pdf
 ## Capabilities
 
 - One canonical embedded template (Typst), no duplicated generators
-- `thesis.toml` configuration with an interactive wizard — students never edit Typst config
+- `thesis.toml` configuration with an interactive wizard, students never edit Typst config
 - Validation of structure, configuration, citations, images, and compilation
 - Live preview and one-command PDF builds on Windows, Linux, and macOS
 - Bilingual (English/Vietnamese) writing and guidance
@@ -28,6 +28,6 @@ Start with [Installation](getting-started/installation.md), then
 [CLI reference](reference/cli-commands.md).
 
 > Formatting presets follow CTU primary sources, but departments and advisors
-> vary. Always verify the final format with your advisor — automated checks
+> vary. Always verify the final format with your advisor, automated checks
 > never guarantee university acceptance. See
 > [CTU standard research](explanation/ctu-standard-research.md).

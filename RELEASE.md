@@ -11,7 +11,7 @@ GitHub Release with label-grouped notes (`.github/release.yml`), and attaches
 the archives plus `SHA256SUMS`. **No version is bumped in code**: `CLI` comes
 from the tag; `Template`, `Schema`, and `Ruleset` in `internal/version` are
 static defaults and only change when the template tree or config schema itself
-changes (see spec §8 — four independent versions: CLI, template, config
+changes (see spec §8, four independent versions: CLI, template, config
 `schema_version`, academic ruleset).
 
 ## Release assets
@@ -41,7 +41,7 @@ changes (see spec §8 — four independent versions: CLI, template, config
    goreleaser check
    goreleaser release --snapshot --clean   # builds all targets + SHA256SUMS, publishes nothing
    ```
-3. **Tag and push.** The tag name is the release version — nothing else is bumped:
+3. **Tag and push.** The tag name is the release version, nothing else is bumped:
    ```bash
    git tag -a vX.Y.Z -m "Release vX.Y.Z"
    git push origin vX.Y.Z
@@ -60,7 +60,7 @@ changes (see spec §8 — four independent versions: CLI, template, config
    ```
    Every line must report `OK`. Then smoke-test the installer for your OS
    (`scripts/install.sh` or `scripts/install.ps1`, pinned with
-   `CTU_THESIS_VERSION=X.Y.Z`) and run `ctu-thesis version` — the CLI version
+   `CTU_THESIS_VERSION=X.Y.Z`) and run `ctu-thesis version`, the CLI version
    must equal the tag.
 
 ## If a release goes wrong

@@ -4,7 +4,7 @@
   bộ kiểm tra trên dự án mẫu, phát hiện môi trường với dependency giả lập,
   quản lý mẫu, chẩn đoán tài liệu.
 - **Toàn vẹn mẫu** (`internal/assets`): đầy đủ cây nhúng + biên dịch Typst thật
-  (en, vi, thiếu trường locale) — bỏ qua với thông báo KHÔNG CHẠY rõ ràng khi
+  (en, vi, thiếu trường locale), bỏ qua với thông báo KHÔNG CHẠY rõ ràng khi
   thiếu `typst`, không bao giờ báo là đạt.
 - **Tích hợp** (`tests/integration`): workflow vàng tạo → kiểm tra → build
   trong thư mục tạm, cả hai ngôn ngữ.

@@ -11,7 +11,7 @@ Ba lớp, ba chủ sở hữu:
 Quy tắc thiết kế:
 
 - `thesis.toml` chứa định danh + lựa chọn preset, **không** chứa giá trị đo
-  thô (không có scalar lề/font) — preset giữ quy tắc học thuật nhất quán và có phiên bản.
+  thô (không có scalar lề/font), preset giữ quy tắc học thuật nhất quán và có phiên bản.
 - Cả hai bảng locale luôn tồn tại; lớp tổng hợp Typst dự phòng theo từng trường,
   trong khi `check` của Go báo các thiếu sót ở locale chính thành cảnh báo.
 - Lưu là nguyên tử (temp + rename) và xác định; `configure` kiểm tra trước khi ghi

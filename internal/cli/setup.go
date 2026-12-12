@@ -26,7 +26,7 @@ func newSetupCmd(root *cobra.Command) {
 On an interactive terminal, setup offers to install Typst into
 ~/.local/bin (no administrator rights, nothing downloaded without your
 explicit confirmation). With --no-input it only checks and prints
-manual instructions — it installs nothing.`,
+manual instructions, it installs nothing.`,
 		Example: `  ctu-thesis setup
   ctu-thesis setup --no-input`,
 		Args: cobra.NoArgs,

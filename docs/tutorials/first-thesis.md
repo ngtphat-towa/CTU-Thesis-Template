@@ -17,7 +17,7 @@ ctu-thesis configure
 ```
 
 Trả lời wizard (họ tên, MSSV, lớp, đề tài, ngôn ngữ, GVHD).
-Mọi thông tin nằm trong `thesis.toml` — tệp metadata duy nhất bạn sửa.
+Mọi thông tin nằm trong `thesis.toml`, tệp metadata duy nhất bạn sửa.
 
 ## 3. Kiểm tra khung
 

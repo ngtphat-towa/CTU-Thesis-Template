@@ -9,7 +9,7 @@ cd CTU-Thesis-Template
 go build ./...          # hoặc: task ci
 ```
 
-Task runner cho phát triển là Go Task — chỉ cài cho phát triển
+Task runner cho phát triển là Go Task, chỉ cài cho phát triển
 (`go install github.com/go-task/task/v3/cmd/task@latest`); sinh viên không cần.
 Công cụ tài liệu nằm trong venv Python riêng (`task docs:install`).
 

@@ -17,7 +17,7 @@ ctu-thesis configure
 ```
 
 Answer the wizard (name, student ID, class, title, language, advisor).
-Everything lands in `thesis.toml` — the only metadata file you edit.
+Everything lands in `thesis.toml`, the only metadata file you edit.
 
 ## 3. Check the skeleton
 

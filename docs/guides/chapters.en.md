@@ -15,7 +15,7 @@ Fix: search your chapters for the sample words and replace every leftover paragr
 What: headings divide your text into chapters, sections, and subsections, and the template numbers them for you.
 When: at the start of every chapter and section.
 How: type `= Introduction` for a chapter and `== Background` for a section; do not type the numbers yourself.
-Mistake: typing numbers by hand (such as `= 1. Introduction`) — numbering then appears twice.
+Mistake: typing numbers by hand (such as `= 1. Introduction`), numbering then appears twice.
 Fix: remove the numbers you typed and keep only the `=` signs and the title.
 
 ## paragraphs

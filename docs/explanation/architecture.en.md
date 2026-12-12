@@ -20,7 +20,7 @@ Layering rules:
   `template`, `guide`) own logic and return coded errors; the CLI maps them
   to exit codes 0/1/2.
 - The embedded Typst tree is the **single source of truth** for document
-  content — never duplicated into Go strings or shell scripts.
+  content, never duplicated into Go strings or shell scripts.
 - Installers (`scripts/install.{sh,ps1}`) only install the binary.
 
 See also: [Development architecture](../development/architecture.md).

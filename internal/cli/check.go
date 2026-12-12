@@ -28,7 +28,7 @@ func newCheckCmd(root *cobra.Command) {
 		Long: `Validate the thesis project in --dir (default: current directory).
 
 Severity: errors fail validation; warnings fail only with --strict.
-Automated checks cannot guarantee university acceptance — always verify
+Automated checks cannot guarantee university acceptance, always verify
 the final format with your advisor.`,
 		Example: `  ctu-thesis check
   ctu-thesis check --strict`,

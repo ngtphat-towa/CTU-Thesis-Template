@@ -50,7 +50,7 @@ With --no-input you must pass at least one flag to change.`,
 					return err
 				}
 			} else if !changed {
-				return fmt.Errorf("%w: nothing to configure — pass flags (e.g. --title) or run interactively", ErrUsage)
+				return fmt.Errorf("%w: nothing to configure, pass flags (e.g. --title) or run interactively", ErrUsage)
 			} else {
 				o.applyTo(cfg)
 			}
