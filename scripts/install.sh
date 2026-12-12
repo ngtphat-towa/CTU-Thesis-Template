@@ -14,7 +14,7 @@
 # Env: CTU_THESIS_FORCE=1 is equivalent to --force.
 set -euo pipefail
 
-REPO="ngtphat-towa/CTU-Thesis-Template"
+REPO="phatngth-dev/CTU-Thesis-Template"
 RELEASE_BASE_URL="${CTU_THESIS_RELEASE_BASE_URL:-https://github.com/${REPO}/releases}"
 VERSION="${CTU_THESIS_VERSION:-}"
 CHECK_ONLY=0
@@ -33,7 +33,7 @@ Options:
   --install-dir <dir>       install directory (default: $HOME/.local/bin)
   --release-base-url <url>  base URL downloads are taken from, expected to be
                             the ".../releases" page of a release repository
-                            (default: https://github.com/ngtphat-towa/CTU-Thesis-Template/releases)
+                            (default: https://github.com/phatngth-dev/CTU-Thesis-Template/releases)
   --check                   only report whether an update is available
                             (exit 0 = up to date, exit 3 = update available)
   --force                   reinstall even if the target version is installed

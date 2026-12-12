@@ -4,9 +4,9 @@ site_description: >-
   tốt nghiệp Đại học Cần Thơ bằng Typst | Create, configure, validate,
   preview and build Can Tho University graduation theses with Typst.
 site_author: Phat Nguyen
-site_url: https://ngtphat-towa.github.io/CTU-Thesis-Template/
-repo_name: ngtphat-towa/CTU-Thesis-Template
-repo_url: https://github.com/ngtphat-towa/CTU-Thesis-Template
+site_url: https://phatngth-dev.github.io/CTU-Thesis-Template/
+repo_name: phatngth-dev/CTU-Thesis-Template
+repo_url: https://github.com/phatngth-dev/CTU-Thesis-Template
 copyright: Copyright © 2026 Phat Nguyen, MIT License
 
 theme:
@@ -137,7 +137,7 @@ markdown_extensions:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/ngtphat-towa/CTU-Thesis-Template
+      link: https://github.com/phatngth-dev/CTU-Thesis-Template
 
 nav:
   - Trang chủ: index.md

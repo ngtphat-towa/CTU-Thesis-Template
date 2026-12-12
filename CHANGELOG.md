@@ -88,7 +88,7 @@ bibliography, and the Bash/PowerShell scaffolding generators. This is the
 template history the CLI's embedded canonical tree consolidates;
 `Template` version `1.0.0` is carried forward as the embedded default.
 
-[Unreleased]: https://github.com/ngtphat-towa/CTU-Thesis-Template/compare/v0.2.0...HEAD
-[0.2.0]: https://github.com/ngtphat-towa/CTU-Thesis-Template/releases/tag/v0.2.0
-[0.1.0]: https://github.com/ngtphat-towa/CTU-Thesis-Template/releases/tag/v0.1.0
-[1.0.0]: https://github.com/ngtphat-towa/CTU-Thesis-Template/releases/tag/v1.0.0
+[Unreleased]: https://github.com/phatngth-dev/CTU-Thesis-Template/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/phatngth-dev/CTU-Thesis-Template/releases/tag/v0.2.0
+[0.1.0]: https://github.com/phatngth-dev/CTU-Thesis-Template/releases/tag/v0.1.0
+[1.0.0]: https://github.com/phatngth-dev/CTU-Thesis-Template/releases/tag/v1.0.0

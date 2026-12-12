@@ -25,7 +25,7 @@ ctu-thesis doctor      # diagnose Typst/fonts environment
 
 ## Requirements
 
-- `ctu-thesis` binary (see https://github.com/ngtphat-towa/CTU-Thesis-Template)
+- `ctu-thesis` binary (see https://github.com/phatngth-dev/CTU-Thesis-Template)
 - Typst ≥ 0.12.0 for local builds, run `ctu-thesis setup` to check/install,
   or use the Typst web app.
 

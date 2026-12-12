@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/ngtphat-towa/CTU-Thesis-Template/internal/version"
+	"github.com/phatngth-dev/CTU-Thesis-Template/internal/version"
 )
 
 // Status describes installed vs bundled template versions.

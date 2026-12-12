@@ -16,7 +16,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/ngtphat-towa/CTU-Thesis-Template/internal/environment"
+	"github.com/phatngth-dev/CTU-Thesis-Template/internal/environment"
 )
 
 // Doer abstracts HTTP GET for tests.
@@ -27,7 +27,7 @@ type Doer interface {
 // Updater resolves and installs releases for one repo/platform.
 type Updater struct {
 	Client      Doer
-	Repo        string // default ngtphat-towa/CTU-Thesis-Template
+	Repo        string // default phatngth-dev/CTU-Thesis-Template
 	APIBase     string // default https://api.github.com/repos/{Repo}/releases
 	ReleaseBase string // default https://github.com/{Repo}/releases
 	GOOS        string
@@ -36,7 +36,7 @@ type Updater struct {
 
 // New returns a production Updater for the given platform.
 func New(goos, goarch string) *Updater {
-	return &Updater{Repo: "ngtphat-towa/CTU-Thesis-Template", GOOS: goos, GOARCH: goarch}
+	return &Updater{Repo: "phatngth-dev/CTU-Thesis-Template", GOOS: goos, GOARCH: goarch}
 }
 
 func (u *Updater) client() Doer {
@@ -50,7 +50,7 @@ func (u *Updater) repo() string {
 	if u.Repo != "" {
 		return u.Repo
 	}
-	return "ngtphat-towa/CTU-Thesis-Template"
+	return "phatngth-dev/CTU-Thesis-Template"
 }
 
 func (u *Updater) apiBase() string {

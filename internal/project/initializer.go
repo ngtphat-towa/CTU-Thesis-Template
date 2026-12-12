@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"sort"
 
-	"github.com/ngtphat-towa/CTU-Thesis-Template/internal/config"
-	"github.com/ngtphat-towa/CTU-Thesis-Template/internal/version"
+	"github.com/phatngth-dev/CTU-Thesis-Template/internal/config"
+	"github.com/phatngth-dev/CTU-Thesis-Template/internal/version"
 )
 
 // Init initializes dir in place: missing template files are created,

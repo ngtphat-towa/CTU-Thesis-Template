@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ngtphat-towa/CTU-Thesis-Template/internal/config"
+	"github.com/phatngth-dev/CTU-Thesis-Template/internal/config"
 )
 
 func TestFormattingUnknownRuleset(t *testing.T) {

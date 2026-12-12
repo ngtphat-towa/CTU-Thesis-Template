@@ -14,8 +14,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/ngtphat-towa/CTU-Thesis-Template/internal/document"
-	"github.com/ngtphat-towa/CTU-Thesis-Template/internal/environment"
+	"github.com/phatngth-dev/CTU-Thesis-Template/internal/document"
+	"github.com/phatngth-dev/CTU-Thesis-Template/internal/environment"
 )
 
 type previewOpts struct {

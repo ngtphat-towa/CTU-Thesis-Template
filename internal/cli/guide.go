@@ -6,8 +6,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/ngtphat-towa/CTU-Thesis-Template/internal/config"
-	"github.com/ngtphat-towa/CTU-Thesis-Template/internal/guide"
+	"github.com/phatngth-dev/CTU-Thesis-Template/internal/config"
+	"github.com/phatngth-dev/CTU-Thesis-Template/internal/guide"
 )
 
 type guideOpts struct {

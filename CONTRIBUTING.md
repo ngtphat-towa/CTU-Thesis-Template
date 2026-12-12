@@ -46,4 +46,4 @@ If you have an idea for a new feature, please use the [Feature Request Template]
 - Local workflow: `task docs:install`, `task docs:serve`, `task docs:build`, `task docs:check`, `task docs:deploy-check`. PRs validate docs but never deploy; only `main` deploys.
 
 ## Questions?
-If you have any questions, feel free to open a [Discussion](https://github.com/ngtphat-towa/CTU-Thesis-Template/discussions) or an Issue.
+If you have any questions, feel free to open a [Discussion](https://github.com/phatngth-dev/CTU-Thesis-Template/discussions) or an Issue.
