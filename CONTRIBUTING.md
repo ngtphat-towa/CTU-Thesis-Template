@@ -27,9 +27,9 @@ If you have an idea for a new feature, please use the [Feature Request Template]
 
 ## Development
 
-- **Task runner:** Go Task (`Taskfile.yml`) — `task ci`, `task test`, `task smoke`, `task --list`. Task is a developer tool; students never need it.
+- **Task runner:** Go Task (`Taskfile.yml`), `task ci`, `task test`, `task smoke`, `task --list`. Task is a developer tool; students never need it.
 - **Single source of truth:** all Typst template content lives in `internal/assets/templates/default/` and is embedded via Go `embed`. Never copy Typst source into Go strings or scripts.
-- **Student config:** `thesis.toml` (schema v1, `internal/config`). Typst reads it via `template/config.typ` (`toml()`); invalid localized fields fall back instead of breaking the compile — `ctu-thesis check` reports them.
+- **Student config:** `thesis.toml` (schema v1, `internal/config`). Typst reads it via `template/config.typ` (`toml()`); invalid localized fields fall back instead of breaking the compile, `ctu-thesis check` reports them.
 - **Academic rules:** do not invent formatting requirements. The evidence base and its limits are documented in `docs/CTU_LATEST_STANDARD_RESEARCH.md`; department/advisor variance must stay visible in user-facing text.
 - **Versioning:** CLI, template, config schema, and ruleset versions are independent (`internal/version`, `ctu-thesis version`). Template changes bump the template version and record changes in `CHANGELOG.md`.
 
@@ -42,7 +42,7 @@ If you have an idea for a new feature, please use the [Feature Request Template]
 
 - Documentation source lives in `docs/` (MkDocs, Diátaxis layout) and is published to GitHub Pages; the generated `site/` output is never edited or committed.
 - English and Vietnamese pages must stay in parity: every `page.md` has a `page.vi.md` sibling (enforced by `task docs:check` on CI).
-- CLI changes update the CLI reference/guide in the same PR; config-schema changes update the configuration reference; academic formatting changes update the formatting/explanation pages (with primary-source evidence — never invented rules).
+- CLI changes update the CLI reference/guide in the same PR; config-schema changes update the configuration reference; academic formatting changes update the formatting/explanation pages (with primary-source evidence, never invented rules).
 - Local workflow: `task docs:install`, `task docs:serve`, `task docs:build`, `task docs:check`, `task docs:deploy-check`. PRs validate docs but never deploy; only `main` deploys.
 
 ## Questions?

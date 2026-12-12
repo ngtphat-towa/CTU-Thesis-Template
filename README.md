@@ -9,7 +9,7 @@
 > **Miễn trừ trách nhiệm:** Mẫu này dựa trên các nguồn chính thức của ĐHCT
 > (đặc biệt là khung quy định học vụ QĐ 3266/QĐ-ĐHCT, 2024). Tính đến
 > tháng 12/2026, chưa xác minh được quyết định trình bày luận văn toàn trường
-> cho giai đoạn 2025–2026 hay quy định định dạng riêng của Trường CNTT-TT —
+> cho giai đoạn 2025–2026 hay quy định định dạng riêng của Trường CNTT-TT,
 > quy định có thể khác tùy bộ môn. **Luôn đối chiếu định dạng cuối cùng với
 > giảng viên hướng dẫn.** Kiểm tra tự động (`ctu-thesis check`) không đảm bảo
 > luận văn được trường chấp nhận.
@@ -18,7 +18,7 @@
 > **Disclaimer:** This template follows CTU primary sources (notably the
 > QĐ 3266/QĐ-ĐHCT academic-affairs framework, 2024). No university-wide
 > presentation-format decision for 2025–2026 and no CICT-specific format
-> regulation could be verified as of December 2026 — departments vary.
+> regulation could be verified as of December 2026, departments vary.
 > **Always verify the final format with your advisor.** Automated checks
 > (`ctu-thesis check`) never guarantee university acceptance.
 
@@ -28,7 +28,7 @@
 ## Tiếng Việt
 
 **CTU Thesis CLI** giúp bạn tạo và quản lý toàn bộ luận văn tốt nghiệp Đại học
-Cần Thơ — không cần biết Typst hay các lệnh biên dịch.
+Cần Thơ: Typst đảm nhiệm việc trình bày và biên dịch ở phía dưới.
 
 ### Cài đặt
 
@@ -72,18 +72,18 @@ ctu-thesis version               # phiên bản CLI/mẫu/schema/quy tắc
   kiểu trích dẫn, preset định dạng). Typst đọc trực tiếp bằng `toml()`;
   `ctu-thesis configure` cung cấp wizard để bạn không phải sửa cấu hình Typst bằng tay.
 - **Preset định dạng** do người bảo trì mẫu quản lý: `ctu-primary`
-  (lề trái 3cm, các lề còn lại 2cm, Times New Roman 13pt — mẫu chiếm ưu thế
+  (lề trái 3cm, các lề còn lại 2cm, Times New Roman 13pt, mẫu chiếm ưu thế
   trong các nguồn chính thức của ĐHCT) là mặc định; `ctu-legacy` (lề trái 4cm,
-  còn lại 2,5cm) dành cho tương thích. Bộ môn/GVHD có thể khác — hãy xác nhận với GVHD.
+  còn lại 2,5cm) dành cho tương thích. Bộ môn/GVHD có thể khác, hãy xác nhận với GVHD.
 - **Kiểm tra** (`check`) bao quát cấu trúc dự án, cấu hình, tóm tắt,
   trích dẫn so với `backmatter/bibliography.bib`, đường dẫn hình và
-  (khi có Typst) biên dịch thật — kèm gợi ý sửa trỏ tới các chủ đề
+  (khi có Typst) biên dịch thật, kèm gợi ý sửa trỏ tới các chủ đề
   `ctu-thesis guide …`.
 
 ### Yêu cầu
 
 - Binary `ctu-thesis` (ở trên), hoặc tự build từ mã nguồn (Go ≥ 1.26, xem mục Phát triển).
-- Typst ≥ 0.12.0 để build PDF tại máy — `ctu-thesis setup` có thể cài ở mức người dùng
+- Typst ≥ 0.12.0 để build PDF tại máy, `ctu-thesis setup` có thể cài ở mức người dùng
   khi bạn đồng ý, hoặc dùng [Typst web app](https://typst.app/).
 - Nên có font Times New Roman; thiếu font chỉ gây cảnh báo.
 
@@ -105,7 +105,7 @@ Xem [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) và
 ## English
 
 **CTU Thesis CLI** creates and manages your whole Can Tho University graduation
-thesis — no Typst knowledge required.
+thesis powered by Typst.
 
 ### Install
 
@@ -149,18 +149,18 @@ ctu-thesis version               # CLI, template, schema, ruleset versions
   citation style, formatting preset). Typst reads it directly via `toml()`;
   `ctu-thesis configure` provides the wizard so you never hand-edit Typst config.
 - **Formatting presets** are maintainer-owned: `ctu-primary` (margins
-  L3/R2/T2/B2 cm, Times New Roman 13pt — the dominant pattern in CTU primary
+  L3/R2/T2/B2 cm, Times New Roman 13pt, the dominant pattern in CTU primary
   sources) is the default; `ctu-legacy` (L4/R2.5 cm) is kept for parity.
-  Your department/advisor may differ — verify with them.
+  Your department/advisor may differ, verify with them.
 - **Validation** (`check`) covers project structure, configuration, abstract
   placeholder/word-count, citations vs `backmatter/bibliography.bib`, image
-  paths, and (when Typst is present) an actual compile — with fix suggestions
+  paths, and (when Typst is present) an actual compile, with fix suggestions
   pointing at `ctu-thesis guide …` topics.
 
 ### Requirements
 
 - The `ctu-thesis` binary (above), or build from source (Go ≥ 1.26, see below).
-- Typst ≥ 0.12.0 for local PDF builds — `ctu-thesis setup` can install it
+- Typst ≥ 0.12.0 for local PDF builds, `ctu-thesis setup` can install it
   user-level with your consent, or use the [Typst web app](https://typst.app/).
 - Times New Roman font is recommended; missing fonts produce warnings only.
 
@@ -180,5 +180,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md), and the
 
 ## License / Giấy phép
 
-MIT — see [LICENSE](LICENSE). If you use this template academically, please cite
+MIT, see [LICENSE](LICENSE). If you use this template academically, please cite
 it using [CITATION.cff](CITATION.cff).

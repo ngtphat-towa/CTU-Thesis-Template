@@ -57,7 +57,7 @@
   // Paragraph settings (CTU Standard: 1.2 spacing, 1cm indent)
   set par(
     justify: true,
-    leading: 0.25cm,  // 1.2 line spacing ≈ 0.25cm
+    leading: settings.format.leading,  // student preference, default 0.25cm ≈ 1.2 spacing at 13pt
     first-line-indent: settings.format.paragraph_indent,
   )
 

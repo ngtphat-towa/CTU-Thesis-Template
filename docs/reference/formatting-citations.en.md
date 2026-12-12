@@ -1,4 +1,4 @@
-# Formatting — citations and submission
+# Formatting, citations and submission
 
 [Back to formatting rules overview](formatting-rules.md)
 

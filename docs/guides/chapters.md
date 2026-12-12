@@ -15,7 +15,7 @@ Cách sửa: tìm các từ mẫu trong các chương của bạn và thay mọi
 Tiêu đề là gì: tiêu đề chia văn bản thành chương, mục và mục nhỏ, và mẫu tự động đánh số cho bạn.
 Khi nào dùng: ở đầu mỗi chương và mỗi mục.
 Cách làm: gõ `= Introduction` cho một chương và `== Background` cho một mục; đừng tự gõ số thứ tự.
-Lỗi thường gặp: tự gõ số bằng tay (như `= 1. Introduction`) — số sẽ xuất hiện hai lần.
+Lỗi thường gặp: tự gõ số bằng tay (như `= 1. Introduction`), số sẽ xuất hiện hai lần.
 Cách sửa: xóa các số bạn đã gõ và chỉ giữ dấu `=` cùng tiêu đề.
 
 ## paragraphs

@@ -61,6 +61,12 @@ func (t *Thesis) Validate() []Issue {
 	if t.Format.CitationStyle != "" && t.Format.CitationStyle != "ieee" && t.Format.CitationStyle != "apa" {
 		add("config.format.citation_style.invalid", SeverityError, "format.citation_style", `citation_style must be "ieee" or "apa"`)
 	}
+	if t.Format.FontSizePt != 0 && (t.Format.FontSizePt < 9 || t.Format.FontSizePt > 16) {
+		add("config.format.font_size.invalid", SeverityError, "format.font_size_pt", "font_size_pt must be between 9 and 16 (0 = template default 13)")
+	}
+	if t.Format.LeadingCm != 0 && (t.Format.LeadingCm < 0 || t.Format.LeadingCm > 0.6) {
+		add("config.format.leading_cm.invalid", SeverityError, "format.leading_cm", "leading_cm must be between 0 and 0.6 (0 = template default 0.25)")
+	}
 
 	lang := t.Thesis.Language
 	if lang != "en" && lang != "vi" {

@@ -22,7 +22,7 @@ func newBuildCmd(root *cobra.Command) {
 		Short: "Generate the final thesis PDF",
 		Long: `Compile the thesis to PDF (default: output/thesis.pdf).
 
-Configuration is validated first and Typst is invoked for you —
+Configuration is validated first and Typst is invoked for you,
 you never need raw typst commands.`,
 		Example: `  ctu-thesis build
   ctu-thesis build --output final/thesis.pdf`,

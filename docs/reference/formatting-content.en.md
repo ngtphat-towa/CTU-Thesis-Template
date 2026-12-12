@@ -1,4 +1,4 @@
-# Formatting — content
+# Formatting, content
 
 [Back to formatting rules overview](formatting-rules.md)
 

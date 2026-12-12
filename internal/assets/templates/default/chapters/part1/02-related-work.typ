@@ -12,7 +12,7 @@ Popular platforms like Shopify, WooCommerce, and Magento provide comprehensive e
 
 === Academic Research
 
-Recent academic work has explored various aspects of e-commerce systems:
+Recent academic work has explored various aspects of e-commerce systems, including Vietnamese studies on SME e-commerce adoption in the Mekong Delta @nguyen2024thuongmai and research-methodology guidance for information-technology theses @le2023luanvan:
 
 1. Performance optimization techniques @textbook2024
 2. User experience design patterns

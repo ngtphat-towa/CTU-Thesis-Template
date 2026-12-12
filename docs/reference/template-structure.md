@@ -6,7 +6,7 @@ Một cây mẫu chuẩn duy nhất được nhúng trong binary
 ```
 my-thesis/
 ├── thesis.toml          # metadata CỦA BẠN (ctu-thesis configure)
-├── main.typ             # điểm vào — wiring, bộ đếm, tài liệu tham khảo
+├── main.typ             # điểm vào, wiring, bộ đếm, tài liệu tham khảo
 ├── template/
 │   ├── ctu-styles.typ   # quy tắc trang/chữ/đề mục/hình/bảng (người bảo trì sở hữu)
 │   ├── i18n.typ         # từ điển en/vi + term()

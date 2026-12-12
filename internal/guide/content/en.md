@@ -2,21 +2,21 @@
 What: the first steps after creating a thesis project. Your name, title, and language live in `thesis.toml`, not in the template files.
 When: right after `ctu-thesis new`, before writing any chapter.
 How: run `ctu-thesis configure` to fill in your details, then `ctu-thesis preview` to see the document while you write.
-Mistake: editing files under `template/` — those are shared style files, not your content.
+Mistake: editing files under `template/`, those are shared style files, not your content.
 Fix: undo such edits and put every personal detail through `ctu-thesis configure` instead.
 
 ## project-structure
 What: the folders in your project: `chapters/` (your writing), `frontmatter/` (cover and abstract pages), `backmatter/` (the bibliography), `images/` (pictures), and `template/` (shared styles).
 When: whenever you cannot find where a piece of content belongs.
 How: write chapter text under `chapters/`, figures under `images/`, and references in `backmatter/bibliography.bib`.
-Mistake: creating your own new folders or moving files — the template expects the existing layout.
+Mistake: creating your own new folders or moving files, the template expects the existing layout.
 Fix: put each item back in the folder listed above and keep the given file names.
 
 ## configuration
 What: `thesis.toml` at the project root holds your name, student ID, advisor, thesis title, and language (`en` or `vi`).
 When: at the start, and again whenever any of those details change.
 How: run `ctu-thesis configure` and answer the questions; you may also edit `thesis.toml` by hand in a text editor.
-Mistake: editing a student's name inside `template/` or chapter files — your next build will use `thesis.toml` instead.
+Mistake: editing a student's name inside `template/` or chapter files, your next build will use `thesis.toml` instead.
 Fix: change the value with `ctu-thesis configure`, save, then run `ctu-thesis check`.
 
 ## chapters
@@ -30,7 +30,7 @@ Fix: search your chapters for the sample words and replace every leftover paragr
 What: headings divide your text into chapters, sections, and subsections, and the template numbers them for you.
 When: at the start of every chapter and section.
 How: type `= Introduction` for a chapter and `== Background` for a section; do not type the numbers yourself.
-Mistake: typing numbers by hand (such as `= 1. Introduction`) — numbering then appears twice.
+Mistake: typing numbers by hand (such as `= 1. Introduction`), numbering then appears twice.
 Fix: remove the numbers you typed and keep only the `=` signs and the title.
 
 ## paragraphs
@@ -65,8 +65,10 @@ Fix: wrap formulas in `$ ... $`, with spaces just inside the dollars for a displ
 What: a citation like `@smith2020` points from your sentence to a source in the bibliography.
 When: whenever you use someone else's idea, data, or wording.
 How: add the source to `backmatter/bibliography.bib` (see `bibliography`), then cite it by its key, e.g. `prior work @smith2020 shows ...`.
-Mistake: assuming IEEE is always required — the template defaults to IEEE, but your training unit chooses APA or IEEE.
+Mistake: assuming IEEE is always required, the template defaults to IEEE, but your training unit chooses APA or IEEE.
 Fix: ask your advisor or department which style applies, set it with `ctu-thesis configure`, and cite uniformly.
+
+Vietnamese-language references: BibTeX handles UTF-8 titles with full diacritics out of the box, for example `@nguyen2024thuongmai` in the sample bibliography. Keep the entry's author names in the order printed by the source (Vietnamese sources put the family name first), write titles exactly as published, and set `language = "vi"` if Vietnamese is your primary language so captions and headings switch with it. Citation keys themselves stay ASCII (e.g. `nguyen2024thuongmai`), which keeps Typst labels and `ctu-thesis check` unambiguous.
 
 ## bibliography
 What: `backmatter/bibliography.bib` lists every source your thesis cites, one entry per source.
@@ -87,7 +89,7 @@ What: the preset `ctu-primary` controls the look: margins L3/R2/T2/B2 cm, Times 
 When: before you judge how the pages look; the preset applies to the whole document at once.
 How: pick the preset through `ctu-thesis configure`; never edit measurements inside `template/`.
 Mistake: changing margins or fonts in chapter files, or assuming one preset fits every department.
-Fix: requirements vary by department and advisor — verify the final format with your advisor; passing `ctu-thesis check` never guarantees acceptance.
+Fix: requirements vary by department and advisor, verify the final format with your advisor; passing `ctu-thesis check` never guarantees acceptance.
 
 ## validation
 What: `ctu-thesis check` inspects your project and reports problems as PASS, WARN, or FAIL lines with a fix hint for each.
@@ -107,26 +109,26 @@ Fix: rebuild with `ctu-thesis build` and open `output/thesis.pdf` to confirm it 
 What: submission is handing in the finished PDF in the way your department requires.
 When: at the very end, after your advisor approves the final version.
 How: run `ctu-thesis check`, then `ctu-thesis build`, and submit the resulting `output/thesis.pdf` as instructed.
-Mistake: assuming the default preset matches your department — rules vary by department and advisor.
+Mistake: assuming the default preset matches your department, rules vary by department and advisor.
 Fix: confirm the required format and file name with your advisor first; validation never guarantees acceptance.
 
 ## compilation-errors
 What: a compilation error means Typst could not turn your files into a PDF, usually because of a syntax slip.
 When: when `ctu-thesis build` or `ctu-thesis preview` stops with an error message.
 How: run `ctu-thesis check`, read the first error and its file and line, fix that spot, and build again.
-Mistake: reading only the last error — later errors are often knock-on effects of the first one.
+Mistake: reading only the last error, later errors are often knock-on effects of the first one.
 Fix: correct the first reported location (often a missing comma, bracket, or quote), then rebuild.
 
 ## fonts
-What: if Times New Roman is missing on your computer, Typst substitutes another font and only prints a warning — the PDF still builds.
+What: if Times New Roman is missing on your computer, Typst substitutes another font and only prints a warning, the PDF still builds.
 When: when you see font warnings during `ctu-thesis build` or `ctu-thesis preview`.
 How: install Times New Roman legally (for example with your operating system or a licensed office suite) and rebuild.
-Mistake: downloading proprietary fonts from unofficial sites — do not do that.
+Mistake: downloading proprietary fonts from unofficial sites, do not do that.
 Fix: install fonts through legal channels, run `ctu-thesis doctor` to check, or open the project in the Typst web app instead.
 
 ## missing-references
 What: a missing reference is a citation whose key has no matching entry in `backmatter/bibliography.bib`, shown as a placeholder in the PDF.
 When: after adding a citation such as `@smith2020` that is not yet in the bibliography.
 How: run `ctu-thesis check`; it lists every cited key that has no entry.
-Mistake: a typo — `@smiht2020` in the text versus `smith2020` in the `.bib` file.
+Mistake: a typo, `@smiht2020` in the text versus `smith2020` in the `.bib` file.
 Fix: add the missing entry to `backmatter/bibliography.bib` or correct the `@key`, then run `ctu-thesis check` again.

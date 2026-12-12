@@ -157,10 +157,10 @@ func Probe(d Deps) Report {
 func ManualInstructions(goos string) string {
 	switch goos {
 	case "windows":
-		return "Install Typst on Windows: download from https://github.com/typst/typst/releases (windows-msvc.zip), extract typst.exe into a folder on your PATH — or use the Typst web app at https://typst.app."
+		return "Install Typst on Windows: download from https://github.com/typst/typst/releases (windows-msvc.zip), extract typst.exe into a folder on your PATH, or use the Typst web app at https://typst.app."
 	case "darwin":
-		return "Install Typst on macOS: download from https://github.com/typst/typst/releases (apple-darwin.tar.gz), or `brew install typst` — or use the Typst web app at https://typst.app."
+		return "Install Typst on macOS: download from https://github.com/typst/typst/releases (apple-darwin.tar.gz), or `brew install typst`, or use the Typst web app at https://typst.app."
 	default:
-		return "Install Typst on Linux: download from https://github.com/typst/typst/releases (linux-musl.tar.xz), extract the typst binary into ~/.local/bin — or use the Typst web app at https://typst.app."
+		return "Install Typst on Linux: download from https://github.com/typst/typst/releases (linux-musl.tar.xz), extract the typst binary into ~/.local/bin, or use the Typst web app at https://typst.app."
 	}
 }

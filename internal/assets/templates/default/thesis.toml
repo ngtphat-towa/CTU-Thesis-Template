@@ -1,4 +1,4 @@
-# CTU Thesis project configuration — edit via: ctu-thesis configure
+# CTU Thesis project configuration, edit via: ctu-thesis configure
 schema_version = 1
 
 [thesis]
@@ -22,6 +22,8 @@ faculty = "College of Information and Communication Technology"
 ruleset = "ctu-primary"
 citation_style = "ieee"
 running_title = false
+font_size_pt = 13
+leading_cm = 0.25
 
 [locales.en]
 major = "INFORMATION TECHNOLOGY"

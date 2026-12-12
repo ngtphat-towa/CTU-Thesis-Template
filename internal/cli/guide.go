@@ -39,7 +39,7 @@ project, otherwise English; override with --lang.`,
 			}
 			out := cmd.OutOrStdout()
 			if len(args) == 0 {
-				fmt.Fprint(out, "CTU Thesis guides — run: ctu-thesis guide <topic>\n\n")
+				fmt.Fprint(out, "CTU Thesis guides, run: ctu-thesis guide <topic>\n\n")
 				for _, t := range guide.Topics() {
 					fmt.Fprintf(out, "  guide %s\n", t)
 				}

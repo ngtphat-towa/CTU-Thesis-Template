@@ -9,7 +9,7 @@ cd CTU-Thesis-Template
 go build ./...          # or: task ci
 ```
 
-Dev task runner is Go Task — install it for development only
+Dev task runner is Go Task, install it for development only
 (`go install github.com/go-task/task/v3/cmd/task@latest`); students never
 need it. Documentation tooling lives in a separate Python venv
 (`task docs:install`).

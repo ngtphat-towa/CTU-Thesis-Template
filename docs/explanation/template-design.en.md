@@ -15,7 +15,7 @@ PDF outline):
 - Front-matter order and page-break ownership.
 - Per-chapter figure/table numbering via heading-scoped counter resets.
 
-Formatting presets (`ctu-primary`, `ctu-legacy`) live in `config.typ` —
+Formatting presets (`ctu-primary`, `ctu-legacy`) live in `config.typ`,
 students select a preset; they do not edit measurements. See
 [CTU standard research](ctu-standard-research.md) for the evidence base,
 including why the previously cited 4125/QĐ-ĐHCT could not be verified.

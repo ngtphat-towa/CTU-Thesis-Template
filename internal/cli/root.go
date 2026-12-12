@@ -40,9 +40,9 @@ func registerCmd(fn func(*cobra.Command)) { extraCmds = append(extraCmds, fn) }
 func NewRootCmd() *cobra.Command {
 	root := &cobra.Command{
 		Use:   "ctu-thesis",
-		Short: "CTU Thesis — create, configure, validate and build your thesis",
+		Short: "CTU Thesis, create, configure, validate and build your thesis",
 		Long: `CTU Thesis CLI helps you create and complete a Can Tho University
-graduation thesis without learning Typst or compilation commands.
+graduation thesis with Typst doing the typesetting underneath.
 
 Start with:  ctu-thesis new my-thesis`,
 		SilenceUsage:  true,

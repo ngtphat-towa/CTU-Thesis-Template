@@ -26,8 +26,8 @@
 | `resources.image.missing` | error | Referenced image file missing |
 | `formatting.ruleset.unknown` | error | Template lacks the selected preset |
 | `compilation.failed` | error | Typst compile failed |
-| `compilation.skipped` | info | Typst absent — compile not checked (NOT RUN) |
+| `compilation.skipped` | info | Typst absent, compile not checked (NOT RUN) |
 
 Every result prints a suggestion (usually a `ctu-thesis guide …` topic).
-Validation never guarantees university acceptance — see
+Validation never guarantees university acceptance, see
 [Validation guide](../guides/validation.md).

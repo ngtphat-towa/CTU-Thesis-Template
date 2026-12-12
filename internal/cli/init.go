@@ -25,8 +25,8 @@ func newInitCmd(root *cobra.Command) {
 		Use:   "init",
 		Short: "Initialize a thesis project in an existing directory",
 		Long: `Initialize the current (or --dir) directory as a thesis project.
-Missing template files are created; existing files — including your
-thesis.toml — are never overwritten. Safe to run repeatedly.`,
+Missing template files are created; existing files, including your
+thesis.toml, are never overwritten. Safe to run repeatedly.`,
 		Example: `  ctu-thesis init
   ctu-thesis init --dir my-thesis --no-input --language vi`,
 		Args: cobra.NoArgs,

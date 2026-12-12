@@ -29,7 +29,7 @@ func TestGoldenWorkflow(t *testing.T) {
 			t.Errorf("%s validation failed on fresh project: %+v", lang, results)
 		}
 		if lookErr != nil {
-			t.Logf("%s: typst not found — build step NOT RUN", lang)
+			t.Logf("%s: typst not found, build step NOT RUN", lang)
 			continue
 		}
 		pdf, err := document.Build(document.BuildOptions{Dir: dir, TypstPath: typst})
