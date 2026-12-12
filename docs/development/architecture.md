@@ -10,10 +10,12 @@ internal/validation/          bộ kiểm tra có mã (cấu trúc/cấu hình/n
 internal/document/            build qua tiến trình con Typst
 internal/template/            trạng thái phiên bản mẫu (chỉ báo cáo)
 internal/guide/               nội dung hướng dẫn EN/VI nhúng
+internal/update/              tự cập nhật (tải, checksum, thay thế)
 internal/assets/              go:embed mẫu chuẩn + test toàn vẹn
 internal/version/             phiên bản CLI/mẫu/schema/quy tắc
 tests/integration/            workflow vàng: tạo → kiểm tra → build
 tools/genllms, tools/docscheck   sinh llms.txt, kiểm tra tài liệu (Go)
+tools/coveragegate/           ngưỡng độ phủ cho task ci
 docs/                         trang tài liệu này (nguồn MkDocs)
 ```
 

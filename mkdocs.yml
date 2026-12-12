@@ -76,6 +76,10 @@ plugins:
             "Kiểm tra": "Validation"
             "Xem trước": "Preview"
             "Xuất PDF và nộp luận văn": "PDF export and submission"
+            "Phụ lục": "Appendices"
+            "Định dạng": "Formatting"
+            "Cập nhật CLI": "Updating the CLI"
+            "Bản địa hóa: đổi ngôn ngữ dự án": "Localization: switching project language"
             "Tham chiếu": "Reference"
             "Lệnh CLI": "CLI commands"
             "Schema cấu hình": "Configuration schema"
@@ -84,6 +88,7 @@ plugins:
             "Nội dung định dạng": "Formatting, content"
             "Trích dẫn & nộp bài": "Formatting, citations and submission"
             "Quy tắc kiểm tra": "Validation rules"
+            "Danh mục tham chiếu": "Bibliography"
             "Giải thích": "Explanation"
             "Kiến trúc": "Architecture"
             "Tích hợp Typst": "Typst integration"
@@ -157,6 +162,10 @@ nav:
       - Kiểm tra: guides/validation.md
       - Xem trước: guides/preview.md
       - Xuất PDF và nộp luận văn: guides/pdf-export.md
+      - Phụ lục: guides/appendices.md
+      - Định dạng: guides/formatting.md
+      - Cập nhật CLI: guides/updating.md
+      - "Bản địa hóa: đổi ngôn ngữ dự án": guides/localization.md
   - Tham chiếu:
       - Lệnh CLI: reference/cli-commands.md
       - Schema cấu hình: reference/configuration-schema.md
@@ -165,6 +174,7 @@ nav:
       - Nội dung định dạng: reference/formatting-content.md
       - Trích dẫn & nộp bài: reference/formatting-citations.md
       - Quy tắc kiểm tra: reference/validation-rules.md
+      - Danh mục tham chiếu: reference/references.md
   - Giải thích:
       - Kiến trúc: explanation/architecture.md
       - Tích hợp Typst: explanation/typst-integration.md

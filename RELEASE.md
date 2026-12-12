@@ -31,9 +31,8 @@ changes (see spec §8, four independent versions: CLI, template, config
 1. **Finish the changelog.** In `CHANGELOG.md`, rename the `[Unreleased]`
    section to the new versioned heading, newest release first:
    `## [X.Y.Z] - YYYY-MM-DD`. Keep headings in that exact
-   `[x.y.z] - date` form. Mark the newest entry as the current release
-   (the `Latest` marker on its heading/link reference at the bottom of the
-   file) and start a fresh, empty `[Unreleased]` section above it. Do not
+   `[x.y.z] - date` form, newest first, and start a fresh, empty
+   `[Unreleased]` section above it. Do not
    reuse or edit a version that has already been tagged.
 2. **Verify locally** on a clean tree:
    ```bash

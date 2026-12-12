@@ -46,6 +46,12 @@ tasks:
       - go test -coverprofile=coverage.out ./...
       - go tool cover -func=coverage.out | tail -1
 
+  coverage:gate:
+    desc: Enforce minimum statement/block coverage over internal packages
+    cmds:
+      - go test -coverpkg=./internal/... -covermode=atomic -coverprofile=coverage.out ./...
+      - go run ./tools/coveragegate -profile coverage.out
+
   smoke:
     desc: Build binary and run a golden scaffold workflow
     cmds:
@@ -61,8 +67,8 @@ tasks:
         echo "smoke OK (project: $tmp/smoke-thesis)"
 
   ci:
-    desc: Full CI gate (fmt, vet, test, template verify)
-    deps: [fmt, vet, test, template:verify]
+    desc: Full CI gate (fmt, vet, test, template verify, coverage gate)
+    deps: [fmt, vet, test, template:verify, coverage:gate]
 
   clean:
     desc: Remove build artifacts

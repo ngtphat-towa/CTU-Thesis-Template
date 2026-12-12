@@ -16,7 +16,7 @@
    KHOA CÔNG NGHỆ PHẦN MỀM
    ```
 
-2. **Logo Trường** (đường kính 3cm, canh giữa)
+2. **Logo Trường** (rộng 3,5cm, canh giữa)
 
 3. **Loại Luận văn** (14pt, in đậm, chữ in hoa):
    ```
@@ -40,14 +40,14 @@
    Cần Thơ, Tháng/Năm
    ```
 
-**Khung viền**: Viền đôi màu xanh đậm 2pt (#003399 - Xanh CTU) cách lề 1.5cm
+**Khung viền**: Viền đơn màu xanh đậm 2pt (#003399, Xanh CTU) cách lề 1,5cm
 
 ### 4.2 Trang Bìa Phụ (Trong)
 
 Giống như bìa ngoài nhưng:
 - Viền đơn 3pt
 - Cách lề 1cm
-- Logo lớn hơn một chút (3.5cm)
+- Logo cùng kích thước (rộng 3,5cm); tiêu đề 16pt thay vì 18pt
 
 ### 4.3 Trang Nhận xét
 
@@ -84,7 +84,7 @@ Giống như bìa ngoài nhưng:
 **Tiêu đề**: "TÓM TẮT" (canh giữa, in đậm, chữ in hoa)
 
 **Yêu cầu**:
-- **Độ dài**: 200-350 từ (tuân thủ nghiêm ngặt)
+- **Độ dài**: 200-350 từ (chỉ kiểm tra ở mức cảnh báo trên tóm tắt chính; chỉ không đạt kiểm tra khi `--strict`. Tóm tắt ngôn ngữ thứ hai trong `frontmatter/abstract-alt.typ` không được kiểm tra)
 - **Cấu trúc**:
   1. Bối cảnh và động lực nghiên cứu (2-3 câu)
   2. Mục tiêu và phương pháp luận (3-4 câu)
@@ -95,6 +95,11 @@ Giống như bìa ngoài nhưng:
 - **Số lượng**: 3-5 từ khóa
 - **Định dạng**: `Từ khóa: từ khóa 1, từ khóa 2, từ khóa 3`
 - **Vị trí**: Sau phần tóm tắt, cách 1 dòng (1cm)
+
+Tóm tắt ngôn ngữ thứ hai nằm ngay sau trong `frontmatter/abstract-alt.typ`
+(cùng mục tiêu 200-350 từ, nội dung bạn viết bằng ngôn ngữ còn lại), và
+trang cam đoan trong `frontmatter/commitment.typ` khép phần đầu trước mục
+lục. Xem cây cấu trúc trong [Quy tắc định dạng](formatting-rules.md).
 
 ### 4.6 Danh mục Từ viết tắt
 
@@ -108,7 +113,7 @@ Giống như bìa ngoài nhưng:
 | CTU | Can Tho University (Đại học Cần Thơ) |
 | HTTP | Hypertext Transfer Protocol |
 
-**Sắp xếp**: Theo thứ tự bảng chữ cái
+**Thứ tự**: Theo đúng thứ tự liệt kê trong `thesis.toml` (mẫu không sắp xếp; hãy tự sắp xếp nếu muốn theo bảng chữ cái)
 
 ---
 
@@ -187,7 +192,7 @@ Giống như bìa ngoài nhưng:
 
 ### 6.1 Tài liệu tham khảo
 
-**Kiểu trích dẫn**: Kiểu IEEE (bắt buộc)
+**Kiểu trích dẫn**: IEEE theo mặc định, chọn được APA qua `format.citation_style` (đơn vị đào tạo quyết định)
 
 **Định dạng**:
 ```
@@ -196,7 +201,7 @@ Giống như bìa ngoài nhưng:
 [3] C. Author, "Tên bài báo hội nghị," in Kỷ yếu Tên Hội nghị, Năm, pp. 1-5.
 ```
 
-**Yêu cầu**:
+**Yêu cầu** (hướng dẫn bên ngoài, mẫu và `check` không thực thi):
 - Tối thiểu 15 tài liệu tham khảo
 - Ít nhất 5 tài liệu trong những năm gần đây (5 năm trở lại)
 - Kết hợp giữa tạp chí, sách và hội nghị
@@ -206,7 +211,7 @@ Giống như bìa ngoài nhưng:
 
 ### 6.2 Phụ lục
 
-**Đánh số**: A, B, C...
+**Đánh số**: Đề mục phụ lục dùng mẫu `A.1` (trang phụ lục không đánh số). Mẫu sẵn có giữ tiêu đề tiếng Anh `APPENDICES` ở cả hai ngôn ngữ; hãy đổi tên trong `backmatter/appendices.typ` nếu GVHD yêu cầu ngôn ngữ còn lại.
 
 **Nội dung thường gặp**:
 - Phiếu khảo sát

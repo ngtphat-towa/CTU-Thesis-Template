@@ -59,6 +59,8 @@ ctu-thesis configure             # sửa thesis.toml (tên, đề tài, GVHD, ng
 ctu-thesis check                 # kiểm tra cấu trúc / cấu hình / tham khảo / biên dịch
 ctu-thesis preview               # xem trước trực tiếp khi viết
 ctu-thesis build                 # PDF cuối -> output/thesis.pdf
+ctu-thesis update --check        # kiểm tra bản mới hơn (update cài, --version để hạ cấp)
+ctu-thesis locale set vi         # đổi ngôn ngữ dự án (en|vi)
 ctu-thesis guide figures --lang vi   # hướng dẫn tích hợp sẵn
 ctu-thesis doctor                # chẩn đoán môi trường Typst/font
 ctu-thesis version               # phiên bản CLI/mẫu/schema/quy tắc
@@ -136,6 +138,8 @@ ctu-thesis configure             # edit thesis.toml (name, title, advisor, langu
 ctu-thesis check                 # validate structure / config / references / compile
 ctu-thesis preview               # live recompilation while writing
 ctu-thesis build                 # final PDF -> output/thesis.pdf
+ctu-thesis update --check        # check for a newer release (update installs, --version downgrades)
+ctu-thesis locale set en         # switch project language (en|vi)
 ctu-thesis guide figures         # built-in student guide (en/vi)
 ctu-thesis doctor                # diagnose Typst/fonts environment
 ctu-thesis version               # CLI, template, schema, ruleset versions

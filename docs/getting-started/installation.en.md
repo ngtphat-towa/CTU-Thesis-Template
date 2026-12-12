@@ -16,15 +16,22 @@ irm https://raw.githubusercontent.com/ngtphat-towa/CTU-Thesis-Template/main/scri
 
 The installers download the release archive for your OS/architecture, verify
 its SHA-256 checksum against `SHA256SUMS`, and install into a user-writable
-directory (never administrator-wide). They only install the application,
-they never generate thesis projects.
+directory (never administrator-wide, never system-wide). They only install
+the application, they never generate thesis projects. Re-running an
+installer when the target version is already installed reports that and
+does nothing; add `--force` (or `CTU_THESIS_FORCE=1`) to reinstall, and
+`--check` to only report whether an update is available.
 
-Verify:
+Verify (if `ctu-thesis` is not found, add the install directory,
+`~/.local/bin` on Linux/macOS or `%LOCALAPPDATA%\Programs\ctu-thesis` on
+Windows, to your PATH and open a new terminal):
 
 ```bash
 ctu-thesis version
 ctu-thesis doctor    # also checks Typst and fonts
 ```
 
-Specific version: set `CTU_THESIS_VERSION=0.1.0` before running the installer.
+Specific version: shell `--version <released-version>` or
+`CTU_THESIS_VERSION=<released-version>`; PowerShell `-Version <released-version>`
+or `$env:CTU_THESIS_VERSION="<released-version>"` before running the installer.
 Trouble? See [Installation troubleshooting](../troubleshooting/installation.md).

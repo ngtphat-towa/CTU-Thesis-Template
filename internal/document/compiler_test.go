@@ -24,7 +24,22 @@ func scaffold(t *testing.T) string {
 func fakeTypst(t *testing.T) string {
 	t.Helper()
 	if runtime.GOOS == "windows" {
-		t.Skip("fake typst script is POSIX-only")
+		p := filepath.Join(t.TempDir(), "typst.cmd")
+		script := "@echo off\r\n" +
+			"if \"%~1\"==\"--version\" (echo typst 0.12.0 (fake) & exit /b 0)\r\n" +
+			"set \"last=\"\r\n" +
+			":loop\r\n" +
+			"if \"%~1\"==\"\" goto done\r\n" +
+			"set \"last=%~1\"\r\n" +
+			"shift\r\n" +
+			"goto loop\r\n" +
+			":done\r\n" +
+			"echo x>\"%last%\"\r\n" +
+			"exit /b 0\r\n"
+		if err := os.WriteFile(p, []byte(script), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		return p
 	}
 	p := filepath.Join(t.TempDir(), "typst")
 	script := "#!/bin/sh\n" +
@@ -49,6 +64,45 @@ func TestBuildWithFakeTypst(t *testing.T) {
 	if _, err := os.Stat(out); err != nil {
 		t.Errorf("pdf not written: %v", err)
 	}
+}
+
+func TestResolveOutput(t *testing.T) {
+	base := filepath.Join(string(filepath.Separator), "proj")
+	if got, want := ResolveOutput(BuildOptions{Dir: base}), filepath.Join(base, "output", "thesis.pdf"); got != want {
+		t.Errorf("default output = %q, want %q", got, want)
+	}
+	if got, want := ResolveOutput(BuildOptions{Dir: base, Output: filepath.Join("final", "x.pdf")}), filepath.Join(base, "final", "x.pdf"); got != want {
+		t.Errorf("relative output = %q, want %q", got, want)
+	}
+	abs := filepath.Join(base, "abs", "x.pdf")
+	if got := ResolveOutput(BuildOptions{Dir: base, Output: abs}); got != abs {
+		t.Errorf("absolute output = %q, want %q", got, abs)
+	}
+}
+
+func TestBuildTypstNotFoundAutoDetect(t *testing.T) {
+	dir := scaffold(t)
+	t.Setenv("PATH", t.TempDir())
+	t.Setenv("HOME", t.TempDir())
+	_, err := Build(BuildOptions{Dir: dir})
+	if err == nil || !strings.Contains(err.Error(), "Typst not found") {
+		t.Errorf("expected Typst-not-found guidance, got %v", err)
+	}
+}
+
+func TestBuildMissingMainTyp(t *testing.T) {
+	dir := scaffold(t)
+	if err := os.Remove(filepath.Join(dir, "main.typ")); err != nil {
+		t.Fatal(err)
+	}
+	_, err := Build(BuildOptions{Dir: dir, TypstPath: fakeTypst(t)})
+	if err == nil || !containErr(err, "main.typ") {
+		t.Errorf("expected main.typ error, got %v", err)
+	}
+}
+
+func containErr(err error, sub string) bool {
+	return err != nil && strings.Contains(err.Error(), sub)
 }
 
 func TestBuildMissingTypstAndBadConfig(t *testing.T) {

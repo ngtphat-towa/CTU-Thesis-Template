@@ -9,6 +9,7 @@
 - **i18n:** mọi chuỗi người dùng đều có bản Anh và Việt;
   khóa `term()` được thêm vào cả hai từ điển.
 - **Tài liệu:** đúng vị trí Diátaxis (tutorial/guide/reference/explanation);
-  trang tự sinh (`llms.txt`, ảnh chụp trợ giúp CLI) được tạo lại,
-  không sửa tay đầu ra.
+  `llms.txt` được sinh tự động lúc build (không bao giờ sửa tay), còn trang
+  tham chiếu CLI là bản chụp trợ giúp được duy trì thủ công, cập nhật trong
+  cùng PR với thay đổi CLI.
 - **Commit:** Conventional Commits; không force-push; giữ nguyên lịch sử.

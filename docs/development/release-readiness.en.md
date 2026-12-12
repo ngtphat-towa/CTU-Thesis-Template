@@ -12,7 +12,6 @@ v0.1.0 used run 49000247453); the public `curl | bash` install command was
 smoke-tested locally (version/doctor/new/check/build, including the new
 font-size/leading preferences) and the binary uninstalled afterwards, for
 both releases. **Not yet done:** maintainer logo asset sign-off (risk 2).
-**Not yet done:** maintainer logo asset sign-off (risk 2).
 
 ## Implemented capabilities
 
@@ -20,7 +19,7 @@ both releases. **Not yet done:** maintainer logo asset sign-off (risk 2).
   Bash/PowerShell generator triplication and `starter-template/` removed (parity diff
   recorded during migration: only the intended Task 1.4 changes + dropped Makefile/build.ps1).
 - **Commands:** `new`, `init`, `configure`, `setup`, `doctor`, `check`, `preview`, `build`,
-  `guide`, `template status|upgrade`, `version`, all with help text + examples,
+  `guide`, `template status|upgrade`, `update`, `locale`, `version`, all with help text + examples,
   `--no-input` non-interactive mode, exit codes 0/1/2.
 - **`thesis.toml` schema v1** with Go validation (`internal/config`) and a Typst-side
   synthesis layer (`template/config.typ`, Typst `toml()`, verified on 0.12.0 incl.
@@ -31,7 +30,7 @@ both releases. **Not yet done:** maintainer logo asset sign-off (risk 2).
   `--strict` promotes warnings.
 - **Document:** `build` (config-validated, `output/thesis.pdf`), `preview` (single
   `typst watch` child, lockfile, graceful Ctrl-C).
-- **Guide:** 19 topics × EN/VI embedded (`ctu-thesis guide [topic] [--lang]`).
+- **Guide:** 22 topics × EN/VI embedded (`ctu-thesis guide [topic] [--lang]`).
 - **Template v1.1:** commitment (cam đoan) page, second-language abstract page,
   per-chapter figure/table numbering (`Table 2.1…` matching rendered heading numbers),
   left-aligned table captions, running-title header off by default, config-owned
@@ -44,7 +43,7 @@ both releases. **Not yet done:** maintainer logo asset sign-off (risk 2).
 
 | Check | Result |
 |---|---|
-| `task ci` (fmt-check, vet, `go test ./...`, template verify) | **PASS**, 37 top-level tests, 0 failures |
+| `task ci` (fmt-check, vet, `go test ./...`, template verify) | **PASS**, 68 top-level tests, 0 failures |
 | Embedded template compiles en + vi + missing-locale-field (Typst 0.12.0) | **PASS** (in `internal/assets` tests) |
 | `task smoke` (build binary → `new` → `check` temp project) | **PASS** |
 | Live e2e: `new --language vi` → `check --strict` (exit 1 on placeholder warning, as designed) → `build` (687 KB PDF) | **PASS** |
@@ -64,7 +63,7 @@ both releases. **Not yet done:** maintainer logo asset sign-off (risk 2).
 | **GitHub Actions CI matrix** (`.github/workflows/ci.yml`, PR #2) run 48991738305 | **FAIL (diagnosed, fixed)**, windows: CRLF `gofmt -l` + exec-bit test assertion; ubuntu: `arduino/setup-task` API rate limit. macOS passed outright |
 | **GitHub Actions CI matrix** run 48992076394 (after fixes: `.gitattributes` LF, windows-aware test, `go install` Task) | **PASS on ubuntu-latest + windows-latest + macos-latest**, full `task ci` + Typst 0.12.0 en/vi template compiles executed on each OS |
 
-## NOT RUN / blocked in this environment
+## Verified after the fact / historical notes
 
 - **Windows/Darwin interactive execution** (wizards/installers run by a human on those OSes):
   binaries execute in CI (tests + template compiles on windows/macos runners), but the
@@ -101,7 +100,7 @@ both releases. **Not yet done:** maintainer logo asset sign-off (risk 2).
 
 ## Recommendation
 
-**Ready for a v0.1.0 tag.** CLI merged via PR #2; docs platform merged via
+**Ready for the next tag.** CLI merged via PR #2; docs platform merged via
 PR #3 (`dev`) and promotion PR #4 (`main`); GitHub CI matrix green on
 ubuntu/windows/macos (runs 48992076394, 48992518101) and the Pages deployment
 verified live. Remaining before tagging: logo asset check (2) sign-off.

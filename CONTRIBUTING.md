@@ -18,19 +18,19 @@ If you have an idea for a new feature, please use the [Feature Request Template]
 ### Submitting Changes (Pull Requests)
 1.  **Fork** the repository.
 2.  **Clone** your fork locally.
-3.  **Create a new branch** for your feature or fix (`git checkout -b feature/my-new-feature`).
+3.  **Create a new branch** from `dev` for your feature or fix (`git checkout -b feature/my-new-feature dev`).
 4.  **Make your changes** (see Style Guide).
 5.  **Test your changes**: `task ci` must pass, and embedded-template changes must compile in English and Vietnamese (`task template:verify`, requires Typst ≥ 0.12.0).
 6.  **Commit** your changes with [Conventional Commits](https://www.conventionalcommits.org/) messages (used for release notes).
 7.  **Push** to your fork (`git push origin feature/my-new-feature`).
-8.  **Open a Pull Request** to the `main` branch of the original repository.
+8.  **Open a Pull Request** targeting the `dev` branch of the original repository. Maintainers promote `dev` to `main` separately; never target `main` directly with feature work.
 
 ## Development
 
 - **Task runner:** Go Task (`Taskfile.yml`), `task ci`, `task test`, `task smoke`, `task --list`. Task is a developer tool; students never need it.
 - **Single source of truth:** all Typst template content lives in `internal/assets/templates/default/` and is embedded via Go `embed`. Never copy Typst source into Go strings or scripts.
 - **Student config:** `thesis.toml` (schema v1, `internal/config`). Typst reads it via `template/config.typ` (`toml()`); invalid localized fields fall back instead of breaking the compile, `ctu-thesis check` reports them.
-- **Academic rules:** do not invent formatting requirements. The evidence base and its limits are documented in `docs/CTU_LATEST_STANDARD_RESEARCH.md`; department/advisor variance must stay visible in user-facing text.
+- **Academic rules:** do not invent formatting requirements. The evidence base and its limits are documented in `docs/explanation/ctu-standard-research.md`; department/advisor variance must stay visible in user-facing text.
 - **Versioning:** CLI, template, config schema, and ruleset versions are independent (`internal/version`, `ctu-thesis version`). Template changes bump the template version and record changes in `CHANGELOG.md`.
 
 ## Style Guide
@@ -41,7 +41,7 @@ If you have an idea for a new feature, please use the [Feature Request Template]
 ## Documentation
 
 - Documentation source lives in `docs/` (MkDocs, Diátaxis layout) and is published to GitHub Pages; the generated `site/` output is never edited or committed.
-- English and Vietnamese pages must stay in parity: every `page.md` has a `page.vi.md` sibling (enforced by `task docs:check` on CI).
+- English and Vietnamese pages must stay in parity: every `page.md` has a `page.vi.md` sibling (enforced in CI by the equivalent direct steps: strict MkDocs build plus the Go docs checker; locally via `task docs:check`).
 - CLI changes update the CLI reference/guide in the same PR; config-schema changes update the configuration reference; academic formatting changes update the formatting/explanation pages (with primary-source evidence, never invented rules).
 - Local workflow: `task docs:install`, `task docs:serve`, `task docs:build`, `task docs:check`, `task docs:deploy-check`. PRs validate docs but never deploy; only `main` deploys.
 

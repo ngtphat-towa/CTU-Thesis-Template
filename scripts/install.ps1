@@ -30,6 +30,8 @@ param(
     [string]$Version = $env:CTU_THESIS_VERSION,
     [string]$InstallDir = $env:CTU_THESIS_INSTALL_DIR,
     [string]$ReleaseBaseUrl = $env:CTU_THESIS_RELEASE_BASE_URL,
+    [switch]$Check,
+    [switch]$Force,
     [switch]$Help
 )
 
@@ -106,6 +108,36 @@ try {
     }
     if ($Version -notmatch '^[0-9A-Za-z.+\-]+$') {
         Fail "Invalid version: '$Version' (expected e.g. 1.2.3)."
+    }
+
+    # --- Already-installed / update check -----------------------------------
+    $installedVersion = $null
+    $existingBinary = Join-Path $InstallDir 'ctu-thesis.exe'
+    if (Test-Path -LiteralPath $existingBinary) {
+        try {
+            $firstLine = (& $existingBinary version 2>$null | Select-Object -First 1)
+            if ($firstLine) { $installedVersion = (($firstLine.Trim() -split '\s+')[-1]).Trim() }
+        } catch { $installedVersion = $null }
+    }
+    if ($Check) {
+        if (-not $installedVersion) {
+            Write-Host "not installed (latest available: $Version)"
+            exit 3
+        } elseif ($installedVersion -eq $Version) {
+            Write-Host "ctu-thesis $Version is the latest version"
+            exit 0
+        } else {
+            Write-Host "update available: installed $installedVersion, latest $Version"
+            exit 3
+        }
+    }
+    $forceRequested = $Force.IsPresent -or ($env:CTU_THESIS_FORCE -eq '1')
+    if ($installedVersion -eq $Version -and -not $forceRequested) {
+        Write-Host "ctu-thesis $Version is already installed at $existingBinary (use -Force to reinstall)"
+        return
+    }
+    if ($installedVersion) {
+        Write-Host "Updating ctu-thesis $installedVersion -> $Version ..."
     }
 
     $Archive = "ctu-thesis_${Version}_windows_${Arch}.zip"
