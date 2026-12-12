@@ -1,3 +1,7 @@
+---
+description: "Cài đặt CTU Thesis CLI trên Linux, macOS và Windows bằng trình cài đặt kiểm chứng checksum, không cần Go hay Python."
+---
+
 # Cài đặt
 
 Cài binary `ctu-thesis` (không cần Go, Python, Node.js hay Task):

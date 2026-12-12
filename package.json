@@ -1,7 +1,7 @@
 {
   "name": "ctu-thesis-template",
   "version": "1.1.0",
-  "description": "Modern Typst thesis template for Can Tho University (CTU). Follows 2025-2026 guidelines.",
+  "description": "CTU Thesis CLI: Typst thesis template and project manager for Can Tho University (EN/VI docs).",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/phatngth-dev/CTU-Thesis-Template.git"

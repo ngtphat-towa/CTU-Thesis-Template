@@ -11,6 +11,7 @@ copyright: Copyright © 2026 Phat Nguyen, MIT License
 
 theme:
   name: material
+  custom_dir: theme_overrides
   language: vi
   features:
     - navigation.tabs
@@ -118,6 +119,7 @@ plugins:
 
 markdown_extensions:
   - attr_list
+  - md_in_html
   - admonition
   - pymdownx.details
   - pymdownx.superfences:

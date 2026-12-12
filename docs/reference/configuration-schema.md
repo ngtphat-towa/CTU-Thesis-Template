@@ -1,3 +1,7 @@
+---
+description: "Schema thesis.toml đầy đủ: các trường, kiểu dữ liệu, giá trị mặc định và quy tắc kiểm chứng cho mọi tùy chọn."
+---
+
 # Schema cấu hình (`thesis.toml`)
 
 Ví dụ chuẩn (schema_version 1):

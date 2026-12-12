@@ -1,3 +1,7 @@
+---
+description: "Full CTU Thesis CLI command reference: new, init, configure, setup, doctor, check, preview, build, guide, template, update, locale, version."
+---
+
 # CLI commands
 
 Captured from `ctu-thesis --help` output of the current binary.

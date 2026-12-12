@@ -1,3 +1,7 @@
+---
+description: "Complete thesis.toml schema: every field, type, default, and validation rule for all options."
+---
+
 # Configuration schema (`thesis.toml`)
 
 Canonical example (schema_version 1):

@@ -1,3 +1,7 @@
+---
+description: "Tham chiếu đầy đủ các lệnh CTU Thesis CLI: new, init, configure, setup, doctor, check, preview, build, guide, template, update, locale, version."
+---
+
 # Lệnh CLI (Tiếng Việt)
 
 Trang này là bản chụp trợ giúp của từng lệnh (CLI hiện chỉ có trợ giúp tiếng Anh). Cấu trúc lệnh giống hệt bản tiếng Anh.

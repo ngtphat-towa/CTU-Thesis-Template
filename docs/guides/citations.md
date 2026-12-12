@@ -1,3 +1,7 @@
+---
+description: "Cách trích dẫn trong luận văn ĐHCT: khóa BibTeX, kiểu IEEE/APA và tài liệu tham khảo tiếng Việt."
+---
+
 # Trích dẫn
 
 ## Trích dẫn
