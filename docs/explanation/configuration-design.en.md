@@ -11,7 +11,7 @@ Three layers, three owners:
 Design rules:
 
 - `thesis.toml` carries identity + preset selection, **not** raw
-  measurements (no margin/font scalars) — presets keep academic rules
+  measurements (no margin/font scalars), presets keep academic rules
   consistent and versionable.
 - Both locale tables always exist; the Typst synthesis layer falls back
   per-field, while Go `check` reports primary-locale gaps as warnings.

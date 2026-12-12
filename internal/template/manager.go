@@ -73,7 +73,7 @@ func StatusOf(dir string) Status {
 	st := Status{Dir: dir, Bundled: version.Template}
 	b, err := os.ReadFile(MarkerPath(dir))
 	if err != nil {
-		st.Warnings = append(st.Warnings, "template version marker not found — project may predate CLI versioning; run 'ctu-thesis init' to stamp it (existing files are preserved)")
+		st.Warnings = append(st.Warnings, "template version marker not found, project may predate CLI versioning; run 'ctu-thesis init' to stamp it (existing files are preserved)")
 		return st
 	}
 	st.Installed = strings.TrimSpace(string(b))

@@ -15,5 +15,5 @@ Fix: rebuild with `ctu-thesis build` and open `output/thesis.pdf` to confirm it 
 What: submission is handing in the finished PDF in the way your department requires.
 When: at the very end, after your advisor approves the final version.
 How: run `ctu-thesis check`, then `ctu-thesis build`, and submit the resulting `output/thesis.pdf` as instructed.
-Mistake: assuming the default preset matches your department — rules vary by department and advisor.
+Mistake: assuming the default preset matches your department, rules vary by department and advisor.
 Fix: confirm the required format and file name with your advisor first; validation never guarantees acceptance.

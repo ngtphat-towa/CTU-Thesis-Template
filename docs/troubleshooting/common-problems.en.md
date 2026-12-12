@@ -10,7 +10,7 @@ ctu-thesis guide troubleshooting
 
 | Symptom | Likely section |
 |---|---|
-| `ctu-thesis` command not found | [Installation](installation.md) — PATH after install |
+| `ctu-thesis` command not found | [Installation](installation.md), PATH after install |
 | Typst missing / too old | [Environment setup](../getting-started/environment-setup.md) |
 | Compile errors in the PDF | [Compilation](compilation.md) |
 | Wrong-looking fonts | [Fonts](fonts.md) |

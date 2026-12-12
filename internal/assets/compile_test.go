@@ -69,7 +69,7 @@ func rewriteToml(t *testing.T, dir string, fn func(string) string) {
 func TestEmbeddedTemplateCompiles(t *testing.T) {
 	typst, err := exec.LookPath("typst")
 	if err != nil {
-		t.Skip("typst not found — compile checks NOT run")
+		t.Skip("typst not found, compile checks NOT run")
 	}
 	dir := t.TempDir()
 	copyEmbed(t, dir)

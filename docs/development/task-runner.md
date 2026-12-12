@@ -1,6 +1,6 @@
 # Task runner
 
-Go Task (`Taskfile.yml`) là đầu mối duy nhất cho phát triển/CI — local và CI
+Go Task (`Taskfile.yml`) là đầu mối duy nhất cho phát triển/CI, local và CI
 không thể lệch nhau vì CI gọi cùng các task.
 
 | Task | Mục đích |
@@ -18,4 +18,4 @@ không thể lệch nhau vì CI gọi cùng các task.
 | `task release:check` | Kiểm tra cấu hình GoReleaser (bỏ qua nếu thiếu) |
 | `task release:snapshot` | Snapshot release local (không phát hành) |
 
-Sinh viên không bao giờ cài Task — chỉ cần binary `ctu-thesis`.
+Sinh viên không bao giờ cài Task, chỉ cần binary `ctu-thesis`.

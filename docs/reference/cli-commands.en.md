@@ -6,7 +6,7 @@ Captured from `ctu-thesis --help` output of the current binary.
 
 ```text
 CTU Thesis CLI helps you create and complete a Can Tho University
-graduation thesis without learning Typst or compilation commands.
+graduation thesis with Typst doing the typesetting underneath.
 
 Start with:  ctu-thesis new my-thesis
 
@@ -73,8 +73,8 @@ Flags:
 
 ```text
 Initialize the current (or --dir) directory as a thesis project.
-Missing template files are created; existing files — including your
-thesis.toml — are never overwritten. Safe to run repeatedly.
+Missing template files are created; existing files, including your
+thesis.toml, are never overwritten. Safe to run repeatedly.
 
 Usage:
   ctu-thesis init [flags]
@@ -137,7 +137,7 @@ Check for Typst (>= 0.12.0) and the Times New Roman font.
 On an interactive terminal, setup offers to install Typst into
 ~/.local/bin (no administrator rights, nothing downloaded without your
 explicit confirmation). With --no-input it only checks and prints
-manual instructions — it installs nothing.
+manual instructions, it installs nothing.
 
 Usage:
   ctu-thesis setup [flags]
@@ -173,7 +173,7 @@ Flags:
 Validate the thesis project in --dir (default: current directory).
 
 Severity: errors fail validation; warnings fail only with --strict.
-Automated checks cannot guarantee university acceptance — always verify
+Automated checks cannot guarantee university acceptance, always verify
 the final format with your advisor.
 
 Usage:
@@ -213,7 +213,7 @@ Flags:
 ```text
 Compile the thesis to PDF (default: output/thesis.pdf).
 
-Configuration is validated first and Typst is invoked for you —
+Configuration is validated first and Typst is invoked for you,
 you never need raw typst commands.
 
 Usage:
@@ -257,7 +257,7 @@ Flags:
 Show the template version installed in this project vs the version
 bundled with this CLI. Bare "template" is shorthand for "template status".
 
-Template upgrades are never applied automatically in this version —
+Template upgrades are never applied automatically in this version,
 your files are reported on, never silently overwritten.
 
 Usage:

@@ -1,6 +1,6 @@
 # Task runner
 
-Go Task (`Taskfile.yml`) is the single dev/CI entry point — local and CI
+Go Task (`Taskfile.yml`) is the single dev/CI entry point, local and CI
 cannot drift because CI calls the same tasks.
 
 | Task | Purpose |
@@ -18,4 +18,4 @@ cannot drift because CI calls the same tasks.
 | `task release:check` | Validate GoReleaser config (skips if absent) |
 | `task release:snapshot` | Local snapshot release (no publishing) |
 
-Students never install Task — only the `ctu-thesis` binary.
+Students never install Task, only the `ctu-thesis` binary.

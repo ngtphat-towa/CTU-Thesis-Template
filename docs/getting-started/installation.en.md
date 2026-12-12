@@ -16,7 +16,7 @@ irm https://raw.githubusercontent.com/ngtphat-towa/CTU-Thesis-Template/main/scri
 
 The installers download the release archive for your OS/architecture, verify
 its SHA-256 checksum against `SHA256SUMS`, and install into a user-writable
-directory (never administrator-wide). They only install the application —
+directory (never administrator-wide). They only install the application,
 they never generate thesis projects.
 
 Verify:

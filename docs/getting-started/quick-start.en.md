@@ -1,6 +1,6 @@
 # Quick start
 
-From an empty folder to a working thesis skeleton in a few commands — then iterate with `check` and `preview` as you write:
+From an empty folder to a working thesis skeleton in a few commands, then iterate with `check` and `preview` as you write:
 
 ```bash
 ctu-thesis setup        # one-time environment check/install

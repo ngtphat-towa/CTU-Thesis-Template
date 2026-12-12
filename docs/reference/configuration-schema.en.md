@@ -26,6 +26,8 @@ faculty = "College of Information and Communication Technology"
 ruleset = "ctu-primary"
 citation_style = "ieee"
 running_title = false
+font_size_pt = 13
+leading_cm = 0.25
 
 [locales.en]
 major = "INFORMATION TECHNOLOGY"
@@ -63,6 +65,8 @@ abbreviations = [["API", "Giao diện lập trình ứng dụng"]]
 | `format.ruleset` | `ctu-primary`/`ctu-legacy` | no | Maintainer preset (see [Formatting rules](formatting-rules.md)) |
 | `format.citation_style` | `ieee`/`apa` | no | Unit choice in CTU primaries; not a mandate |
 | `format.running_title` | bool | no | Short-title running header (default `false`) |
+| `format.font_size_pt` | number | no | Body font size in pt, 9-16 (default 13) |
+| `format.leading_cm` | number | no | Extra line spacing in cm, 0-0.6 (default 0.25, about 1.2 spacing at 13pt) |
 | `locales.<lang>.*` | table | primary locale recommended | Missing primary fields → warnings; non-primary fields fall back at render |
 
-Manage with `ctu-thesis configure` — never hand-edit Typst config.
+Manage with `ctu-thesis configure`, never hand-edit Typst config.

@@ -1,6 +1,6 @@
 # Quản lý phiên bản
 
-Bốn phiên bản độc lập — không bao giờ trộn lẫn:
+Bốn phiên bản độc lập, không bao giờ trộn lẫn:
 
 | Phiên bản | Ý nghĩa | Nguồn |
 |---|---|---|
@@ -10,7 +10,7 @@ Bốn phiên bản độc lập — không bao giờ trộn lẫn:
 | Bộ quy tắc học thuật | Bản sửa của preset định dạng | `ctu-primary/1` |
 
 `ctu-thesis version` in cả bốn. `ctu-thesis template status` so sánh phiên bản
-mẫu trong dự án với bản đóng gói và liệt kê thay đổi — **không bao giờ** sửa tệp
+mẫu trong dự án với bản đóng gói và liệt kê thay đổi, **không bao giờ** sửa tệp
 trong phiên bản này. Khi có nâng cấp mẫu, hệ thống sẽ sao lưu trước, tách tệp
 của mẫu khỏi tệp của sinh viên và hiển thị xung đột để xử lý thủ công.
 

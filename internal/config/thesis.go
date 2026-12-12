@@ -39,11 +39,14 @@ type University struct {
 	Faculty string `toml:"faculty"`
 }
 
-// Format holds maintainer-preset selections (not raw measurements).
+// Format holds maintainer-preset selections plus small Typst preferences.
+// Zero values mean "use the template default" (13pt / 0.25cm leading).
 type Format struct {
-	Ruleset       string `toml:"ruleset"`        // "ctu-primary" | "ctu-legacy"
-	CitationStyle string `toml:"citation_style"` // "ieee" | "apa"
-	RunningTitle  bool   `toml:"running_title"`
+	Ruleset       string  `toml:"ruleset"`        // "ctu-primary" | "ctu-legacy"
+	CitationStyle string  `toml:"citation_style"` // "ieee" | "apa"
+	RunningTitle  bool    `toml:"running_title"`
+	FontSizePt    float64 `toml:"font_size_pt,omitempty"` // body font size, default 13
+	LeadingCm     float64 `toml:"leading_cm,omitempty"`   // extra line spacing in cm, default 0.25
 }
 
 // Locales holds per-language localized fields.
@@ -90,7 +93,7 @@ func Defaults(lang string) *Thesis {
 			Name:    "Can Tho University",
 			Faculty: "College of Information and Communication Technology",
 		},
-		Format: Format{Ruleset: "ctu-primary", CitationStyle: "ieee", RunningTitle: false},
+		Format: Format{Ruleset: "ctu-primary", CitationStyle: "ieee", RunningTitle: false, FontSizePt: 13, LeadingCm: 0.25},
 		Locales: Locales{
 			En: Locale{
 				Major: "INFORMATION TECHNOLOGY", Program: "High-Quality Program",
