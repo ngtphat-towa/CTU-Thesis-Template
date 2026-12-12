@@ -170,7 +170,9 @@ else
     # Archive wrapped in a directory named after the archive.
     BINARY="$(find "$TMP_DIR/extract" -type f -name ctu-thesis | head -n 1)"
 fi
-[ -n "$BINARY" ] && [ -f "$BINARY" ] || die "the ctu-thesis binary was not found inside $ARCHIVE"
+if [ -z "$BINARY" ] || [ ! -f "$BINARY" ]; then
+    die "the ctu-thesis binary was not found inside $ARCHIVE"
+fi
 
 mkdir -p "$INSTALL_DIR"
 STAGED="${INSTALL_DIR}/.ctu-thesis.tmp.$$"
@@ -193,7 +195,9 @@ case ":${PATH}:" in
         ;;
     *)
         printf '\n%s is not on your PATH yet. Add it for this session and your shell profile:\n' "$INSTALL_DIR"
+        # shellcheck disable=SC2016 # $PATH here is literal text for the user's shell, not expansion here
         printf '  export PATH="%s:$PATH"\n' "$INSTALL_DIR"
+        # shellcheck disable=SC2016
         printf '  # persist it, e.g.: echo '\''export PATH="%s:$PATH"'\'' >> ~/.bashrc   # or ~/.zshrc for zsh\n' "$INSTALL_DIR"
         ;;
 esac

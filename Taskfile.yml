@@ -4,6 +4,7 @@ version: '3'
 
 vars:
   BIN: ./ctu-thesis
+  DOCS_VENV_PY: '{{if eq OS "windows"}}.venv-docs/Scripts/python.exe{{else}}.venv-docs/bin/python{{end}}'
 
 tasks:
   default:
@@ -67,6 +68,41 @@ tasks:
     desc: Remove build artifacts
     cmds:
       - rm -f {{.BIN}} coverage.out thesis.pdf
+
+  docs:install:
+    desc: Create docs venv and install pinned documentation dependencies
+    cmds:
+      - python3 -m venv .venv-docs || python -m venv .venv-docs
+      - "{{.DOCS_VENV_PY}} -m pip install -r requirements-docs.txt"
+
+  docs:serve:
+    desc: Serve documentation locally with live reload
+    deps: [docs:install]
+    env:
+      NO_MKDOCS_2_WARNING: "1"
+    cmds:
+      - "{{.DOCS_VENV_PY}} -m mkdocs serve"
+
+  docs:build:
+    desc: Build documentation site (strict) into site/ + generate llms.txt
+    deps: [docs:install]
+    env:
+      NO_MKDOCS_2_WARNING: "1"
+    cmds:
+      - "{{.DOCS_VENV_PY}} -m mkdocs build --strict"
+      - go run ./tools/genllms --site-dir site --docs-dir docs --config mkdocs.yml
+
+  docs:check:
+    desc: Strict build + parity/internal-link/base-path/llms validation
+    deps: [docs:build]
+    cmds:
+      - go run ./tools/docscheck --site-dir site --docs-dir docs
+
+  docs:deploy-check:
+    desc: All deployment validation without publishing anything
+    deps: [docs:check]
+    cmds:
+      - 'echo "deploy-check OK: strict build, parity, links and llms.txt verified locally; nothing published"'
 
   release:check:
     desc: Validate GoReleaser configuration (skips with message if absent)
