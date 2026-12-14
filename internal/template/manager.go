@@ -57,15 +57,36 @@ func compare(a, b [3]int) int {
 	return 0
 }
 
-// changesBetween lists user-visible changes for known version hops.
+// changesBetween lists user-visible changes for known version hops,
+// accumulating entries for every hop in (from, to].
 func changesBetween(from, to string) []string {
-	if to == "1.1.0" {
-		return []string{
+	fv, fok := parseVersion(from)
+	tv, tok := parseVersion(to)
+	if !fok || !tok {
+		return []string{"See CHANGELOG.md for template changes"}
+	}
+	hops := []struct {
+		at      [3]int
+		changes []string
+	}{
+		{[3]int{1, 1, 0}, []string{
 			"Added commitment (cam đoan) page",
 			"Added second-language abstract page",
+		}},
+		{[3]int{1, 1, 1}, []string{
+			"Fixed list of figures/tables entries running together on one line",
+		}},
+	}
+	var out []string
+	for _, h := range hops {
+		if compare(h.at, fv) > 0 && compare(h.at, tv) <= 0 {
+			out = append(out, h.changes...)
 		}
 	}
-	return []string{"See CHANGELOG.md for template changes"}
+	if len(out) == 0 {
+		return []string{"See CHANGELOG.md for template changes"}
+	}
+	return out
 }
 
 // StatusOf inspects dir's template marker against the bundled version.

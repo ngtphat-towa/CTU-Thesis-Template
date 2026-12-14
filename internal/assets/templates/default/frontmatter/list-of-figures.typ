@@ -15,6 +15,7 @@
     #box(width: 1fr, repeat[.])
     #counter(page).at(el.location()).first()
   ]
+  linebreak()
 }
 
 #outline(title: none, target: figure.where(kind: image))

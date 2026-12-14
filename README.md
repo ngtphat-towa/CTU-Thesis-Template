@@ -105,6 +105,15 @@ task docs:check   # kiểm tra trang tài liệu (parity EN/VI, liên kết, llm
 Xem [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) và
 [trang tài liệu](https://phatngth-dev.github.io/CTU-Thesis-Template/).
 
+### Xem trước
+
+<p>
+  <img src="docs/assets/previews/cover-vi.png" width="49%" alt="Trang bìa luận văn tiếng Việt">
+  <img src="docs/assets/previews/cover-en.png" width="49%" alt="English thesis cover">
+</p>
+
+Ảnh chụp thật từ dự án mẫu đã biên dịch. Xem thêm trong [trang tài liệu](https://phatngth-dev.github.io/CTU-Thesis-Template/previews/).
+
 ### Hỏi đáp nhanh
 
 **Hỏi: Tôi chưa biết Typst thì bắt đầu từ đâu?**
@@ -194,6 +203,15 @@ task docs:check   # documentation checks (EN/VI parity, links, llms.txt)
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md), and the
 [documentation site](https://phatngth-dev.github.io/CTU-Thesis-Template/).
+
+### Preview
+
+<p>
+  <img src="docs/assets/previews/cover-vi.png" width="49%" alt="Vietnamese thesis cover">
+  <img src="docs/assets/previews/cover-en.png" width="49%" alt="English thesis cover">
+</p>
+
+Real snapshots from a compiled sample project. See the [documentation preview page](https://phatngth-dev.github.io/CTU-Thesis-Template/en/previews/).
 
 ### FAQ
 

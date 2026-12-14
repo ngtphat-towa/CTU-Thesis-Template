@@ -27,6 +27,15 @@ ctu-thesis build                 # final PDF -> output/thesis.pdf
 - Also: `doctor`, `locale`, `guide`, `template status`, `version` (see the [CLI reference](reference/cli-commands.md))
 - Bilingual (English/Vietnamese) writing and guidance
 
+## Preview
+
+![Vietnamese cover](https://phatngth-dev.github.io/CTU-Thesis-Template/assets/previews/cover-vi.png){ width="49%" }
+![English cover](https://phatngth-dev.github.io/CTU-Thesis-Template/assets/previews/cover-en.png){ width="49%" }
+
+Real snapshots from a compiled sample project. See the
+[preview page](previews.en.md) and download the
+[sample PDF](https://phatngth-dev.github.io/CTU-Thesis-Template/assets/sample-thesis-en.pdf).
+
 ## Documentation
 
 Start with [Installation](getting-started/installation.md), then
