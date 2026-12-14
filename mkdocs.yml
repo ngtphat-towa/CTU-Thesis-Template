@@ -56,6 +56,7 @@ plugins:
           build: true
           nav_translations:
             "Trang chủ": "Home"
+            "Xem trước": "Preview"
             "Bắt đầu": "Getting started"
             "Cài đặt": "Installation"
             "Khởi động nhanh": "Quick start"
@@ -143,6 +144,7 @@ extra:
 
 nav:
   - Trang chủ: index.md
+  - Xem trước: previews.md
   - Bắt đầu:
       - Cài đặt: getting-started/installation.md
       - Khởi động nhanh: getting-started/quick-start.md

@@ -27,6 +27,14 @@ ctu-thesis build                 # PDF cuối -> output/thesis.pdf
 - Ngoài ra: `doctor`, `locale`, `guide`, `template status`, `version` (xem [Tham chiếu CLI](reference/cli-commands.md))
 - Viết và hướng dẫn song ngữ Anh–Việt
 
+## Xem trước
+
+![Trang bìa tiếng Việt](assets/previews/cover-vi.png){ width="49%" }
+![English cover](assets/previews/cover-en.png){ width="49%" }
+
+Hình ảnh thật từ dự án mẫu đã biên dịch. Xem [trang xem trước](previews.md)
+và tải [PDF mẫu](assets/sample-thesis-vi.pdf).
+
 ## Tài liệu
 
 Bắt đầu với [Cài đặt](getting-started/installation.md), rồi
