@@ -1,5 +1,6 @@
 # Typst output
 *.pdf
+!docs/assets/sample-thesis-*.pdf
 
 # System files
 .DS_Store
