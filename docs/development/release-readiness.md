@@ -83,7 +83,7 @@ phục vụ từ URL của chủ sở hữu mới).
   deploy đều xanh). URL công khai đã kiểm chứng bằng HTTP cùng ngày:
   `/` 200 (mặc định tiếng Việt), `/en/` 200 (tiếng Anh), `/llms.txt` và
   `/llms-full.txt` 200 (tiếng Anh, gốc trang), search index 200. Xem
-  [CI/CD](ci-cd.md#bật-github-pages-một-lần-quản-trị-viên-repository).
+  [CI/CD](ci-cd.md#bat-github-pages-mot-lan-quan-tri-vien-repository).
 
 ## Giới hạn đã biết & rủi ro
 
